@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Señor Rey Marketplace — Direct Sales</title>
+<title>Señor Rey — Direct Sales</title>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <style>
   :root{ --navy:#16283C; --navy2:#1D3247; --gold:#C9A227; --gold2:#E3C766; --cream:#FAF6EE; --paper:#F3ECDD; --ink:#22303C; --mut:#5A6B78; --red:#8A2B2B; --line:#E5DCC6; }
@@ -404,14 +404,14 @@
 <!-- Modo mantenimiento: se activa poniendo MAINTENANCE = true en el script principal -->
 <div id="maint" style="display:none;position:fixed;inset:0;z-index:999;background:var(--navy);color:var(--cream);align-items:center;justify-content:center;text-align:center;padding:24px">
   <div>
-    <div style="font-family:Georgia,serif;font-size:24px;letter-spacing:2px;margin-bottom:14px">SEÑOR <span style="color:var(--gold)">REY</span> MARKETPLACE</div>
+    <div style="font-family:Georgia,serif;font-size:24px;letter-spacing:2px;margin-bottom:14px">SEÑOR <span style="color:var(--gold)">REY</span></div>
     <div style="font-size:17px;line-height:1.6">🛠️ We're doing a quick maintenance — we'll be back in a few minutes.<br>Estamos haciendo un mantenimiento rápido — volvemos en unos minutos.</div>
     <div style="margin-top:14px;font-size:14px;color:#B9C4CE">ventas@senorrey.com</div>
   </div>
 </div>
 <div class="topbar" data-i18n="topbar">Shipping across the U.S. · Secure card payments</div>
 <div class="shopbar">
-  <div class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})"><img src="assets/logo-sr.png" alt="Señor Rey Marketplace" style="height:40px;width:auto;vertical-align:-11px;margin-right:9px">SEÑOR <span>REY</span> MARKETPLACE</div>
+  <div class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})"><img src="assets/logo-sr.png" alt="Señor Rey" style="height:40px;width:auto;vertical-align:-11px;margin-right:9px">SEÑOR <span>REY</span></div>
   <div class="search"><input id="q" type="search" data-i18n-ph="searchPh" placeholder="Search the store…"><button id="qbtn" aria-label="Search">🔍</button></div>
   <div class="icons"><span class="langsw"><button id="langEn" onclick="setLang('en')">EN</button><button id="langEs" onclick="setLang('es')">ES</button></span><a id="acctBtn" data-i18n-title="acctTitleAttr" title="My account" onclick="openAccount()">👤</a><a data-i18n-title="orderStatusTitle" title="Order status" onclick="openOrder()">📦</a><a data-i18n-title="cartTitleAttr" title="Cart" onclick="openCart()">🛒<span class="cartn" id="cartn">0</span></a></div>
 </div>
@@ -454,22 +454,22 @@
   <details><summary data-i18n="faq5q">Are the items authentic?</summary><p data-i18n="faq5a">Yes. Every piece is <b>inspected and verified before it is listed</b>, and sold exactly as shown in the photos. These are one-of-a-kind items: when they sell, they're gone from the store.</p></details>
   <details><summary data-i18n="faq6q">What if my order arrives damaged or different from the description?</summary><p data-i18n="faq6a">Write to us with your order number as soon as you receive it and we'll resolve it with you directly. Keep the box and packaging until we close the case.</p></details>
   <details><summary data-i18n="faq7q">Do you ship outside the United States?</summary><p data-i18n="faq7a">For now we only ship <b>within the United States</b>.</p></details>
-  <details><summary data-i18n="faq9q">Do you have a physical store I can visit?</summary><p data-i18n="faq9a">No. Señor Rey Marketplace is an <b>online-only store</b> — there is no storefront or walk-in location. Every order is shipped anywhere in the U.S., or picked up by appointment at a public meeting point in Miami.</p></details>
+  <details><summary data-i18n="faq9q">Do you have a physical store I can visit?</summary><p data-i18n="faq9a">No. Señor Rey is an <b>online-only store</b> — there is no storefront or walk-in location. Every order is shipped anywhere in the U.S., or picked up by appointment at a public meeting point in Miami.</p></details>
   <details><summary data-i18n="faq8q">Can I leave a review of my purchase?</summary><p data-i18n="faq8a">Of course! When your order is delivered, you'll get an email with the link to leave your review. You can also write it on the item's page, in the <b>"Customer comments"</b> section. Reviews are for verified buyers only — sign in with the email you bought with, or verify with your order number.</p></details>
 </div>
 <footer>
   <div class="fin">
-    <div><b>SEÑOR REY MARKETPLACE</b><span data-i18n="footAbout">Direct sales of selected products</span><br>Miami, Florida</div>
+    <div><b>SEÑOR REY</b><span data-i18n="footAbout">Direct sales of selected products</span><br>Miami, Florida</div>
     <div><b data-i18n="footHelp">HELP</b><a href="#faq" onclick="openFaq('faq-buy')" data-i18n="footHow">How to buy</a><br><a href="#faq" onclick="openFaq('faq-ship')" data-i18n="footShip">Shipping &amp; delivery</a><br><a href="#faq" data-i18n="footFaq">Frequently asked questions</a></div>
     <div><b data-i18n="footContact">CONTACT</b><span data-i18n="footContactTxt">Write to us before you buy and we'll confirm every detail.</span><br><a href="mailto:ventas@senorrey.com" style="color:var(--gold2)">ventas@senorrey.com</a></div>
   </div>
   <div class="pay" data-i18n="payLine">WE ACCEPT VISA · MASTERCARD · AMEX · DISCOVER · APPLE PAY — VIA STRIPE</div>
-  <div style="text-align:center;padding:11px 10px 14px;font-size:12.5px;background:var(--navy)"><a href="terminos.html" style="color:var(--gold2)" data-i18n="termsLink">Terms &amp; conditions</a> <span style="color:var(--cream);opacity:.6">·</span> <a href="privacidad.html" style="color:var(--gold2)" data-i18n="privLink">Privacy policy</a> <span style="color:var(--cream);opacity:.6">·</span> <span style="color:var(--cream);opacity:.85">© 2026 Señor Rey Marketplace</span></div>
+  <div style="text-align:center;padding:11px 10px 14px;font-size:12.5px;background:var(--navy)"><a href="terminos.html" style="color:var(--gold2)" data-i18n="termsLink">Terms &amp; conditions</a> <span style="color:var(--cream);opacity:.6">·</span> <a href="privacidad.html" style="color:var(--gold2)" data-i18n="privLink">Privacy policy</a> <span style="color:var(--cream);opacity:.6">·</span> <span style="color:var(--cream);opacity:.85">© 2026 Señor Rey</span></div>
 </footer>
 
 <!-- Vista de producto -->
 <div class="sheet" id="sheet">
-  <div class="sheetbar"><button onclick="closeDetail()">←</button><div>SEÑOR REY MARKETPLACE</div></div>
+  <div class="sheetbar"><button onclick="closeDetail()">←</button><div>SEÑOR REY</div></div>
   <div class="detail" id="detail"></div>
   <div class="rel" id="rel"></div>
 </div>
@@ -509,10 +509,10 @@
       <div id="tDocEn"><h1>Terms &amp; Conditions</h1>
 <div class="fecha">Effective November 15, 2026</div>
 <h2>1. The store</h2>
-<p>Señor Rey Marketplace is an online direct-sales store operated from Miami, Florida, United States. For anything related to your purchase, write to us at <b>ventas@senorrey.com</b> with your order number.</p>
+<p>Señor Rey is an online direct-sales store operated from Miami, Florida, United States. For anything related to your purchase, write to us at <b>ventas@senorrey.com</b> with your order number.</p>
 <h2>2. Products</h2>
 <p>We sell one-of-a-kind pieces. Every item is inspected and verified before it is listed, and is sold exactly as shown in its photos and description. When a piece sells, it is no longer available.</p>
-<p>The brand names shown in the store (for example, Tiffany &amp; Co. or Kenzo) identify the product for sale. Señor Rey Marketplace is <b>not affiliated with, associated with, or endorsed by those brands</b>; all trademarks mentioned belong to their respective owners.</p>
+<p>The brand names shown in the store (for example, Tiffany &amp; Co. or Kenzo) identify the product for sale. Señor Rey is <b>not affiliated with, associated with, or endorsed by those brands</b>; all trademarks mentioned belong to their respective owners.</p>
 <h2>3. Prices and payments</h2>
 <p>All prices are in U.S. dollars (USD). Payment is processed securely through <b>Stripe</b>; this store never receives or stores your card details. Your purchase is confirmed when the payment completes and you receive the confirmation email with your order number.</p>
 <h2>4. Shipping</h2>
@@ -523,7 +523,7 @@
 <li>When your order ships, the tracking link appears in your order status lookup, on this same site.</li>
 </ul>
 <h2>5. Local pickup</h2>
-<p>At checkout you can choose <b>Pickup</b>, at no shipping cost. Señor Rey Marketplace is an <b>online-only store</b> and has no storefront or any location open to the public. Pickup is <b>by appointment only</b>: after your purchase, we will contact you by email to arrange the day, time and a <b>public meeting point in the Miami, Florida area</b>. For everyone's safety, pickups are never made at a residence.</p>
+<p>At checkout you can choose <b>Pickup</b>, at no shipping cost. Señor Rey is an <b>online-only store</b> and has no storefront or any location open to the public. Pickup is <b>by appointment only</b>: after your purchase, we will contact you by email to arrange the day, time and a <b>public meeting point in the Miami, Florida area</b>. For everyone's safety, pickups are never made at a residence.</p>
 <h2>6. Final sales</h2>
 <div class="final">
 <p><b>ALL SALES ARE FINAL.</b> We do not accept returns, exchanges, or refunds for a change of mind.</p>
@@ -540,10 +540,10 @@
       <div id="tDocEs" style="display:none"><h1>Términos y Condiciones</h1>
 <div class="fecha">Vigentes desde el 15 de noviembre de 2026</div>
 <h2>1. La tienda</h2>
-<p>Señor Rey Marketplace es una tienda en línea de venta directa operada desde Miami, Florida, Estados Unidos. Para cualquier asunto relacionado con tu compra, escríbenos a <b>ventas@senorrey.com</b> indicando tu número de orden.</p>
+<p>Señor Rey es una tienda en línea de venta directa operada desde Miami, Florida, Estados Unidos. Para cualquier asunto relacionado con tu compra, escríbenos a <b>ventas@senorrey.com</b> indicando tu número de orden.</p>
 <h2>2. Productos</h2>
 <p>Vendemos piezas únicas. Cada artículo se revisa y se verifica antes de publicarse, y se vende exactamente como se muestra en sus fotos y en su descripción. Cuando una pieza se vende, deja de estar disponible.</p>
-<p>Los nombres de marcas que aparecen en la tienda (por ejemplo, Tiffany &amp; Co. o Kenzo) identifican el producto en venta. Señor Rey Marketplace <b>no está afiliada, asociada ni respaldada por esas marcas</b>; todas las marcas mencionadas pertenecen a sus respectivos dueños.</p>
+<p>Los nombres de marcas que aparecen en la tienda (por ejemplo, Tiffany &amp; Co. o Kenzo) identifican el producto en venta. Señor Rey <b>no está afiliada, asociada ni respaldada por esas marcas</b>; todas las marcas mencionadas pertenecen a sus respectivos dueños.</p>
 <h2>3. Precios y pagos</h2>
 <p>Todos los precios están en dólares estadounidenses (USD). El pago se procesa de forma segura a través de <b>Stripe</b>; esta tienda nunca recibe ni guarda los datos de tu tarjeta. Tu compra queda confirmada cuando el pago se completa y recibes el correo de confirmación con tu número de orden.</p>
 <h2>4. Envíos</h2>
@@ -554,7 +554,7 @@
 <li>Al despachar tu orden, el enlace de rastreo aparece en la consulta de estado de tu orden, en esta misma página.</li>
 </ul>
 <h2>5. Recogida en persona</h2>
-<p>Al pagar puedes elegir <b>Recoger</b>, sin costo de envío. Señor Rey Marketplace es una <b>tienda solo en línea</b> y no tiene local ni ningún lugar abierto al público. La recogida es <b>solo con cita previa</b>: tras tu compra te contactaremos por correo para coordinar el día, la hora y un <b>punto de encuentro público en el área de Miami, Florida</b>. Por la seguridad de todos, las entregas en persona nunca se hacen en una residencia.</p>
+<p>Al pagar puedes elegir <b>Recoger</b>, sin costo de envío. Señor Rey es una <b>tienda solo en línea</b> y no tiene local ni ningún lugar abierto al público. La recogida es <b>solo con cita previa</b>: tras tu compra te contactaremos por correo para coordinar el día, la hora y un <b>punto de encuentro público en el área de Miami, Florida</b>. Por la seguridad de todos, las entregas en persona nunca se hacen en una residencia.</p>
 <h2>6. Ventas finales</h2>
 <div class="final">
 <p><b>TODAS LAS VENTAS SON FINALES.</b> No aceptamos devoluciones, cambios ni reembolsos por cambio de opinión.</p>
@@ -1614,7 +1614,7 @@ const PRODUCTS = [
 // =================================================================================================
 /* ===== Idioma / Language — inglés por defecto, elección guardada ===== */
 const STR = {
-en: { titleTag:"Señor Rey Marketplace — Direct Sales", topbar:"Shipping across the U.S. · Secure card payments", searchPh:"Search the store…", orderStatusTitle:"Order status", cartTitleAttr:"Cart", viewGrid:"Grid view", viewList:"List view",
+en: { titleTag:"Señor Rey — Direct Sales", topbar:"Shipping across the U.S. · Secure card payments", searchPh:"Search the store…", orderStatusTitle:"Order status", cartTitleAttr:"Cart", viewGrid:"Grid view", viewList:"List view",
   heroH:"Unique pieces. <em>Direct prices.</em>", heroP:"A little of everything, sold by its owner — no middlemen, no marketplace fees. Every item is one of a kind: when it sells, it's gone.", heroBtn:"Shop products",
   featured:"Featured products", shopByCat:"Shop by category", recent:"Recently viewed", sortLbl:"Sort", sortFeatured:"Featured", sortPriceAsc:"Price: low to high", sortPriceDesc:"Price: high to low", sortName:"Name A–Z", maxpLbl:"Max price", maxpNone:"No limit", hideSold:"Hide sold", favOnly:"Favorites",
   trust1t:"100% secure payment", trust1:"Your card is processed by Stripe — it never passes through this page.", trust2t:"Secure shipping", trust2:"Discreet packaging. Orders of $200+ ship with signature; orders of $1,000+ are fully insured.", trust3t:"Verified authenticity", trust3:"Every item is inspected before it is listed.", trust4t:"Direct deal", trust4:"No middlemen: you buy straight from the seller.",
@@ -1626,7 +1626,7 @@ en: { titleTag:"Señor Rey Marketplace — Direct Sales", topbar:"Shipping acros
   faq5q:"Are the items authentic?", faq5a:"Yes. Every piece is <b>inspected and verified before it is listed</b>, and sold exactly as shown in the photos. These are one-of-a-kind items: when they sell, they're gone from the store.",
   faq6q:"What if my order arrives damaged or different from the description?", faq6a:"Write to us with your order number as soon as you receive it and we'll resolve it with you directly. Keep the box and packaging until we close the case.",
   faq7q:"Do you ship outside the United States?", faq7a:"For now we only ship <b>within the United States</b>.",
-  faq9q:"Do you have a physical store I can visit?", faq9a:"No. Señor Rey Marketplace is an <b>online-only store</b> — there is no storefront or walk-in location. Every order is shipped anywhere in the U.S., or picked up by appointment at a public meeting point in Miami.", faq8q:"Can I leave a review of my purchase?", faq8a:"Of course! When your order is delivered, you'll get an email with the link to leave your review. You can also write it on the item's page, in the <b>\"Customer comments\"</b> section. Reviews are for verified buyers only — sign in with the email you bought with, or verify with your order number.",
+  faq9q:"Do you have a physical store I can visit?", faq9a:"No. Señor Rey is an <b>online-only store</b> — there is no storefront or walk-in location. Every order is shipped anywhere in the U.S., or picked up by appointment at a public meeting point in Miami.", faq8q:"Can I leave a review of my purchase?", faq8a:"Of course! When your order is delivered, you'll get an email with the link to leave your review. You can also write it on the item's page, in the <b>\"Customer comments\"</b> section. Reviews are for verified buyers only — sign in with the email you bought with, or verify with your order number.",
   footAbout:"Direct sales of selected products", footHelp:"HELP", footHow:"How to buy", footShip:"Shipping & delivery", footFaq:"Frequently asked questions", footContact:"CONTACT", footContactTxt:"Write to us before you buy and we'll confirm every detail.",
   payLine:"WE ACCEPT VISA · MASTERCARD · AMEX · DISCOVER · APPLE PAY — VIA STRIPE", termsLink:"Terms & conditions", privLink:"Privacy policy",
   cartTitle:"Your cart", orderTitle:"Order status", orderNumPh:"Order number (e.g. SRM-1001)", orderEmailPh:"Your purchase email", orderBtn:"Check status",
@@ -1641,8 +1641,8 @@ en: { titleTag:"Señor Rey Marketplace — Direct Sales", topbar:"Shipping acros
   removeAttr:"Remove", orderWord:"Order", trackingLbl:"Tracking", pickupNoteStatus:"We'll contact you to coordinate the pickup.", searchingTxt:"Searching…", orderNotFound:"We couldn't find that order with that email. Check the details and try again.",
   stepsShip:["Paid","Shipped","Delivered"], stepsPickup:["Paid","Ready for pickup","Picked up"],
   confTitle:"✅ Payment complete!", confOrderIs:"Your order number is", confPickup:"📍 Local pickup — we'll contact you to coordinate.", confShip:"📦 Shipping — we'll let you know when it ships, with your tracking number.", confSave:"Save your number: with it and your email you can check the status with the 📦 button at the top right.", thanksToast:"Payment complete! Thanks for your purchase ✓", linkCopied:"Link copied ✓",
-  chatBtn:"💬 Help", chatTitle:"💬 Help — Señor Rey Marketplace", chatPh:"Type your question…", chatSend:"Send", chatGreet:"Hi! \u{1F44B} I'm the Señor Rey Marketplace assistant. Ask me about shipping, pickup, your order status, or any product.", chatTyping:"Typing…", chatFail:"Sorry, I can't answer right now. Write to us at ventas@senorrey.com and we'll help you right away.", acctTitleAttr:"My account", acctTitle:"My account", tabIn:"Sign in", tabUp:"Create account", fName:"Your name", fEmail:"Email", fPass:"Password", btnIn:"Sign in", btnUp:"Create account", forgot:"Forgot your password?", myOrders:"My orders", noOrders:"You have no orders yet with this email.", signOut:"Sign out", promoCard:"🎁 Create your account and join the promo: the first customer to buy 10 items wins a surprise gift from the store.", ordersFail:"Your orders couldn't load right now.", resetSent:"We emailed you a link to reset your password.", newPassT:"Set a new password", btnSavePass:"Save password", passSaved:"Password updated ✓", helloW:"Hi" },
-es: { titleTag:"Señor Rey Marketplace — Venta directa", topbar:"Envío a todo EE. UU. · Pago seguro con tarjeta", searchPh:"Buscar en la tienda…", orderStatusTitle:"Estado de mi orden", cartTitleAttr:"Carrito", viewGrid:"Vista en cuadrícula", viewList:"Vista en lista",
+  chatBtn:"💬 Help", chatTitle:"💬 Help — Señor Rey", chatPh:"Type your question…", chatSend:"Send", chatGreet:"Hi! \u{1F44B} I'm the Señor Rey assistant. Ask me about shipping, pickup, your order status, or any product.", chatTyping:"Typing…", chatFail:"Sorry, I can't answer right now. Write to us at ventas@senorrey.com and we'll help you right away.", acctTitleAttr:"My account", acctTitle:"My account", tabIn:"Sign in", tabUp:"Create account", fName:"Your name", fEmail:"Email", fPass:"Password", btnIn:"Sign in", btnUp:"Create account", forgot:"Forgot your password?", myOrders:"My orders", noOrders:"You have no orders yet with this email.", signOut:"Sign out", promoCard:"🎁 Create your account and join the promo: the first customer to buy 10 items wins a surprise gift from the store.", ordersFail:"Your orders couldn't load right now.", resetSent:"We emailed you a link to reset your password.", newPassT:"Set a new password", btnSavePass:"Save password", passSaved:"Password updated ✓", helloW:"Hi" },
+es: { titleTag:"Señor Rey — Venta directa", topbar:"Envío a todo EE. UU. · Pago seguro con tarjeta", searchPh:"Buscar en la tienda…", orderStatusTitle:"Estado de mi orden", cartTitleAttr:"Carrito", viewGrid:"Vista en cuadrícula", viewList:"Vista en lista",
   heroH:"Piezas únicas. <em>Precios directos.</em>", heroP:"De todo un poco, vendido por su dueño y sin intermediarios ni fees de marketplace. Cada artículo es único: cuando se vende, desaparece.", heroBtn:"Ver productos",
   featured:"Productos destacados", shopByCat:"Comprar por categoría", recent:"Vistos recientemente", sortLbl:"Ordenar", sortFeatured:"Destacados", sortPriceAsc:"Precio: menor a mayor", sortPriceDesc:"Precio: mayor a menor", sortName:"Nombre A–Z", maxpLbl:"Precio máx.", maxpNone:"Sin límite", hideSold:"Ocultar vendidos", favOnly:"Favoritos",
   trust1t:"Pago 100% seguro", trust1:"Tu tarjeta se procesa en Stripe — nunca pasa por esta página.", trust2t:"Envío seguro", trust2:"Empaque discreto. Las órdenes de $200+ viajan con firma; las de $1,000+ con seguro por el valor total.", trust3t:"Autenticidad verificada", trust3:"Cada artículo se revisa antes de publicarse.", trust4t:"Trato directo", trust4:"Sin intermediarios: compras directo al vendedor.",
@@ -1654,7 +1654,7 @@ es: { titleTag:"Señor Rey Marketplace — Venta directa", topbar:"Envío a todo
   faq5q:"¿Los artículos son auténticos?", faq5a:"Sí. Cada pieza se <b>revisa y verifica antes de publicarse</b>, y se vende tal como se muestra en las fotos. Son artículos únicos: cuando se venden, desaparecen de la tienda.",
   faq6q:"¿Qué pasa si mi orden llega dañada o diferente a lo descrito?", faq6a:"Escríbenos con tu número de orden apenas la recibas y lo resolvemos contigo directamente. Guarda la caja y el empaque hasta que cerremos el caso.",
   faq7q:"¿Hacen envíos fuera de Estados Unidos?", faq7a:"Por ahora solo enviamos <b>dentro de Estados Unidos</b>.",
-  faq9q:"¿Tienen una tienda física que pueda visitar?", faq9a:"No. Señor Rey Marketplace es una <b>tienda solo en línea</b>: no hay local ni atención al público en un establecimiento. Cada orden se envía a cualquier parte de EE. UU., o se recoge con cita previa en un punto de encuentro público en Miami.", faq8q:"¿Puedo dejar un review de mi compra?", faq8a:"¡Claro! Cuando tu orden se entregue, te llega un correo con el enlace para dejar tu review. También puedes escribirlo en la página del artículo, en la sección <b>\"Comentarios de clientes\"</b>. Las reseñas son solo para compradores verificados: inicia sesión con el correo de tu compra o verifica con tu número de orden.",
+  faq9q:"¿Tienen una tienda física que pueda visitar?", faq9a:"No. Señor Rey es una <b>tienda solo en línea</b>: no hay local ni atención al público en un establecimiento. Cada orden se envía a cualquier parte de EE. UU., o se recoge con cita previa en un punto de encuentro público en Miami.", faq8q:"¿Puedo dejar un review de mi compra?", faq8a:"¡Claro! Cuando tu orden se entregue, te llega un correo con el enlace para dejar tu review. También puedes escribirlo en la página del artículo, en la sección <b>\"Comentarios de clientes\"</b>. Las reseñas son solo para compradores verificados: inicia sesión con el correo de tu compra o verifica con tu número de orden.",
   footAbout:"Venta directa de productos seleccionados", footHelp:"AYUDA", footHow:"Cómo comprar", footShip:"Envíos y entregas", footFaq:"Preguntas frecuentes", footContact:"CONTACTO", footContactTxt:"Escríbenos antes de comprar y confirmamos cada detalle.",
   payLine:"ACEPTAMOS VISA · MASTERCARD · AMEX · DISCOVER · APPLE PAY — VÍA STRIPE", termsLink:"Términos y condiciones", privLink:"Política de privacidad",
   cartTitle:"Tu carrito", orderTitle:"Estado de tu orden", orderNumPh:"Número de orden (ej. SRM-1001)", orderEmailPh:"Tu email de compra", orderBtn:"Ver estado",
@@ -1669,7 +1669,7 @@ es: { titleTag:"Señor Rey Marketplace — Venta directa", topbar:"Envío a todo
   removeAttr:"Quitar", orderWord:"Orden", trackingLbl:"Rastreo", pickupNoteStatus:"Te contactaremos para coordinar la recogida.", searchingTxt:"Buscando…", orderNotFound:"No encontramos esa orden con ese email. Revisa los datos e inténtalo de nuevo.",
   stepsShip:["Pagada","Enviada","Entregada"], stepsPickup:["Pagada","Lista para recoger","Entregada"],
   confTitle:"✅ ¡Pago completado!", confOrderIs:"Tu número de orden es", confPickup:"📍 Recogida en persona — te contactaremos para coordinar.", confShip:"📦 Envío — te avisaremos cuando salga, con tu número de rastreo.", confSave:"Guarda tu número: con él y tu email puedes ver el estado tocando 📦 arriba a la derecha.", thanksToast:"¡Pago completado! Gracias por tu compra ✓", linkCopied:"Link copiado ✓",
-  chatBtn:"💬 Ayuda", chatTitle:"💬 Ayuda — Señor Rey Marketplace", chatPh:"Escribe tu pregunta…", chatSend:"Enviar", chatGreet:"¡Hola! \u{1F44B} Soy el asistente de Señor Rey Marketplace. Pregúntame por envíos, recogida, el estado de tu orden o cualquier producto.", chatTyping:"Escribiendo…", chatFail:"Perdona, ahora mismo no puedo responder. Escríbenos a ventas@senorrey.com y te ayudamos enseguida.", acctTitleAttr:"Mi cuenta", acctTitle:"Mi cuenta", tabIn:"Iniciar sesión", tabUp:"Crear cuenta", fName:"Tu nombre", fEmail:"Correo electrónico", fPass:"Contraseña", btnIn:"Entrar", btnUp:"Crear cuenta", forgot:"¿Olvidaste tu contraseña?", myOrders:"Mis pedidos", noOrders:"Todavía no tienes pedidos con este correo.", signOut:"Cerrar sesión", promoCard:"🎁 Crea tu cuenta y participa en la promo: el primer cliente que compre 10 artículos gana un artículo sorpresa de la tienda.", ordersFail:"Tus pedidos no pudieron cargar ahora mismo.", resetSent:"Te enviamos un correo con el enlace para restablecer tu contraseña.", newPassT:"Escribe tu nueva contraseña", btnSavePass:"Guardar contraseña", passSaved:"Contraseña actualizada ✓", helloW:"Hola" }
+  chatBtn:"💬 Ayuda", chatTitle:"💬 Ayuda — Señor Rey", chatPh:"Escribe tu pregunta…", chatSend:"Enviar", chatGreet:"¡Hola! \u{1F44B} Soy el asistente de Señor Rey. Pregúntame por envíos, recogida, el estado de tu orden o cualquier producto.", chatTyping:"Escribiendo…", chatFail:"Perdona, ahora mismo no puedo responder. Escríbenos a ventas@senorrey.com y te ayudamos enseguida.", acctTitleAttr:"Mi cuenta", acctTitle:"Mi cuenta", tabIn:"Iniciar sesión", tabUp:"Crear cuenta", fName:"Tu nombre", fEmail:"Correo electrónico", fPass:"Contraseña", btnIn:"Entrar", btnUp:"Crear cuenta", forgot:"¿Olvidaste tu contraseña?", myOrders:"Mis pedidos", noOrders:"Todavía no tienes pedidos con este correo.", signOut:"Cerrar sesión", promoCard:"🎁 Crea tu cuenta y participa en la promo: el primer cliente que compre 10 artículos gana un artículo sorpresa de la tienda.", ordersFail:"Tus pedidos no pudieron cargar ahora mismo.", resetSent:"Te enviamos un correo con el enlace para restablecer tu contraseña.", newPassT:"Escribe tu nueva contraseña", btnSavePass:"Guardar contraseña", passSaved:"Contraseña actualizada ✓", helloW:"Hola" }
 };
 const CATL = { "Joyería": { en: "Jewelry", es: "Joyería" }, "Bolsos": { en: "Bags", es: "Bolsos" }, "Perfumes": { en: "Perfumes", es: "Perfumes" } };
 let lang = localStorage.getItem('srm_lang') === 'es' ? 'es' : 'en';
@@ -1853,7 +1853,7 @@ function zoom(){ const m = document.getElementById('mainimg'); if (!m || m.style
 async function shareProduct(id){
   const url = location.origin + location.pathname + '#' + id;
   const p = PRODUCTS.find(x => x.id === id);
-  if (navigator.share) { try { await navigator.share({ title: 'Señor Rey Marketplace', text: p.brand + ' — ' + pname(p) + ' · ' + money(p.price), url }); } catch(e) {} }
+  if (navigator.share) { try { await navigator.share({ title: 'Señor Rey', text: p.brand + ' — ' + pname(p) + ' · ' + money(p.price), url }); } catch(e) {} }
   else { try { await navigator.clipboard.writeText(url); toast(t('linkCopied')); } catch(e) { toast(url); } }
 }
 function swap(el){ const v = document.getElementById('mainvid'); if (v) { v.style.display = 'none'; v.pause(); } const m = document.getElementById('mainimg'); m.style.display = ''; m.src = el.src; el.parentElement.querySelectorAll('img').forEach(i => i.classList.toggle('on', i === el)); }
@@ -2115,7 +2115,7 @@ const MAINTENANCE = false;
 </script>
 <button class="chatbtn" id="chatbtn" onclick="toggleChat()" data-i18n="chatBtn">💬 Help</button>
 <div class="chatpanel" id="chatpanel">
-  <div class="chathead"><span data-i18n="chatTitle">💬 Help — Señor Rey Marketplace</span><button onclick="toggleChat()" aria-label="Close">✕</button></div>
+  <div class="chathead"><span data-i18n="chatTitle">💬 Help — Señor Rey</span><button onclick="toggleChat()" aria-label="Close">✕</button></div>
   <div class="chatmsgs" id="chatmsgs"></div>
   <div class="chatrow"><input id="chatin" data-i18n-ph="chatPh" placeholder="Type your question…" maxlength="600"><button onclick="chatSend()" data-i18n="chatSend">Send</button></div>
 </div>
@@ -2197,21 +2197,21 @@ function promoRulesHTML(){
     'Cuenta cada artículo de las órdenes pagadas y completadas. Las órdenes canceladas o reembolsadas no cuentan.',
     'Los artículos se cuentan con el correo usado al pagar: debe ser el mismo correo de tu cuenta.',
     'Solo hay un ganador por edición: el primero en llegar a 10, según la fecha y hora de su orden.',
-    'El premio es un artículo sorpresa elegido por Señor Rey Marketplace. No tiene valor en efectivo, no es transferible ni canjeable por otros productos.',
+    'El premio es un artículo sorpresa elegido por Señor Rey. No tiene valor en efectivo, no es transferible ni canjeable por otros productos.',
     'Avisaremos al ganador por correo electrónico. Debe responder dentro de 24 horas; si no responde, el premio pasa al siguiente cliente en la tabla de posiciones.',
     'La entrega del premio es por recogida local con cita en un punto público de Miami, o por envío dentro de Estados Unidos.',
     'Una cuenta por persona. Las cuentas u órdenes con fraude o abuso serán descalificadas.',
-    'Señor Rey Marketplace puede modificar estas reglas o dar por terminada la promoción en cualquier momento.'
+    'Señor Rey puede modificar estas reglas o dar por terminada la promoción en cualquier momento.'
   ] : [
     'The first registered customer whose purchases total 10 items wins a surprise gift item from the store.',
     'Every item in a paid, completed order counts. Cancelled or refunded orders do not count.',
     'Items are counted under the email used at checkout: it must be the same email as your account.',
     'There is only one winner per edition: the first to reach 10, by the date and time of the order.',
-    'The prize is a surprise gift item chosen by Señor Rey Marketplace. It has no cash value, is non-transferable and cannot be exchanged for other products.',
+    'The prize is a surprise gift item chosen by Señor Rey. It has no cash value, is non-transferable and cannot be exchanged for other products.',
     'The winner is notified by email and must reply within 24 hours; if there is no reply, the prize goes to the next customer in the standings.',
     'The prize is delivered by local pickup by appointment at a public meeting point in Miami, or shipped within the United States.',
     'One account per person. Accounts or orders involving fraud or abuse will be disqualified.',
-    'Señor Rey Marketplace may modify these rules or end the promotion at any time.'
+    'Señor Rey may modify these rules or end the promotion at any time.'
   ];
   return '<details class="prules"><summary>📜 ' + (lang === 'es' ? 'Reglas del concurso' : 'Contest rules') + '</summary><ul>' + R.map(r => '<li>' + r + '</li>').join('') + '</ul></details>';
 }
