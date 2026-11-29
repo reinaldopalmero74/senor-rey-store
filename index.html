@@ -411,7 +411,7 @@
 </div>
 <div class="topbar" data-i18n="topbar">Shipping across the U.S. · Secure card payments</div>
 <div class="shopbar">
-  <div class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})"><img src="assets/logo-sr.png" alt="Señor Rey" style="height:40px;width:auto;vertical-align:-11px;margin-right:9px">SEÑOR <span>REY</span></div>
+  <div class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})"><img src="assets/logo-sr.png" alt="Señor Rey" style="height:40px;width:auto;vertical-align:-11px;margin-right:9px">SEÑOR <span>REY</span><div data-i18n="logoTag" style="font-family:Arial,sans-serif;font-size:10.5px;letter-spacing:3.5px;color:#C9A227;font-weight:700;text-align:center;margin-top:4px">JEWELRY · PERFUMES · UNIQUE FINDS</div></div>
   <div class="search"><input id="q" type="search" data-i18n-ph="searchPh" placeholder="Search the store…"><button id="qbtn" aria-label="Search">🔍</button></div>
   <div class="icons"><span class="langsw"><button id="langEn" onclick="setLang('en')">EN</button><button id="langEs" onclick="setLang('es')">ES</button></span><a id="acctBtn" data-i18n-title="acctTitleAttr" title="My account" onclick="openAccount()">👤</a><a data-i18n-title="orderStatusTitle" title="Order status" onclick="openOrder()">📦</a><a data-i18n-title="cartTitleAttr" title="Cart" onclick="openCart()">🛒<span class="cartn" id="cartn">0</span></a></div>
 </div>
@@ -1616,7 +1616,7 @@ const PRODUCTS = [
 /* ===== Idioma / Language — inglés por defecto, elección guardada ===== */
 const STR = {
 en: { titleTag:"Señor Rey — Direct Sales", topbar:"Shipping across the U.S. · Secure card payments", searchPh:"Search the store…", orderStatusTitle:"Order status", cartTitleAttr:"Cart", viewGrid:"Grid view", viewList:"List view",
-  heroTag:"JEWELRY · PERFUMES · UNIQUE FINDS · MIAMI", heroH:"Unique pieces. <em>Direct prices.</em>", heroP:"A little of everything, sold by its owner — no middlemen, no marketplace fees. Every item is one of a kind: when it sells, it's gone.", heroBtn:"Shop products",
+  logoTag:"JEWELRY · PERFUMES · UNIQUE FINDS", heroTag:"JEWELRY · PERFUMES · UNIQUE FINDS · MIAMI", heroH:"Unique pieces. <em>Direct prices.</em>", heroP:"A little of everything, sold by its owner — no middlemen, no marketplace fees. Every item is one of a kind: when it sells, it's gone.", heroBtn:"Shop products",
   featured:"Featured products", shopByCat:"Shop by category", recent:"Recently viewed", sortLbl:"Sort", sortFeatured:"Featured", sortPriceAsc:"Price: low to high", sortPriceDesc:"Price: high to low", sortName:"Name A–Z", maxpLbl:"Max price", maxpNone:"No limit", hideSold:"Hide sold", favOnly:"Favorites",
   trust1t:"100% secure payment", trust1:"Your card is processed by Stripe — it never passes through this page.", trust2t:"Secure shipping", trust2:"Discreet packaging. Orders of $200+ ship with signature; orders of $1,000+ are fully insured.", trust3t:"Verified authenticity", trust3:"Every item is inspected before it is listed.", trust4t:"Direct deal", trust4:"No middlemen: you buy straight from the seller.",
   faqH:"Frequently asked questions",
@@ -1644,7 +1644,7 @@ en: { titleTag:"Señor Rey — Direct Sales", topbar:"Shipping across the U.S. �
   confTitle:"✅ Payment complete!", confOrderIs:"Your order number is", confPickup:"📍 Local pickup — we'll contact you to coordinate.", confShip:"📦 Shipping — we'll let you know when it ships, with your tracking number.", confSave:"Save your number: with it and your email you can check the status with the 📦 button at the top right.", thanksToast:"Payment complete! Thanks for your purchase ✓", linkCopied:"Link copied ✓",
   chatBtn:"💬 Help", chatTitle:"💬 Help — Señor Rey", chatPh:"Type your question…", chatSend:"Send", chatGreet:"Hi! \u{1F44B} I'm the Señor Rey assistant. Ask me about shipping, pickup, your order status, or any product.", chatTyping:"Typing…", chatFail:"Sorry, I can't answer right now. Write to us at ventas@senorrey.com and we'll help you right away.", acctTitleAttr:"My account", acctTitle:"My account", tabIn:"Sign in", tabUp:"Create account", fName:"Your name", fEmail:"Email", fPass:"Password", btnIn:"Sign in", btnUp:"Create account", forgot:"Forgot your password?", myOrders:"My orders", noOrders:"You have no orders yet with this email.", signOut:"Sign out", promoCard:"🎁 Create your account and join the promo: the first customer to buy 10 items wins a surprise gift from the store.", ordersFail:"Your orders couldn't load right now.", resetSent:"We emailed you a link to reset your password.", newPassT:"Set a new password", btnSavePass:"Save password", passSaved:"Password updated ✓", helloW:"Hi" },
 es: { titleTag:"Señor Rey — Venta directa", topbar:"Envío a todo EE. UU. · Pago seguro con tarjeta", searchPh:"Buscar en la tienda…", orderStatusTitle:"Estado de mi orden", cartTitleAttr:"Carrito", viewGrid:"Vista en cuadrícula", viewList:"Vista en lista",
-  heroTag:"JOYERÍA · PERFUMES · PIEZAS ÚNICAS · MIAMI", heroH:"Piezas únicas. <em>Precios directos.</em>", heroP:"De todo un poco, vendido por su dueño y sin intermediarios ni fees de marketplace. Cada artículo es único: cuando se vende, desaparece.", heroBtn:"Ver productos",
+  logoTag:"JOYERÍA · PERFUMES · PIEZAS ÚNICAS", heroTag:"JOYERÍA · PERFUMES · PIEZAS ÚNICAS · MIAMI", heroH:"Piezas únicas. <em>Precios directos.</em>", heroP:"De todo un poco, vendido por su dueño y sin intermediarios ni fees de marketplace. Cada artículo es único: cuando se vende, desaparece.", heroBtn:"Ver productos",
   featured:"Productos destacados", shopByCat:"Comprar por categoría", recent:"Vistos recientemente", sortLbl:"Ordenar", sortFeatured:"Destacados", sortPriceAsc:"Precio: menor a mayor", sortPriceDesc:"Precio: mayor a menor", sortName:"Nombre A–Z", maxpLbl:"Precio máx.", maxpNone:"Sin límite", hideSold:"Ocultar vendidos", favOnly:"Favoritos",
   trust1t:"Pago 100% seguro", trust1:"Tu tarjeta se procesa en Stripe — nunca pasa por esta página.", trust2t:"Envío seguro", trust2:"Empaque discreto. Las órdenes de $200+ viajan con firma; las de $1,000+ con seguro por el valor total.", trust3t:"Autenticidad verificada", trust3:"Cada artículo se revisa antes de publicarse.", trust4t:"Trato directo", trust4:"Sin intermediarios: compras directo al vendedor.",
   faqH:"Preguntas frecuentes",
@@ -1705,7 +1705,7 @@ let favs = new Set(JSON.parse(localStorage.getItem('srs_favs') || '[]'));
 let recent = JSON.parse(localStorage.getItem('srs_recent') || '[]');
 const isSold = p => p.status === 'sold' || SOLD.has(p.id);
 const isComing = p => p.status === 'coming';
-const CATS = ["Todos", ...new Set(PRODUCTS.map(p => p.cat))];
+const CATPRIO = ["Joyería", "Perfumes"]; const CATS = ["Todos", ...CATPRIO.filter(c => PRODUCTS.some(p => p.cat === c)), ...new Set(PRODUCTS.map(p => p.cat).filter(c => !CATPRIO.includes(c)))];
 function buildCats(){
   catsEl.innerHTML = '';
   CATS.forEach(c => { const b = document.createElement('button'); b.className = 'chip' + (c === cat ? ' on' : ''); b.textContent = c === 'Todos' ? t('allCat') : catName(c);
@@ -1762,6 +1762,7 @@ function visible(){
   if (sortBy === 'price-asc') list.sort((a, b) => a.price - b.price);
   if (sortBy === 'price-desc') list.sort((a, b) => b.price - a.price);
   if (sortBy === 'name') list.sort((a, b) => pname(a).localeCompare(pname(b)));
+  if (sortBy === 'featured') { const prio = c => c === 'Joyería' ? 0 : c === 'Perfumes' ? 1 : 2; list.sort((a, b) => prio(a.cat) - prio(b.cat)); }
   return list;
 }
 function render(){
