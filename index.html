@@ -1,32 +1,1448 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Señor Rey — Mantenimiento / Maintenance</title>
+<title>Señor Rey — Jewelry, Perfumes & Unique Finds · Miami</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { background:#0A1C38; color:#F5EFE0; font-family: Georgia, 'Times New Roman', serif; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; }
-  .card { max-width:520px; text-align:center; }
-  .brand { font-size:2.4rem; letter-spacing:.14em; color:#C9A227; text-transform:uppercase; }
-  .desc { margin-top:6px; font-size:.95rem; letter-spacing:.22em; text-transform:uppercase; color:#B9C2D0; }
-  .rule { width:64px; height:2px; background:#C9A227; margin:26px auto; }
-  h1 { font-size:1.5rem; font-weight:normal; line-height:1.45; }
-  p { margin-top:14px; font-size:1rem; line-height:1.6; color:#D8DDE6; }
-  .en { color:#9AA7BB; font-size:.92rem; }
-  a.btn { display:inline-block; margin-top:28px; padding:13px 30px; border:1px solid #C9A227; color:#C9A227; text-decoration:none; letter-spacing:.12em; text-transform:uppercase; font-size:.85rem; }
-  a.btn:hover { background:#C9A227; color:#0A1C38; }
+  :root{ --navy:#16283C; --navy2:#1D3247; --gold:#C9A227; --gold2:#E3C766; --cream:#FAF6EE; --paper:#F3ECDD; --ink:#22303C; --mut:#5A6B78; --red:#8A2B2B; --line:#E5DCC6; }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  body{ font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; background:#FFFFFF; color:var(--ink); }
+  .topbar{ background:var(--gold); color:var(--navy); text-align:center; font-size:12px; font-weight:700; letter-spacing:1.5px; padding:7px 10px; text-transform:uppercase; }
+  .shopbar{ position:sticky; top:0; z-index:30; background:var(--navy); color:var(--cream); display:flex; align-items:center; gap:14px; padding:12px 18px; box-shadow:0 2px 10px rgba(0,0,0,.25); }
+  .logo{ font-family:Georgia,serif; font-size:22px; letter-spacing:2px; white-space:nowrap; cursor:pointer; }
+  .logo span{ color:var(--gold); }
+  .search{ flex:1; max-width:520px; margin:0 auto; display:flex; background:#fff; border-radius:24px; overflow:hidden; }
+  .search input{ flex:1; border:0; padding:10px 16px; font-size:14px; outline:none; min-width:0; }
+  .search button{ border:0; background:var(--gold); color:var(--navy); padding:0 18px; font-size:16px; cursor:pointer; }
+  .icons{ display:flex; gap:16px; font-size:20px; align-items:center; }
+  .icons a{ color:var(--cream); text-decoration:none; position:relative; cursor:pointer; }
+  .langsw{ display:flex; border:1px solid #3D546E; border-radius:16px; overflow:hidden; font-size:12px; font-weight:700; }
+  .langsw button{ background:transparent; border:0; color:#C9D4DE; padding:5px 10px; cursor:pointer; font-weight:700; }
+  .langsw button.on{ background:var(--gold); color:var(--navy); }
+  .cartn{ position:absolute; top:-7px; right:-10px; background:var(--gold); color:var(--navy); font-size:10px; font-weight:800; border-radius:50%; width:17px; height:17px; display:flex; align-items:center; justify-content:center; }
+  .cats{ background:#FFF9EC; border-bottom:1px solid var(--line); display:flex; gap:8px; padding:10px 18px; overflow-x:auto; }
+  .chip{ border:1px solid #D9C99A; background:#fff; color:var(--navy); padding:7px 16px; border-radius:20px; font-size:13px; cursor:pointer; white-space:nowrap; }
+  .chip.on{ background:var(--gold); border-color:var(--gold); color:var(--navy); font-weight:700; }
+  .hero{ background:linear-gradient(120deg,#FFF3D6,#FDE9EC); color:var(--navy); text-align:center; padding:40px 18px 34px; }
+  .hero h2{ font-family:Georgia,serif; font-weight:normal; font-size:32px; line-height:1.25; }
+  .hero h2 em{ color:#B8912A; font-style:normal; }
+  .hero p{ color:#54626E; margin:10px auto 18px; max-width:520px; font-size:15px; line-height:1.55; }
+  .hero a{ background:var(--gold); color:var(--navy); font-weight:800; text-decoration:none; padding:12px 26px; border-radius:26px; display:inline-block; }
+  .tiles{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .tile{ position:relative; border-radius:12px; overflow:hidden; height:110px; cursor:pointer; border:1px solid var(--line); }
+  .tile img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .tile span{ position:absolute; left:0; right:0; bottom:0; background:rgba(22,40,60,.72); color:var(--gold2); font-size:14px; font-weight:800; padding:7px 12px; }
+  @media (max-width:560px){ .tile{ height:66px; } .tile span{ font-size:11px; padding:5px 8px; } }
+  .wrap{ max-width:1120px; margin:0 auto; padding:24px 18px 6px; }
+  .secrow{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:14px; }
+  .secrow h3{ font-family:Georgia,serif; font-weight:normal; font-size:23px; }
+  .secrow span{ color:var(--mut); font-size:13px; }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:18px; }
+  @media (max-width:560px){ .grid{ grid-template-columns:repeat(2,1fr); gap:12px; } .logo{ font-size:17px; } .hero h2{ font-size:25px; } }
+  .card{ background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 2px 8px rgba(22,40,60,.06); transition:transform .15s, box-shadow .15s; cursor:pointer; }
+  .card:hover{ transform:translateY(-3px); box-shadow:0 8px 20px rgba(22,40,60,.13); }
+  .ph{ position:relative; aspect-ratio:1/1; background:var(--paper); }
+  .ph img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .badge{ position:absolute; top:10px; left:10px; background:var(--navy); color:var(--cream); font-size:10.5px; font-weight:700; letter-spacing:1.5px; padding:5px 10px; border-radius:4px; text-transform:uppercase; }
+  .badge.off{ background:var(--gold); color:var(--navy); }
+  .badge.sold{ background:var(--red); }
+  .badge.od{ font-size:10px; letter-spacing:.5px; white-space:nowrap; }
+  .bd{ padding:12px 14px 14px; display:flex; flex-direction:column; gap:4px; flex:1; }
+  .brand{ font-size:11px; letter-spacing:2px; color:var(--gold); font-weight:800; text-transform:uppercase; }
+  .bd h4{ font-size:15.5px; font-weight:600; line-height:1.3; }
+  .stars{ color:var(--gold); font-size:13px; }
+  .stars b{ color:var(--mut); font-weight:400; font-size:12px; }
+  .stwrap{ position:relative; display:inline-block; }
+  .stbg{ color:#ddd5c2; }
+  .stfill{ color:var(--gold); position:absolute; left:0; top:0; overflow:hidden; white-space:nowrap; }
+  .stv{ color:var(--mut); font-size:12px; }
+  .pricerow{ margin-top:auto; padding-top:6px; display:flex; align-items:baseline; gap:8px; }
+  .price{ font-size:19px; font-weight:800; color:var(--navy); }
+  .was{ font-size:13.5px; color:#9AA7B1; text-decoration:line-through; }
+  .buy{ display:block; text-align:center; background:var(--gold); color:var(--navy); text-decoration:none; font-weight:800; font-size:14px; padding:11px; border-radius:8px; margin-top:9px; border:0; cursor:pointer; width:100%; }
+  .buy.navy{ background:var(--navy); color:var(--cream); }
+  .buy.off{ background:#D8D2C2; color:#7A7462; pointer-events:none; }
+  .empty{ text-align:center; color:var(--mut); padding:34px 0; display:none; line-height:1.7; }
+  .trust{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; max-width:1120px; margin:26px auto 8px; padding:0 18px; }
+  .trust div{ background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 16px; font-size:13.5px; line-height:1.5; }
+  .trust b{ display:block; font-size:14.5px; margin-bottom:2px; }
+  .faq{ max-width:1120px; margin:30px auto 6px; padding:0 18px; }
+  .faq h3{ color:var(--navy); font-size:21px; margin:0 0 12px; }
+  .faq details{ background:#fff; border:1px solid var(--line); border-radius:10px; margin-bottom:9px; }
+  .faq summary{ cursor:pointer; padding:13px 16px; font-weight:700; color:var(--navy); font-size:14.5px; list-style:none; }
+  .faq summary::-webkit-details-marker{ display:none; }
+  .faq summary::after{ content:"+"; float:right; color:var(--gold); font-size:18px; line-height:1; }
+  .faq details[open ] summary::after{ content:"–"; }
+  .faq details p{ margin:0; padding:0 16px 14px; font-size:13.5px; line-height:1.55; color:var(--ink); }
+  .wabtn{ position:fixed; left:16px; bottom:16px; z-index:55; width:56px; height:56px; border-radius:50%; background:#25D366; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 22px rgba(0,0,0,.3); }
+  .wabtn svg{ width:30px; height:30px; fill:#fff; }
+  .chatbtn{ position:fixed; right:16px; bottom:16px; z-index:55; background:var(--navy); color:var(--cream); border:2px solid var(--gold); border-radius:28px; padding:12px 18px; font-size:15px; font-weight:700; cursor:pointer; box-shadow:0 8px 22px rgba(0,0,0,.3); }
+  .chatpanel{ position:fixed; right:16px; bottom:74px; z-index:65; width:min(92vw,360px); height:min(520px,72vh); background:#fff; border:1px solid var(--line); border-radius:14px; box-shadow:0 14px 40px rgba(0,0,0,.3); display:none; flex-direction:column; overflow:hidden; }
+  .chatpanel.open{ display:flex; }
+  .chathead{ background:var(--navy); color:var(--cream); padding:12px 14px; display:flex; align-items:center; justify-content:space-between; font-weight:700; font-size:14.5px; }
+  .chathead button{ background:none; border:0; color:var(--cream); font-size:17px; cursor:pointer; }
+  .chatmsgs{ flex:1; overflow-y:auto; padding:12px; display:flex; flex-direction:column; gap:8px; background:var(--cream); }
+  .cbub{ max-width:85%; padding:9px 12px; border-radius:14px; font-size:13.5px; line-height:1.5; white-space:pre-wrap; }
+  .cbub.bot{ background:#fff; border:1px solid var(--line); align-self:flex-start; border-bottom-left-radius:4px; }
+  .cbub.me{ background:var(--navy); color:var(--cream); align-self:flex-end; border-bottom-right-radius:4px; }
+  .chatrow{ display:flex; gap:8px; padding:10px; border-top:1px solid var(--line); background:#fff; }
+  .chatrow input{ flex:1; border:1px solid var(--line); border-radius:20px; padding:10px 14px; font-size:16px; outline:none; min-width:0; }
+  .chatrow button{ background:var(--gold); color:var(--navy); border:0; border-radius:20px; padding:0 16px; font-weight:800; cursor:pointer; }
+  footer{ background:var(--navy); color:#B9C4CE; margin-top:28px; padding:26px 18px; }
+  .fin{ max-width:1120px; margin:0 auto; display:flex; flex-wrap:wrap; gap:22px; justify-content:space-between; font-size:13px; line-height:1.7; }
+  .fin b{ color:var(--cream); display:block; margin-bottom:4px; letter-spacing:1px; }
+  .fin a{ color:inherit; }
+  .pay{ text-align:center; border-top:1px solid #2A4258; margin-top:18px; padding-top:14px; font-size:12.5px; letter-spacing:1px; }
+
+  /* ===== Barra de herramientas / vistas ===== */
+  .toolbar{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:16px; }
+  .toolbar label{ font-size:13px; color:var(--mut); display:flex; align-items:center; gap:6px; }
+  .toolbar select{ padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; font-size:13.5px; color:var(--ink); }
+  .tbtn{ border:1px solid var(--line); background:#fff; color:var(--ink); padding:8px 13px; border-radius:8px; font-size:13.5px; cursor:pointer; }
+  .tbtn.on{ background:var(--navy); color:var(--cream); border-color:var(--navy); }
+  .views{ margin-left:auto; display:flex; gap:6px; }
+  .grid.list{ grid-template-columns:1fr; }
+  .grid.list .card{ flex-direction:row; }
+  .grid.list .ph{ width:170px; flex:none; aspect-ratio:1/1; }
+  @media (max-width:560px){ .grid.list .ph{ width:120px; } }
+  .heart{ position:absolute; bottom:8px; right:8px; background:rgba(255,255,255,.92); border:0; width:34px; height:34px; border-radius:50%; font-size:16px; cursor:pointer; color:#B0BEC9; box-shadow:0 1px 5px rgba(0,0,0,.18); }
+  .heart.on{ color:#C0392B; }
+  .quickadd{ margin-top:8px; }
+
+  /* ===== Comentarios ===== */
+  .comments{ grid-column:1 / -1; background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px; margin-top:6px; }
+  .comments h3{ font-family:Georgia,serif; font-weight:normal; font-size:20px; margin-bottom:12px; }
+  .comment{ border-top:1px solid var(--line); padding:12px 0; }
+  .comment:first-of-type{ border-top:0; }
+  .comment .who{ font-weight:bold; font-size:14px; }
+  .comment .when{ color:var(--mut); font-size:12px; margin-left:8px; }
+  .comment .txt{ font-size:14.5px; line-height:1.5; margin-top:4px; }
+  .vbadge{ color:var(--gold); font-size:11px; font-weight:700; letter-spacing:.5px; margin-left:8px; text-transform:uppercase; }
+  .cform input, .cform textarea, .cform select{ background:#131F30; color:#E8EDF1; border-color:#2A3D55; }
+  .locknote{ background:#0D1520; border:1px dashed #2A3D55; color:#A9B8C4; border-radius:10px; padding:12px 14px; font-size:14px; line-height:1.55; }
+  .gv-t{ font-size:14px; font-weight:600; color:#E8EDF1; margin-top:4px; }
+  .asbuyer{ font-size:14px; color:var(--gold2); }
+  .cform{ border-top:1px solid var(--line); margin-top:14px; padding-top:14px; display:grid; gap:9px; }
+  .cform input, .cform textarea, .cform select{ padding:10px 12px; border:1px solid var(--line); border-radius:9px; font-size:14.5px; font-family:inherit; width:100%; }
+  .cform textarea{ min-height:74px; resize:vertical; }
+  .cempty{ color:var(--mut); font-size:14px; padding:8px 0; }
+  /* ===== Lightbox ===== */
+  .lightbox{ position:fixed; inset:0; background:rgba(8,15,24,.94); z-index:80; display:none; align-items:center; justify-content:center; cursor:zoom-out; }
+  .lightbox.open{ display:flex; }
+  .lightbox img{ max-width:94vw; max-height:92vh; border-radius:10px; }
+  /* ===== Relacionados / recientes ===== */
+  .rel{ max-width:1020px; margin:0 auto; padding:0 18px 30px; }
+  .rel h3{ font-family:Georgia,serif; font-weight:normal; font-size:20px; margin-bottom:12px; }
+  .relgrid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; }
+  .mini{ background:#fff; border:1px solid var(--line); border-radius:10px; overflow:hidden; cursor:pointer; }
+  .mini img{ width:100%; aspect-ratio:1/1; object-fit:cover; display:block; background:var(--paper); }
+  .mini div{ padding:8px 10px; font-size:13px; line-height:1.35; }
+  .mini b{ color:var(--navy); }
+  .share{ background:#fff; border:1px solid var(--line); color:var(--ink); }
+  /* ===== Vista de producto ===== */
+  .sheet{ position:fixed; inset:0; z-index:50; background:var(--cream); overflow-y:auto; display:none; }
+  .sheet.open{ display:block; }
+  .sheetbar{ position:sticky; top:0; background:var(--navy); color:var(--cream); display:flex; align-items:center; gap:12px; padding:12px 18px; z-index:2; }
+  .sheetbar button{ background:none; border:0; color:var(--cream); font-size:20px; cursor:pointer; }
+  .sheetbar div{ font-family:Georgia,serif; letter-spacing:1.5px; font-size:15px; }
+  .detail{ max-width:1020px; margin:0 auto; padding:20px 18px 34px; display:grid; grid-template-columns:1fr 1fr; gap:26px; }
+  @media (max-width:760px){ .detail{ grid-template-columns:1fr; } }
+  .gal .main{ aspect-ratio:1/1; background:var(--paper); border-radius:12px; overflow:hidden; border:1px solid var(--line); }
+  .gal .main img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .gal .main video{ width:100%; height:100%; object-fit:cover; display:block; }
+  .thumbs{ display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+  .thumbs img{ width:64px; height:64px; object-fit:cover; border-radius:8px; border:2px solid transparent; cursor:pointer; }
+  .thumbs img.on{ border-color:var(--gold); }
+  .info h2{ font-family:Georgia,serif; font-weight:normal; font-size:26px; line-height:1.3; margin:4px 0 6px; }
+  .info .pricerow{ margin:10px 0 4px; }
+  .info .price{ font-size:27px; }
+  .info .was{ font-size:16px; }
+  .desc{ font-size:15px; line-height:1.65; color:#3D4C59; margin:12px 0; white-space:pre-line; }
+  .meta{ font-size:13.5px; color:var(--mut); line-height:1.8; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:10px 0; margin:12px 0 16px; }
+  .btnrow{ display:flex; flex-direction:column; gap:10px; }
+  /* ===== Carrito ===== */
+  .backdrop{ position:fixed; inset:0; background:rgba(10,20,32,.5); z-index:60; display:none; }
+  .backdrop.open{ display:block; }
+  .drawer{ position:fixed; top:0; right:0; bottom:0; width:min(380px,92vw); background:#fff; z-index:61; transform:translateX(105%); transition:transform .25s; display:flex; flex-direction:column; box-shadow:-6px 0 24px rgba(0,0,0,.25); }
+  .drawer.open{ transform:none; }
+  .drawer header{ background:var(--navy); color:var(--cream); padding:15px 18px; display:flex; justify-content:space-between; align-items:center; font-family:Georgia,serif; letter-spacing:1px; }
+  .drawer header button{ background:none; border:0; color:var(--cream); font-size:20px; cursor:pointer; }
+  .citems{ flex:1; overflow-y:auto; padding:14px 16px; display:flex; flex-direction:column; gap:12px; }
+  .citem{ display:flex; gap:12px; border:1px solid var(--line); border-radius:10px; padding:10px; }
+  .citem img{ width:64px; height:64px; object-fit:cover; border-radius:8px; background:var(--paper); }
+  .citem .nm{ font-size:14px; font-weight:600; line-height:1.35; flex:1; }
+  .citem .pr{ font-weight:800; color:var(--navy); font-size:14.5px; margin-top:3px; }
+  .citem button{ background:none; border:0; color:var(--red); font-size:17px; cursor:pointer; align-self:flex-start; }
+  .cempty{ text-align:center; color:var(--mut); padding:30px 0; line-height:1.7; }
+  .cfoot{ border-top:1px solid var(--line); padding:15px 18px; }
+  .cfoot .row{ display:flex; justify-content:space-between; font-size:15px; margin-bottom:4px; }
+  .cfoot .row.total{ font-size:18px; font-weight:800; color:var(--navy); }
+  .cfoot small{ color:var(--mut); display:block; margin:6px 0 10px; line-height:1.5; }
+  .notice{ background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:10px 12px; font-size:13px; line-height:1.55; margin-top:10px; display:none; }
+  .toast{ position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(80px); background:var(--navy); color:var(--cream); padding:12px 20px; border-radius:24px; font-size:14px; z-index:70; transition:transform .3s; box-shadow:0 6px 20px rgba(0,0,0,.3); }
+  .toast.show{ transform:translateX(-50%); }
+
+  .dmethod{ border:1px solid #e3e7ee; border-radius:10px; padding:10px 12px; margin-bottom:10px; }
+  .dmethod .dm-t{ font-weight:700; margin-bottom:6px; }
+  .dmethod label{ display:inline-flex; align-items:center; gap:5px; margin-right:14px; cursor:pointer; }
+  .dmethod .dm-note{ font-size:12px; color:#5a6a7d; margin-top:6px; }
+  #confirmbox .cf-in{ background:#eaf7ee; border:1px solid #bfe6cc; border-radius:12px; padding:16px 18px; }
+  .cf-t{ font-size:19px; font-weight:800; } .cf-n{ font-size:17px; margin-top:4px; } .cf-s{ color:#33503c; margin-top:4px; font-size:14px; }
+  .omodal{ position:fixed; inset:0; background:rgba(8,15,24,.7); z-index:90; display:none; align-items:flex-start; justify-content:center; padding:40px 14px; overflow:auto; }
+  .omodal.open{ display:flex; }
+  #tmodal{ z-index:95; }
+  .tcard{ color:#2B2620; background:#fff; border-radius:14px; max-width:560px; width:100%; padding:20px; position:relative; box-sizing:border-box; display:flex; flex-direction:column; max-height:calc(100vh - 60px); }
+  .tcard h3{ margin:0 24px 4px 0; color:var(--navy); }
+  .tcard .ox{ position:absolute; top:10px; right:12px; background:none; border:0; font-size:18px; cursor:pointer; }
+  .thint{ font-size:12.5px; color:#5A6B78; margin:2px 0 8px; }
+  .tscroll{ overflow-y:auto; -webkit-overflow-scrolling:touch; border:1px solid #E5DCC6; border-radius:10px; padding:12px 16px; margin-bottom:12px; flex:1 1 auto; min-height:140px; background:#FFFDF8; }
+  .tscroll h1{ font-size:18px; color:var(--navy); margin:0 0 4px; }
+  .tscroll .fecha{ color:#5A6B78; font-size:12px; margin-bottom:6px; }
+  .tscroll h2{ font-size:15.5px; color:var(--navy); margin:15px 0 4px; }
+  .tscroll p, .tscroll li{ font-size:14.5px; line-height:1.65; color:#2B2620; }
+  .tscroll ul{ padding-left:18px; margin:4px 0; }
+  .tscroll .final{ background:#FAF6EE; border:1px solid #E5DCC6; border-left:4px solid var(--gold); border-radius:8px; padding:10px 12px; margin-top:6px; }
+  #tAccept:disabled{ opacity:.45; cursor:not-allowed; }
+  .ocard{ background:#fff; border-radius:14px; max-width:420px; width:100%; padding:20px; position:relative; box-sizing:border-box; }
+  .ocard h3{ margin:0 0 12px; }
+  .ocard input{ width:100%; box-sizing:border-box; padding:10px 12px; margin-bottom:10px; border:1px solid #ccd4de; border-radius:8px; font-size:15px; }
+  .ocard .ox{ position:absolute; top:10px; right:12px; background:none; border:0; font-size:18px; cursor:pointer; }
+  .oresult{ margin-top:14px; } .o-num{ font-size:16px; } .o-items{ color:#44505c; margin:4px 0 10px; font-size:14px; }
+  .atabs{ display:flex; gap:8px; margin-bottom:14px; }
+  .atabs button{ flex:1; padding:9px; border-radius:8px; border:1px solid #ccd4de; background:#f4f6f8; cursor:pointer; font-weight:600; font-size:14.5px; }
+  .atabs button.on{ background:var(--navy); color:var(--cream); border-color:var(--navy); }
+  .aerr{ color:var(--red); font-size:13.5px; min-height:18px; margin:2px 0 8px; }
+  .alink{ color:var(--navy); font-size:13.5px; cursor:pointer; text-decoration:underline; background:none; border:0; padding:0; }
+  .auser{ font-size:16px; margin-bottom:2px; }
+  .aemail{ color:#5A6B78; font-size:13.5px; margin-bottom:6px; }
+  .promo{ background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin:14px 0; font-size:14.5px; }
+  .promo .pt{ font-weight:700; margin-bottom:4px; }
+  .promo .pbar{ background:#e7dfc9; border-radius:6px; height:12px; overflow:hidden; margin:8px 0 2px; }
+  .promo .pfill{ background:var(--gold); height:100%; }
+  .aord{ border-top:1px solid var(--line); padding-top:12px; margin-top:12px; }
+  .lb{ margin:14px 0 4px; }
+  .lb .lt{ font-weight:700; margin-bottom:6px; }
+  .lbrow{ display:flex; align-items:center; padding:7px 10px; border-radius:8px; font-size:14.5px; }
+  .lbrow:nth-child(odd){ background:#faf7ef; }
+  .lbrow.me{ background:var(--gold); color:var(--navy); font-weight:700; }
+  .lbpos{ font-weight:800; margin-right:10px; min-width:26px; }
+  .lbitems{ margin-left:auto; font-weight:700; }
+  .prules{ margin:12px 0; border:1px solid var(--line); border-radius:10px; padding:10px 12px; background:#fff; text-align:left; }
+  .prules summary{ cursor:pointer; font-weight:700; }
+  .prules ul{ margin:8px 0 2px; padding-left:18px; }
+  .prules li{ margin:4px 0; font-size:13.5px; line-height:1.45; }
+  .gbtn{ display:block; width:100%; margin-top:10px; padding:13px; border:1.5px solid var(--navy); background:#fff; color:var(--navy); border-radius:10px; font-weight:700; cursor:pointer; font-size:15px; }
+  #acctBtn.on{ background:var(--gold); color:var(--navy); border-radius:50%; width:27px; height:27px; display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; }
+  .steps{ display:flex; gap:6px; margin:10px 0; }
+  .step{ flex:1; text-align:center; font-size:12px; color:#8a97a5; border-top:3px solid #dde3ea; padding-top:6px; }
+  .step.on{ color:#127a3e; border-color:#127a3e; font-weight:700; }
+  .o-track{ margin-top:8px; } .o-err{ color:#b3261e; } .o-note{ margin-top:8px; color:#33503c; }
+
+  /* ===== Móvil (teléfonos) ===== */
+  @media (max-width:640px){
+    .topbar{ font-size:10.5px; letter-spacing:1px; padding:6px 8px; }
+    .shopbar{ flex-wrap:wrap; gap:10px; padding:10px 12px; }
+    .logo{ font-size:19px; letter-spacing:1.5px; }
+    .icons{ gap:14px; font-size:19px; margin-left:auto; }
+    .search{ order:3; flex:1 1 100%; max-width:none; margin:0; }
+    .search input{ font-size:16px; padding:11px 16px; }
+    .search button{ padding:0 20px; }
+    .cats{ padding:8px 10px; }
+    .hero{ padding:28px 16px 24px; }
+    .hero p{ font-size:14px; }
+    .wrap{ padding-left:12px; padding-right:12px; }
+    .toolbar{ gap:8px; font-size:13px; }
+    .toolbar select{ max-width:46vw; }
+    .trust{ grid-template-columns:1fr 1fr; gap:10px; padding:0 12px; font-size:13px; }
+    .fin{ flex-direction:column; gap:12px; }
+    .detail{ padding:14px 12px 26px; gap:16px; }
+    .sheetbar{ padding:10px 12px; }
+    .ocard{ padding:16px; }
+    .step{ font-size:11px; }
+    .drawer{ width:100vw; }
+  }
+
+.notes{margin:20px 0 6px}
+.notes h3{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#b8860b;margin:0 0 12px}
+.nrow{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}
+.nlbl{flex:0 0 88px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8a8378;padding-top:11px}
+.nchips{display:flex;flex-wrap:wrap;gap:8px}
+.nchip{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid #e3ddcf;border-radius:999px;padding:4px 13px 4px 4px;font-size:13px;color:#16283C}
+.nchip img{width:30px;height:30px;border-radius:50%;object-fit:cover;display:block}
+/* ===== Estilo Tiffany (Señor Rey) + animaciones ===== */
+  .shopbar{ background:#fff; color:var(--navy); box-shadow:none; border-bottom:1px solid var(--line); }
+  .logo{ font-family:Georgia,serif; letter-spacing:2px; font-weight:normal; }
+  .logo span{ color:#B8912A; }
+  .icons a{ color:var(--navy); }
+  .langsw button{ color:#5A6B78; }
+  .search{ border:1px solid var(--line); }
+  .cats{ background:#fff; border-bottom:1px solid var(--line); }
+  .chip{ border:0; background:transparent; color:var(--navy); border-radius:0; letter-spacing:1.5px; text-transform:uppercase; font-size:12px; padding:7px 10px; }
+  .chip.on{ background:transparent; color:var(--navy); font-weight:800; box-shadow:inset 0 -2px 0 var(--gold); }
+  .hero{ position:relative; overflow:hidden; background:#16283C; color:#fff; padding:64px 18px 56px; }
+  .hero::before{ content:''; position:absolute; inset:0; background:url('assets/maahir-black-1.jpg') center/cover; animation:kb 24s ease-in-out infinite alternate; }
+  .hero::after{ content:''; position:absolute; inset:0; background:linear-gradient(rgba(16,30,48,.20),rgba(16,30,48,.48)); }
+  .hero h2,.hero p,.hero a{ position:relative; z-index:1; }
+  .hero h2{ color:#fff; font-size:36px; }
+  .hero h2 em{ color:var(--gold2); }
+  .hero p{ color:#E8EDF1; }
+  .hero a{ background:#fff; color:var(--navy); border-radius:2px; letter-spacing:2px; text-transform:uppercase; font-size:12.5px; padding:13px 30px; }
+  @keyframes kb{ from{ transform:scale(1); } to{ transform:scale(1.09); } }
+  .sechead{ font-family:Georgia,serif; font-weight:normal; font-size:23px; color:var(--navy); text-align:center; margin-bottom:14px; }
+  .grid{ gap:30px 20px; }
+  .card{ border:0; border-radius:0; box-shadow:none; background:#fff; }
+  .card:hover{ transform:none; box-shadow:none; }
+  .card:hover .ph img{ transform:scale(1.04); }
+  .ph{ background:#FBFAF7; }
+  .ph img{ transition:transform .8s ease; }
+  .bd{ text-align:center; align-items:center; padding:14px 10px 6px; }
+  .brand{ font-family:Georgia,serif; font-size:15px; letter-spacing:.5px; color:var(--navy); font-weight:normal; text-transform:none; }
+  .bd h4{ font-size:13.5px; font-weight:400; color:#44505C; }
+  .pricerow{ justify-content:center; margin-top:2px; }
+  .price{ font-size:15px; font-weight:400; color:var(--ink); }
+  .was{ font-size:13px; }
+  .buy{ border-radius:2px; letter-spacing:1px; }
+  .tile{ border:0; border-radius:0; height:auto; overflow:visible; background:none; }
+  .tile img{ height:auto; aspect-ratio:1/1; }
+  .tile span{ position:static; background:none; color:var(--navy); display:block; text-align:center; font-size:12px; letter-spacing:2px; text-transform:uppercase; font-weight:700; padding:9px 4px 0; }
+  .tile span::after{ content:''; display:block; width:34px; height:2px; background:var(--gold); margin:6px auto 0; }
+  .trust div{ border:0; border-radius:0; text-align:center; padding:10px 14px; }
+  .trust b{ font-family:Georgia,serif; font-weight:normal; font-size:16.5px; color:var(--navy); }
+  .faq h3{ font-family:Georgia,serif; font-weight:normal; font-size:23px; text-align:center; }
+  .rv{ opacity:0; transform:translateY(16px); transition:opacity .7s ease,transform .7s ease; }
+  .rv.in{ opacity:1; transform:none; }
+  @media (max-width:560px){ .hero{ padding:42px 16px 38px; } .hero h2{ font-size:26px; } }
+  @media (prefers-reduced-motion: reduce){ .hero::before{ animation:none; } .rv{ opacity:1; transform:none; transition:none; } .ph img{ transition:none; } }
+
+  /* ===== Tema oscuro — la muestra que aprobó Rey ===== */
+  body{ background:#0D1520; color:#E8EDF1; }
+  .topbar{ background:#0D1520; color:#93A5B5; border-bottom:1px solid #22344A; }
+  .giftbar{ background:var(--gold); color:#16283C; text-align:center; font-size:13.5px; font-weight:700; padding:9px 12px; letter-spacing:.3px; line-height:1.45; }
+  .giftbar b{ font-weight:900; text-transform:uppercase; }
+  @media (max-width:560px){ .giftbar{ font-size:12px; padding:8px 10px; } }
+  .shopbar{ background:#0D1520; color:#F7F1E3; border-bottom:1px solid #22344A; flex-direction:column; align-items:center; gap:9px; padding:16px 18px 13px; }
+  .logo{ width:100%; text-align:center; font-size:24px; }
+  .icons{ position:absolute; top:16px; right:14px; }
+  .icons a{ color:#C9D4DE; }
+  .langsw button{ color:#93A5B5; }
+  .search{ background:#131F30; border:1px solid #2A3D55; max-width:440px; width:100%; }
+  .search button{ background:#1D3247; }
+  .cats{ background:#0D1520; border-bottom:1px solid #22344A; justify-content:center; }
+  .chip{ color:#C9D4DE; }
+  .chip.on{ color:#fff; box-shadow:inset 0 -2px 0 var(--gold); }
+  .hero p{ display:none; }
+  .hero a{ background:#0D1520; color:#fff; border:1px solid rgba(255,255,255,.65); }
+  .sechead{ color:#F7F1E3; }
+  .tile span{ color:#E8EDF1; }
+  .secrow h3{ color:#F7F1E3; }
+  .secrow span{ color:#93A5B5; }
+  .toolbar label{ color:#93A5B5; }
+  .toolbar select{ background:#131F30; border-color:#2A3D55; color:#E8EDF1; }
+  .tbtn{ background:#131F30; border-color:#2A3D55; color:#E8EDF1; }
+  .tbtn.on{ background:var(--gold); border-color:var(--gold); color:var(--navy); }
+  .card{ background:transparent; }
+  .ph{ background:#131F30; }
+  .brand{ color:#F7F1E3; }
+  .bd h4{ color:#A9B8C4; }
+  .price{ color:#F7F1E3; }
+  .was{ color:#6E8091; }
+  .buy.navy{ background:transparent; color:var(--gold2); border:1px solid var(--gold); }
+  .trust div{ background:transparent; color:#A9B8C4; }
+  .trust b{ color:#F7F1E3; }
+  .faq h3{ color:#F7F1E3; }
+  .faq details{ background:#111D2C; border-color:#22344A; }
+  .faq summary{ color:#F7F1E3; }
+  .faq details p{ color:#A9B8C4; }
+  footer{ background:#0A111B; border-top:1px solid #22344A; }
+  .empty{ color:#93A5B5; }
+  .sheet{ background:#0D1520; color:#E8EDF1; }
+  .sheetbar{ background:#0A111B; border-bottom:1px solid #22344A; }
+  .gal .main{ background:#131F30; border-color:#22344A; }
+  .desc{ color:#C3CFDA; }
+  .meta{ color:#93A5B5; border-color:#22344A; }
+  .comments{ background:#111D2C; border-color:#22344A; color:#E8EDF1; }
+  .mini{ background:#111D2C; border-color:#22344A; color:#E8EDF1; }
+  .nchip{ background:#131F30; border-color:#2A3D55; color:#E8EDF1; }
+  .nlbl{ color:#F7F1E3; }
+  .notice{ background:#111D2C; border-color:#22344A; }
+  .share{ background:#131F30; border-color:#2A3D55; color:#E8EDF1; }
+  .ocard,.drawer,.chatpanel{ color:var(--ink); }
+  @media (max-width:560px){ .logo{ font-size:20px; } .icons{ position:static; } }
+
+  /* ===== Hero con imágenes rotando (slideshow de productos) ===== */
+  .hero::before{ content:none; animation:none; }
+  .hero::after{ z-index:1; }
+  .hero h2,.hero p,.hero a{ z-index:2; }
+  .hero{ min-height:0; display:block; padding:0; }
+  .hero::after{ display:none; }
+  .heroslides{ position:relative; inset:auto; height:340px; }
+  .herotext{ text-align:center; padding:20px 18px 26px; }
+  .herotext h2{ margin:0 0 14px; }
+  .hslide{ position:absolute; inset:0; opacity:0; animation:hfade 45s ease-in-out infinite; }
+  .hslide::before{ content:''; position:absolute; inset:0; background-image:var(--bg); background-position:center; background-size:cover; filter:blur(16px) brightness(.5); transform:scale(1.25); }
+  .hslide::after{ content:''; position:absolute; inset:0; background-image:var(--bg); background-position:center; background-size:contain; background-repeat:no-repeat; }
+  @keyframes hfade{ 0%{ opacity:0; transform:scale(1.02); } 2%{ opacity:1; } 11%{ opacity:1; } 13%{ opacity:0; transform:scale(1.06); } 100%{ opacity:0; transform:scale(1.06); } }
+  #heroCta{ cursor:pointer; background:var(--gold); color:var(--navy); border:0; border-radius:3px; letter-spacing:1.5px; box-shadow:0 6px 18px rgba(0,0,0,.35); transition:opacity .18s ease, transform .18s ease; }
+  #heroCta.swap{ opacity:0; transform:translateY(4px); }
+  #heroCta.off{ background:#16283C; color:var(--gold2); border:1.5px dashed var(--gold); box-shadow:none; pointer-events:none; }
+  @media (max-width:560px){ .heroslides{ height:280px; } }
+
+  /* ===== Versión desktop: aprovechar la pantalla grande ===== */
+  @media (min-width:900px){
+    .logo{ font-size:27px; }
+    .heroslides{ height:460px; }
+    .herotext{ padding:26px 18px 32px; }
+    .herotext h2{ font-size:34px; }
+    .sechead{ font-size:24px; }
+    .secrow h3{ font-size:24px; }
+    .tiles{ gap:22px; }
+    .tile img{ aspect-ratio:16/10; }
+    .grid{ grid-template-columns:repeat(auto-fill,minmax(215px,1fr)); gap:34px 24px; }
+    .trust{ grid-template-columns:repeat(4,1fr); }
+  }
+  @media (prefers-reduced-motion: reduce){ .hslide{ animation:none; } .hslide:first-child{ opacity:1; } }
 </style>
 </head>
 <body>
-  <div class="card">
-    <div class="brand">Señor Rey</div>
-    <div class="desc">Joyería · Perfumes · Piezas Únicas · Miami</div>
-    <div class="rule"></div>
-    <h1>Estamos en mantenimiento</h1>
-    <p>Estamos actualizando la tienda y volvemos muy pronto. Si necesitas algo, escríbenos por WhatsApp y te atendemos enseguida.</p>
-    <p class="en">We are updating the store and will be right back. For anything you need, message us on WhatsApp and we will help you right away.</p>
-    <a class="btn" href="https://wa.me/17865290057">WhatsApp</a>
+<!-- Modo mantenimiento: se activa poniendo MAINTENANCE = true en el script principal -->
+<div id="maint" style="display:none;position:fixed;inset:0;z-index:999;background:var(--navy);color:var(--cream);align-items:center;justify-content:center;text-align:center;padding:24px">
+  <div>
+    <div style="font-family:Georgia,serif;font-size:24px;letter-spacing:2px;margin-bottom:14px">SEÑOR <span style="color:var(--gold)">REY</span></div>
+    <div style="font-size:17px;line-height:1.6">🛠️ We're doing a quick maintenance — we'll be back in a few minutes.<br>Estamos haciendo un mantenimiento rápido — volvemos en unos minutos.</div>
+    <div style="margin-top:14px;font-size:14px;color:#B9C4CE">ventas@senorrey.com</div>
   </div>
+</div>
+<div class="topbar" data-i18n="topbar">Shipping across the U.S. · Secure card payments</div>
+<div class="giftbar" data-i18n="giftbar">🎁 <b>Free Club de Nuit Intense</b> with any order over $300 · Only 5 available · Until Dec 6 · One per order, on merchandise subtotal</div>
+<div class="shopbar">
+  <div class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})"><img src="assets/logo-sr.png" alt="Señor Rey" style="height:40px;width:auto;vertical-align:-11px;margin-right:9px">SEÑOR <span>REY</span><div data-i18n="logoTag" style="font-family:Arial,sans-serif;font-size:10.5px;letter-spacing:3.5px;color:#C9A227;font-weight:700;text-align:center;margin-top:4px">JEWELRY · PERFUMES · UNIQUE FINDS</div></div>
+  <div class="search"><input id="q" type="search" data-i18n-ph="searchPh" placeholder="Search the store…"><button id="qbtn" aria-label="Search">🔍</button></div>
+  <div class="icons"><span class="langsw"><button id="langEn" onclick="setLang('en')">EN</button><button id="langEs" onclick="setLang('es')">ES</button></span><a id="acctBtn" data-i18n-title="acctTitleAttr" title="My account" onclick="openAccount()">👤</a><a data-i18n-title="orderStatusTitle" title="Order status" onclick="openOrder()">📦</a><a data-i18n-title="cartTitleAttr" title="Cart" onclick="openCart()">🛒<span class="cartn" id="cartn">0</span></a></div>
+</div>
+<nav class="cats" id="cats"></nav>
+<section class="hero">
+  <div class="heroslides"><div class="hslide" style="--bg:url('assets/se186-1.jpg')"></div><div class="hslide" style="--bg:url('assets/rope-1.jpg');animation-delay:5s"></div><div class="hslide" style="--bg:url('assets/x6mmg-1.jpg');animation-delay:10s"></div><div class="hslide" style="--bg:url('assets/caridad-1.jpg');animation-delay:15s"></div><div class="hslide" style="--bg:url('assets/afnan-9pm-hero.jpg');animation-delay:20s"></div><div class="hslide" style="--bg:url('assets/maahir-black-1.jpg');animation-delay:25s"></div><div class="hslide" style="--bg:url('assets/lattafa-khamrah-hero.jpg');animation-delay:30s"></div><div class="hslide" style="--bg:url('assets/lattafa-asad-hero.jpg');animation-delay:35s"></div><div class="hslide" style="--bg:url('assets/club-de-nuit-intense-hero.jpg');animation-delay:40s"></div></div><div class="hslide" style="--bg:url('assets/afnan-9pm-hero.jpg');animation-delay:5s"></div><div class="hslide" style="--bg:url('assets/se186-1.jpg');animation-delay:10s"></div><div class="hslide" style="--bg:url('assets/lattafa-khamrah-hero.jpg');animation-delay:15s"></div><div class="hslide" style="--bg:url('assets/caridad-1.jpg');animation-delay:20s"></div><div class="hslide" style="--bg:url('assets/lattafa-asad-hero.jpg');animation-delay:25s"></div><div class="hslide" style="--bg:url('assets/rope-1.jpg');animation-delay:30s"></div><div class="hslide" style="--bg:url('assets/club-de-nuit-intense-hero.jpg');animation-delay:35s"></div><div class="hslide" style="--bg:url('assets/x6mmg-1.jpg');animation-delay:40s"></div></div>
+  <div class="herotext">
+  <div data-i18n="heroTag" style="letter-spacing:3px;font-size:13px;color:var(--gold);font-weight:700;margin-bottom:10px">JEWELRY · PERFUMES · UNIQUE FINDS · MIAMI</div>
+  <h2 data-i18n="heroH">Unique pieces. <em>Direct prices.</em></h2>
+  <p data-i18n="heroP">A little of everything, sold by its owner — no middlemen, no marketplace fees. Every item is one of a kind: when it sells, it's gone.</p>
+  <a id="heroCta">Shop products</a>
+  </div>
+</section>
+<div class="wrap" style="padding-top:20px"><h3 class="sechead" data-i18n="shopByCat">Shop by category</h3><div class="tiles" id="tiles"></div></div>
+<div class="wrap" id="confirmbox" style="display:none"></div>
+<div class="wrap" id="productos">
+  <div class="secrow"><h3 data-i18n="featured">Featured products</h3><span id="count"></span></div>
+  <div class="toolbar">
+    <label><span data-i18n="sortLbl">Sort</span> <select id="sort"><option value="featured" data-i18n="sortFeatured">Featured</option><option value="price-asc" data-i18n="sortPriceAsc">Price: low to high</option><option value="price-desc" data-i18n="sortPriceDesc">Price: high to low</option><option value="name" data-i18n="sortName">Name A–Z</option></select></label>
+    <label><span data-i18n="maxpLbl">Max price</span> <select id="maxp"><option value="0" data-i18n="maxpNone">No limit</option><option value="500">$500</option><option value="1000">$1,000</option><option value="2500">$2,500</option><option value="5000">$5,000</option></select></label>
+    <label><input type="checkbox" id="hidesold"> <span data-i18n="hideSold">Hide sold</span></label>
+    <button class="tbtn" id="favonly">♥ <span data-i18n="favOnly">Favorites</span></button>
+    <div class="views"><button class="tbtn on" id="vgrid" data-i18n-title="viewGrid" title="Grid view">▦</button><button class="tbtn" id="vlist" data-i18n-title="viewList" title="List view">☰</button></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty"></div>
+</div>
+<div class="wrap" id="recentwrap" style="display:none"><div class="secrow"><h3 data-i18n="recent">Recently viewed</h3></div><div class="relgrid" id="recent"></div></div>
+<div class="trust">
+  <div><b data-i18n="trust1t">100% secure payment</b><span data-i18n="trust1">Your card is processed by Stripe — it never passes through this page.</span></div>
+  <div><b data-i18n="trust2t">Secure shipping</b><span data-i18n="trust2">Discreet packaging. Orders of $200+ ship with signature; orders of $1,000+ are fully insured.</span></div>
+  <div><b data-i18n="trust3t">Verified authenticity</b><span data-i18n="trust3">Every item is inspected before it is listed.</span></div>
+  <div><b data-i18n="trust4t">Direct deal</b><span data-i18n="trust4">No middlemen: you buy straight from the seller.</span></div>
+</div>
+<div class="faq" id="faq">
+  <h3 data-i18n="faqH">Frequently asked questions</h3>
+  <details id="faq-buy"><summary data-i18n="faq1q">How do I buy?</summary><p data-i18n="faq1a">Add your items to the cart and tap <b>Pay</b>: checkout happens on Stripe's secure page with your card. When you finish, you'll receive a confirmation email with your <b>order number</b>.</p></details>
+  <details id="faq-ship"><summary data-i18n="faq2q">How much is shipping?</summary><p data-i18n="faq2a">It depends on your order total: under $200 → <b>$12</b> · $200 to $999 → <b>$25</b> · $1,000 or more → <b>$39</b>. Orders of <b>$200 or more</b> ship with signature, and orders of <b>$1,000 or more</b> are also fully insured. Delivery takes 7 to 12 business days.</p></details>
+  <details><summary data-i18n="faq3q">Can I pick up in person?</summary><p data-i18n="faq3a">No — for everyone's safety, we don't offer in-person pickup. Every order is shipped by mail anywhere in the U.S., always with tracking; orders of $200 or more require a signature, and orders of $1,000 or more are fully insured. On-demand pieces are prepared when you order them and ship within the same 7 to 12 business days.</p></details>
+  <details><summary data-i18n="faq4q">How do I track my order?</summary><p data-i18n="faq4a">With the <b>📦 "Order status"</b> button at the top of this page, using your order number and your email. When your order ships, the tracking link appears right there.</p></details>
+  <details><summary data-i18n="faq5q">Are the items authentic?</summary><p data-i18n="faq5a">Yes. Every piece is <b>inspected and verified before it is listed</b>, and sold exactly as shown in the photos. These are one-of-a-kind items: when they sell, they're gone from the store.</p></details>
+  <details><summary data-i18n="faqGq">Is there a free-gift promotion right now?</summary><p data-i18n="faqGa">Yes — for a limited time: any order with a <b>merchandise subtotal over $300</b> includes a <b>free Armaf Club de Nuit Intense Man</b> (3.6 oz, sealed), added to your package automatically — you don't need a code or to add it to the cart. <b>One per order</b>, not combinable with other offers, while the <b>5 promo units</b> last or until <b>December 6, 2026</b>, whichever comes first. The free perfume does not count toward the 10-item surprise-gift promo.</p></details>
+  <details><summary data-i18n="faq6q">What if my order arrives damaged or different from the description?</summary><p data-i18n="faq6a">Write to us with your order number as soon as you receive it and we'll resolve it with you directly. Keep the box and packaging until we close the case.</p></details>
+  <details><summary data-i18n="faq7q">Do you ship outside the United States?</summary><p data-i18n="faq7a">For now we only ship <b>within the United States</b>.</p></details>
+  <details><summary data-i18n="faq9q">Do you have a physical store I can visit?</summary><p data-i18n="faq9a">No. Señor Rey is an <b>online-only store</b> — there is no storefront or walk-in location. Every order is shipped by mail anywhere in the U.S.</p></details>
+  <details><summary data-i18n="faq8q">Can I leave a review of my purchase?</summary><p data-i18n="faq8a">Of course! When your order is delivered, you'll get an email with the link to leave your review. You can also write it on the item's page, in the <b>"Customer comments"</b> section. Reviews are for verified buyers only — sign in with the email you bought with, or verify with your order number.</p></details>
+</div>
+<footer>
+  <div class="fin">
+    <div><b>SEÑOR REY</b><span data-i18n="footAbout">Direct sales of selected products</span><br>Miami, Florida</div>
+    <div><b data-i18n="footHelp">HELP</b><a href="#faq" onclick="openFaq('faq-buy')" data-i18n="footHow">How to buy</a><br><a href="#faq" onclick="openFaq('faq-ship')" data-i18n="footShip">Shipping &amp; delivery</a><br><a href="#faq" data-i18n="footFaq">Frequently asked questions</a></div>
+    <div><b data-i18n="footContact">CONTACT</b><span data-i18n="footContactTxt">Write to us before you buy and we'll confirm every detail.</span><br><a href="mailto:ventas@senorrey.com" style="color:var(--gold2)">ventas@senorrey.com</a></div>
+  </div>
+  <div class="pay" data-i18n="payLine">WE ACCEPT VISA · MASTERCARD · AMEX · DISCOVER · APPLE PAY — VIA STRIPE</div>
+  <div style="text-align:center;padding:11px 10px 14px;font-size:12.5px;background:var(--navy)"><a href="terminos.html" style="color:var(--gold2)" data-i18n="termsLink">Terms &amp; conditions</a> <span style="color:var(--cream);opacity:.6">·</span> <a href="privacidad.html" style="color:var(--gold2)" data-i18n="privLink">Privacy policy</a> <span style="color:var(--cream);opacity:.6">·</span> <span style="color:var(--cream);opacity:.85">© 2026 Señor Rey</span></div>
+</footer>
+
+<!-- Vista de producto -->
+<div class="sheet" id="sheet">
+  <div class="sheetbar"><button onclick="closeDetail()">←</button><div>SEÑOR REY</div></div>
+  <div class="detail" id="detail"></div>
+  <div class="rel" id="rel"></div>
+</div>
+
+<!-- Carrito -->
+<div class="backdrop" id="backdrop" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer">
+  <header><span>🛒 <span data-i18n="cartTitle">Your cart</span></span><button onclick="closeCart()">✕</button></header>
+  <div data-i18n="giftNote" style="margin:10px 14px 0;padding:9px 12px;border:1px solid var(--gold);border-radius:8px;background:rgba(201,162,39,.14);font-size:13px;line-height:1.45">🎁 Orders over $300 (merchandise subtotal) include a <b>FREE Club de Nuit Intense</b> — added to your package automatically. One per order, while the 5 promo units last (until Dec 6).</div>
+  <div class="citems" id="citems"></div>
+  <div class="cfoot" id="cfoot"></div>
+</aside>
+<div class="omodal" id="omodal" onclick="if(event.target===this)closeOrder()">
+  <div class="ocard">
+    <button class="ox" onclick="closeOrder()">✕</button>
+    <h3>📦 <span data-i18n="orderTitle">Order status</span></h3>
+    <input id="onum" data-i18n-ph="orderNumPh" placeholder="Order number (e.g. SRM-1001)" autocomplete="off">
+    <input id="oemail" type="email" data-i18n-ph="orderEmailPh" placeholder="Your purchase email">
+    <button class="buy" onclick="lookupOrder()" data-i18n="orderBtn">Check status</button>
+    <div class="oresult" id="oresult"></div>
+  </div>
+</div>
+<div class="omodal" id="gmodal" onclick="if(event.target===this)closeGuest()">
+  <div class="ocard">
+    <button class="ox" onclick="closeGuest()">✕</button>
+    <h3 id="gTitle"></h3>
+    <p id="gText" style="font-size:14.5px; line-height:1.5; color:#42506b;"></p>
+    <button class="buy" style="width:100%" id="gBtnAcct" onclick="guestChoice('account')"></button>
+    <button class="gbtn" id="gBtnGuest" onclick="guestChoice('guest')"></button>
+  </div>
+</div>
+<div class="omodal" id="tmodal">
+  <div class="tcard">
+    <button class="ox" onclick="closeTerms()">✕</button>
+    <h3 id="tTitle">Terms &amp; Conditions</h3>
+    <p class="thint" id="tHint"></p>
+    <div class="tscroll" id="tScroll" onscroll="checkTermsScroll()">
+      <div id="tDocEn"><h1>Terms &amp; Conditions</h1>
+<div class="fecha">Effective November 15, 2026</div>
+<h2>1. The store</h2>
+<p>Señor Rey is an online direct-sales store operated from Miami, Florida, United States. For anything related to your purchase, write to us at <b>ventas@senorrey.com</b> with your order number.</p>
+<h2>2. Products</h2>
+<p>We sell one-of-a-kind pieces. Every item is inspected and verified before it is listed, and is sold exactly as shown in its photos and description. When a piece sells, it is no longer available.</p>
+<p>The brand names shown in the store (for example, Tiffany &amp; Co. or Kenzo) identify the product for sale. Señor Rey is <b>not affiliated with, associated with, or endorsed by those brands</b>; all trademarks mentioned belong to their respective owners.</p>
+<h2>3. Prices and payments</h2>
+<p>All prices are in U.S. dollars (USD). Payment is processed securely through <b>Stripe</b>; this store never receives or stores your card details. Your purchase is confirmed when the payment completes and you receive the confirmation email with your order number.</p>
+<h2>4. Shipping</h2>
+<ul>
+<li>We ship only <b>within the United States</b>.</li>
+<li>The shipping rate depends on your order total: under $200 → $12 · $200 to $999 → $25 · $1,000 or more → $39.</li>
+<li>Every shipment travels <b>with tracking</b>. Orders of <b>$200 or more require a signature</b> on delivery, and orders of <b>$1,000 or more are also insured for the full value</b>. Delivery takes 7 to 12 business days.</li>
+<li>When your order ships, the tracking link appears in your order status lookup, on this same site.</li>
+</ul>
+<h2>5. Delivery</h2>
+<p>All orders are shipped by mail within the United States — we do not offer in-person pickup. Señor Rey is an <b>online-only store</b> and has no storefront or any location open to the public.</p>
+<h2>6. Final sales</h2>
+<div class="final">
+<p><b>ALL SALES ARE FINAL.</b> We do not accept returns, exchanges, or refunds for a change of mind.</p>
+<p style="margin-top:8px"><b>Sole exception:</b> if your item arrives <b>damaged</b> or <b>does not match its description</b>, write to us at ventas@senorrey.com within <b>24 hours</b> of delivery, with photos and your order number, and keep the box and packaging as they arrived. After we verify the case, we will offer the appropriate solution, which may include a refund to the original payment method once the piece is received back.</p>
+</div>
+<h2>7. Order status and communications</h2>
+<p>You can check your order status at any time with the <b>📦 "Order status"</b> button, using your order number and the purchase email. By buying, you agree to receive your order's transactional emails (confirmation, shipping notice, and, after delivery, an invitation to leave a review).</p>
+<h2>8. Liability</h2>
+<p>Our maximum liability in connection with a purchase is limited to the total amount paid for that order.</p>
+<h2>9. Governing law</h2>
+<p>These terms are governed by the laws of the state of Florida, United States. Any dispute will be resolved in the competent courts of Miami-Dade, Florida.</p>
+<h2>10. Changes to these terms</h2>
+<p>We may update these terms when necessary. The current version is the one published on this page, with its effective date; purchases already made are governed by the version in effect at the time of purchase.</p></div>
+      <div id="tDocEs" style="display:none"><h1>Términos y Condiciones</h1>
+<div class="fecha">Vigentes desde el 15 de noviembre de 2026</div>
+<h2>1. La tienda</h2>
+<p>Señor Rey es una tienda en línea de venta directa operada desde Miami, Florida, Estados Unidos. Para cualquier asunto relacionado con tu compra, escríbenos a <b>ventas@senorrey.com</b> indicando tu número de orden.</p>
+<h2>2. Productos</h2>
+<p>Vendemos piezas únicas. Cada artículo se revisa y se verifica antes de publicarse, y se vende exactamente como se muestra en sus fotos y en su descripción. Cuando una pieza se vende, deja de estar disponible.</p>
+<p>Los nombres de marcas que aparecen en la tienda (por ejemplo, Tiffany &amp; Co. o Kenzo) identifican el producto en venta. Señor Rey <b>no está afiliada, asociada ni respaldada por esas marcas</b>; todas las marcas mencionadas pertenecen a sus respectivos dueños.</p>
+<h2>3. Precios y pagos</h2>
+<p>Todos los precios están en dólares estadounidenses (USD). El pago se procesa de forma segura a través de <b>Stripe</b>; esta tienda nunca recibe ni guarda los datos de tu tarjeta. Tu compra queda confirmada cuando el pago se completa y recibes el correo de confirmación con tu número de orden.</p>
+<h2>4. Envíos</h2>
+<ul>
+<li>Enviamos solo <b>dentro de Estados Unidos</b>.</li>
+<li>El flete depende del valor total de la orden: menos de $200 → $12 · de $200 a $999 → $25 · $1,000 o más → $39.</li>
+<li>Todo envío viaja <b>con rastreo</b>. Las órdenes de <b>$200 o más requieren firma</b> a la entrega, y las de <b>$1,000 o más van además aseguradas por el valor total</b>. Tarda de 7 a 12 días laborables.</li>
+<li>Al despachar tu orden, el enlace de rastreo aparece en la consulta de estado de tu orden, en esta misma página.</li>
+</ul>
+<h2>5. Entrega</h2>
+<p>Todas las órdenes se envían por correo dentro de Estados Unidos — no ofrecemos recogida en persona. Señor Rey es una <b>tienda solo en línea</b> y no tiene local ni ningún lugar abierto al público.</p>
+<h2>6. Ventas finales</h2>
+<div class="final">
+<p><b>TODAS LAS VENTAS SON FINALES.</b> No aceptamos devoluciones, cambios ni reembolsos por cambio de opinión.</p>
+<p style="margin-top:8px"><b>Única excepción:</b> si tu artículo llega <b>dañado</b> o <b>no corresponde a lo descrito</b>, escríbenos a ventas@senorrey.com dentro de las <b>24 horas</b> siguientes a la entrega, con fotos y tu número de orden, y conserva la caja y el empaque tal como llegaron. Tras verificar el caso, te ofreceremos la solución que corresponda, que puede incluir el reembolso al método de pago original una vez recibida la pieza de vuelta.</p>
+</div>
+<h2>7. Estado de tu orden y comunicaciones</h2>
+<p>Puedes consultar el estado de tu orden en cualquier momento con el botón <b>📦 "Estado de tu orden"</b>, usando tu número de orden y el correo de la compra. Al comprar aceptas recibir los correos transaccionales de tu orden (confirmación, aviso de envío y, tras la entrega, una invitación a dejar un review).</p>
+<h2>8. Responsabilidad</h2>
+<p>Nuestra responsabilidad máxima en relación con una compra se limita al monto total pagado por esa orden.</p>
+<h2>9. Ley aplicable</h2>
+<p>Estos términos se rigen por las leyes del estado de Florida, Estados Unidos. Cualquier disputa se resolverá en los tribunales competentes de Miami-Dade, Florida.</p>
+<h2>10. Cambios a estos términos</h2>
+<p>Podemos actualizar estos términos cuando sea necesario. La versión vigente es la publicada en esta página, con su fecha de vigencia; las compras ya realizadas se rigen por la versión vigente al momento de la compra.</p></div>
+    </div>
+    <button class="buy" style="width:100%" id="tAccept" disabled onclick="acceptTerms()">Accept</button>
+    <button class="alink" style="margin-top:10px; align-self:center" id="tCancel" onclick="closeTerms()">Cancel</button>
+  </div>
+</div>
+<div class="omodal" id="amodal" onclick="if(event.target===this)closeAccount()">
+  <div class="ocard">
+    <button class="ox" onclick="closeAccount()">✕</button>
+    <h3>👤 <span data-i18n="acctTitle">My account</span></h3>
+    <div id="acctBody"></div>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')"><img id="lightimg" alt=""></div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== CATÁLOGO — añadir un producto = un bloque aquí (name/desc/meta en EN + nameEs/descEs/metaEs) =====
+const PRODUCTS = [
+  { id:"afnan-9pm", brand:"Afnan", cat:"Perfumes",
+    name:"9 PM Eau de Parfum Spray 3.4 oz — for men", nameEs:"9 PM Eau de Parfum Spray 3.4 oz — para hombre",
+    price:34.99, was:75, badge:"", rating:"4.35", votes:17358,
+    desc:"The warm, spicy and seductive fragrance of 9 PM is a gripping fresh fragrance for men and women, launched in 2020 — famous as one of the best night-out scents for its price.\n\nFragrance notes — Top: Apple, Cinnamon, Wild Lavender and Bergamot. Heart: Orange Blossom and Lily of the Valley. Base: Vanilla, Tonka Bean, Amber and Patchouli.\n\nEau de Parfum spray, 3.4 fl oz (100 ml). Brand new and sealed in its box.",
+    descEs:"La fragancia cálida, especiada y seductora de 9 PM es una fragancia fresca y atrapante para hombre y mujer, lanzada en 2020 — famosa como uno de los mejores perfumes para salir de noche por su precio.\n\nNotas — Salida: manzana, canela, lavanda silvestre y bergamota. Corazón: flor de azahar y lirio de los valles. Fondo: vainilla, haba tonka, ámbar y pachulí.\n\nEau de Parfum en spray, 3.4 fl oz (100 ml). Nuevo y sellado en su caja.",
+    meta:"Condition: New, sealed · Size: 3.4 fl oz (100 ml) · Eau de Parfum · In stock: 12",
+    metaEs:"Condición: Nuevo, sellado · Tamaño: 3.4 fl oz (100 ml) · Eau de Parfum · Disponibles: 12",
+    notesT:[["apple","Apple","Manzana"],["cinnamon","Cinnamon","Canela"],["lavender","Lavender","Lavanda"],["bergamot","Bergamot","Bergamota"]],
+    notesH:[["orange-blossom","Orange Blossom","Azahar"],["lily-of-the-valley","Lily of the Valley","Lirio del Valle"]],
+    notesB:[["vanilla","Vanilla","Vainilla"],["tonka","Tonka Bean","Haba Tonka"],["amber","Amber","\u00c1mbar"],["patchouli","Patchouli","Pachul\u00ed"]],
+    photos:["assets/afnan-9pm-hero.jpg","assets/afnan-9pm-1.jpg","assets/afnan-9pm-2.jpg"],
+    link:"", status:"live" },  { id:"afnan-supremacy", brand:"Afnan", cat:"Perfumes",
+    name:"Supremacy In Heaven Eau de Parfum Spray 3.4 oz — for men", nameEs:"Supremacy In Heaven Eau de Parfum Spray 3.4 oz — para hombre",
+    price:34.99, was:70, badge:"", rating:"3.95", votes:1811,
+    desc:"The powdery, musky and aromatic scent of Supremacy in Heaven is an irresistible fragrance for men, introduced in 2018 by the design house of Afnan.\n\nFragrance notes — Top: Bergamot and Mandarin. Heart: Black Currant and Green Tea. Base: Musk, Sandalwood and Woodsy Notes.\n\nEau de Parfum spray, 3.4 fl oz (100 ml). Brand new and sealed in its box.",
+    descEs:"El aroma empolvado, almizclado y aromático de Supremacy in Heaven es una fragancia irresistible para hombres, lanzada en 2018 por la casa Afnan.\n\nNotas — Salida: bergamota y mandarina. Corazón: grosella negra y té verde. Fondo: almizcle, sándalo y notas amaderadas.\n\nEau de Parfum en spray, 3.4 fl oz (100 ml). Nuevo y sellado en su caja.",
+    meta:"Condition: New, sealed · Size: 3.4 fl oz (100 ml) · Eau de Parfum · In stock: 2",
+    metaEs:"Condición: Nuevo, sellado · Tamaño: 3.4 fl oz (100 ml) · Eau de Parfum · Disponibles: 2",
+    notesT:[["bergamot","Bergamot","Bergamota"],["mandarin","Mandarin","Mandarina"]],
+    notesH:[["black-currant","Black Currant","Grosella Negra"],["green-tea","Green Tea","T\u00e9 Verde"]],
+    notesB:[["musk","Musk","Almizcle"],["sandalwood","Sandalwood","S\u00e1ndalo"],["dry-woods","Woodsy Notes","Notas Amaderadas"]],
+    photos:["assets/afnan-supremacy-hero.jpg","assets/afnan-supremacy-1.jpg","assets/afnan-supremacy-3.jpg"],
+    link:"", status:"live" },  { id:"dg-k", brand:"Dolce & Gabbana", cat:"Perfumes",
+    name:"K Eau de Parfum Spray 3.3 oz — for men", nameEs:"K Eau de Parfum Spray 3.3 oz — para hombre",
+    price:69.99, was:139, badge:"", rating:"3.99", votes:3705,
+    desc:"K by Dolce & Gabbana is a captivating fragrance for men, launched in 2019 — the scent of a man who chooses his own path.\n\nFragrance notes — Top: Blood Orange, Sicilian Lemon, Citruses and Juniper Berries. Heart: Pimento, Clary Sage, Geranium and Lavender. Base: Cedar, Patchouli and Vetiver.\n\nEau de Parfum spray, 3.3 fl oz (100 ml). Made in France. Brand new and sealed in its box.",
+    descEs:"K by Dolce & Gabbana es una fragancia cautivadora para hombres, lanzada en 2019 — el aroma del hombre que elige su propio camino.\n\nNotas — Salida: naranja sanguina, limón siciliano, cítricos y bayas de enebro. Corazón: pimienta, salvia, geranio y lavanda. Fondo: cedro, pachulí y vetiver.\n\nEau de Parfum en spray, 3.3 fl oz (100 ml). Hecho en Francia. Nuevo y sellado en su caja.",
+    meta:"Condition: New, sealed · Size: 3.3 fl oz (100 ml) · Eau de Parfum · In stock: 2",
+    metaEs:"Condición: Nuevo, sellado · Tamaño: 3.3 fl oz (100 ml) · Eau de Parfum · Disponibles: 2",
+    notesT:[["blood-orange","Blood Orange","Naranja Sanguina"],["lemon","Lemon","Lim\u00f3n"],["juniper","Juniper Berries","Bayas de Enebro"]],
+    notesH:[["pimento","Pimento","Pimiento"],["clary-sage","Clary Sage","Salvia"],["geranium","Geranium","Geranio"],["lavender","Lavender","Lavanda"]],
+    notesB:[["cedar","Cedar","Cedro"],["patchouli","Patchouli","Pachul\u00ed"],["vetiver","Vetiver","Vetiver"]],
+    photos:["assets/dg-k-hero.jpg","assets/dg-k-1.jpg","assets/dg-k-2.jpg","assets/dg-k-3.jpg"],
+    link:"", status:"live" },  { id:"nautica-blue", brand:"Nautica", cat:"Perfumes",
+    name:"Blue Eau de Toilette Spray 3.4 oz — for men", nameEs:"Blue Eau de Toilette Spray 3.4 oz — para hombre",
+    price:17.99, was:55, badge:"", rating:"4.6", votes:24874, rsrc:"Amazon",
+    desc:"Show off your multi-faceted personality with Nautica Blue, launched in 2005 — a fresh, clean aquatic scent for every day.\n\nFragrance notes — Top: Peach, Pineapple and Bergamot. Heart: Water Lily and Jasmine. Base: Cedar, Sandalwood and Musk.\n\nEau de Toilette spray, 3.4 fl oz (100 ml). Brand new and sealed in its box.",
+    descEs:"Muestra tu personalidad con Nautica Blue, lanzada en 2005 — una fragancia fresca, limpia y acuática para todos los días.\n\nNotas — Salida: melocotón, piña y bergamota. Corazón: nenúfar y jazmín. Fondo: cedro, sándalo y almizcle.\n\nEau de Toilette en spray, 3.4 fl oz (100 ml). Nuevo y sellado en su caja.",
+    meta:"Condition: New, sealed · Size: 3.4 fl oz (100 ml) · Eau de Toilette · In stock: 6",
+    metaEs:"Condición: Nuevo, sellado · Tamaño: 3.4 fl oz (100 ml) · Eau de Toilette · Disponibles: 6",
+    notesT:[["peach","Peach","Melocot\u00f3n"],["pineapple","Pineapple","Pi\u00f1a"],["bergamot","Bergamot","Bergamota"]],
+    notesH:[["water-lily","Water Lily","Nen\u00fafar"],["jasmine","Jasmine","Jazm\u00edn"]],
+    notesB:[["cedar","Cedar","Cedro"],["sandalwood","Sandalwood","S\u00e1ndalo"],["musk","Musk","Almizcle"]],
+    photos:["assets/nautica-blue-hero.jpg","assets/nautica-blue-1.jpg","assets/nautica-blue-2.jpg"],
+    link:"", status:"live" },  { id:"amber-oud-gold", brand:"Al Haramain", cat:"Perfumes",
+    name:"Amber Oud Gold Edition Eau de Parfum Spray 2.0 oz — unisex", nameEs:"Amber Oud Gold Edition Eau de Parfum Spray 2.0 oz — unisex",
+    price:45, was:60, badge:"", rating:"4.30", votes:5818,
+    desc:"Amber Oud Gold Edition by Al Haramain is a luxurious unisex fragrance launched in 2018 — rich, sweet and long-lasting, a Middle Eastern classic.\n\nFragrance notes — Top: Bergamot and Green Notes. Heart: Melon, Pineapple, Sweet Notes and Amber. Base: Vanilla, Musk and Woody Notes.\n\nEau de Parfum spray, 2.0 fl oz (60 ml). Brand new and sealed in its box.",
+    descEs:"Amber Oud Gold Edition de Al Haramain es una fragancia unisex de lujo lanzada en 2018 — rica, dulce y muy duradera, un clásico de Medio Oriente.\n\nNotas — Salida: bergamota y notas verdes. Corazón: melón, piña, notas dulces y ámbar. Fondo: vainilla, almizcle y notas amaderadas.\n\nEau de Parfum en spray, 2.0 fl oz (60 ml). Nuevo y sellado en su caja.",
+    meta:"Condition: New, sealed · Size: 2.0 fl oz (60 ml) · Eau de Parfum · In stock: 2",
+    metaEs:"Condición: Nuevo, sellado · Tamaño: 2.0 fl oz (60 ml) · Eau de Parfum · Disponibles: 2",
+    notesT:[["bergamot","Bergamot","Bergamota"]],
+    notesH:[["melon","Melon","Mel\u00f3n"],["pineapple","Pineapple","Pi\u00f1a"],["amber","Amber","\u00c1mbar"]],
+    notesB:[["vanilla","Vanilla","Vainilla"],["musk","Musk","Almizcle"],["dry-woods","Woody Notes","Notas Amaderadas"]],
+    photos:["assets/amber-oud-gold-hero.jpg","assets/amber-oud-gold-1.jpg","assets/amber-oud-gold-2.jpg"],
+    link:"", status:"live" },  { id:"lattafa-khamrah", brand:"Lattafa", cat:"Perfumes",
+    name:"Khamrah Eau de Parfum Spray 3.4 oz — unisex", nameEs:"Khamrah Eau de Parfum Spray 3.4 oz — unisex",
+    price:37.99, was:50, badge:"", rating:"4.20", votes:31925,
+    desc:"The luxurious and oriental fragrance of Khamrah is a warm and aromatic scent for women and men from the design house of Lattafa Perfumes, launched in 2022 — sweet, spicy and long-lasting.\n\nFragrance notes — Top: Cinnamon, Nutmeg and Bergamot. Heart: Dates, Praline, Tuberose and Mahonial. Base: Vanilla, Tonka Bean, Amberwood, Myrrh, Benzoin and Akigalawood.\n\nEau de Parfum spray, 3.4 fl oz (100 ml). Brand new and sealed in its box.",
+    descEs:"La fragancia lujosa y oriental Khamrah es un aroma cálido y aromático para mujer y hombre de la casa Lattafa Perfumes, lanzada en 2022 — dulce, especiada y muy duradera.\n\nNotas — Salida: canela, nuez moscada y bergamota. Corazón: dátiles, praliné, nardo y mahonial. Fondo: vainilla, haba tonka, amberwood, mirra, benjuí y akigalawood.\n\nEau de Parfum en spray, 3.4 fl oz (100 ml). Nuevo y sellado en su caja.",
+    meta:"Condition: New, sealed · Size: 3.4 fl oz (100 ml) · Eau de Parfum · In stock: 1",
+    metaEs:"Condición: Nuevo, sellado · Tamaño: 3.4 fl oz (100 ml) · Eau de Parfum · Disponibles: 1",
+    notesT:[["cinnamon","Cinnamon","Canela"],["nutmeg","Nutmeg","Nuez Moscada"],["bergamot","Bergamot","Bergamota"]],
+    notesH:[["dates","Dates","D\u00e1tiles"],["praline","Praline","Pralin\u00e9"],["tuberose","Tuberose","Nardo"]],
+    notesB:[["vanilla","Vanilla","Vainilla"],["tonka","Tonka Bean","Haba Tonka"],["benzoin","Benzoin","Benju\u00ed"],["myrrh","Myrrh","Mirra"],["dry-woods","Amberwood","Madera de \u00c1mbar"]],
+    photos:["assets/lattafa-khamrah-hero.jpg","assets/lattafa-khamrah-1.jpg","assets/lattafa-khamrah-2.jpg"],
+    link:"", status:"live" },  { id:"hareem-al-sultan", brand:"Khadlaj", cat:"Perfumes",
+    name:"Hareem Al Sultan Gold Concentrated Perfume Oil 1.18 oz — for women", nameEs:"Hareem Al Sultan Gold Aceite de Perfume Concentrado 1.18 oz — para mujer",
+    price:24.99, was:35, badge:"", rating:"4.6", votes:4249, rsrc:"TikTok Shop",
+    desc:"Hareem Al Sultan Gold by Khadlaj is a concentrated perfume oil for women — alcohol-free, and a few drops last all day. This viral favorite is pure luxury in an ornate golden bottle.\n\nFragrance notes — Top: Bergamot, Jasmine and Peony. Heart: Pineapple, Plum and Peach. Base: Musk, Sandalwood and Patchouli.\n\nConcentrated perfume oil, 1.18 fl oz (35 ml). Made in U.A.E. Brand new and sealed in its box.",
+    descEs:"Hareem Al Sultan Gold de Khadlaj es un aceite de perfume concentrado para mujeres — sin alcohol, y unas gotas duran todo el día. Este favorito viral es lujo puro en una botella dorada ornamentada.\n\nNotas — Salida: bergamota, jazmín y peonía. Corazón: piña, ciruela y melocotón. Fondo: almizcle, sándalo y pachulí.\n\nAceite de perfume concentrado, 1.18 fl oz (35 ml). Hecho en E.A.U. Nuevo y sellado en su caja.",
+    meta:"Condition: New, sealed · Size: 1.18 fl oz (35 ml) · Perfume Oil · In stock: 2",
+    metaEs:"Condición: Nuevo, sellado · Tamaño: 1.18 fl oz (35 ml) · Aceite de perfume · Disponibles: 2",
+    notesT:[["bergamot","Bergamot","Bergamota"],["jasmine","Jasmine","Jazm\u00edn"],["peony","Peony","Peon\u00eda"]],
+    notesH:[["pineapple","Pineapple","Pi\u00f1a"],["plum","Plum","Ciruela"],["peach","Peach","Melocot\u00f3n"]],
+    notesB:[["musk","Musk","Almizcle"],["sandalwood","Sandalwood","S\u00e1ndalo"],["patchouli","Patchouli","Pachul\u00ed"]],
+    photos:["assets/hareem-al-sultan-hero.jpg","assets/hareem-al-sultan-1.jpg"],
+    link:"", status:"live" },  { id:"club-de-nuit-intense", brand:"Armaf", cat:"Perfumes",
+    name:"Club de Nuit Intense Man Eau de Toilette Spray 3.6 oz — for men", nameEs:"Club de Nuit Intense Man Eau de Toilette Spray 3.6 oz — para hombre",
+    price:29.99, was:65, badge:"", rating:"4.08", votes:27223,
+    desc:"The woody spicy fragrance of Club de Nuit Intense Man is a powerful scent for men, launched by the design house of Armaf in 2015 — famous for its smoky pineapple-and-birch character and long-lasting projection.\n\nFragrance notes — Top: Pineapple, Bergamot, Lemon, Apple and Black Currant. Heart: Jasmine, Rose and Birch. Base: Vanilla, Patchouli, Ambergris and Musk.\n\nEau de Toilette spray, 3.6 fl oz (105 ml). Brand new and sealed in its box.",
+    descEs:"La fragancia amaderada y especiada de Club de Nuit Intense Man es un aroma poderoso para hombres, lanzado por la casa Armaf en 2015 — famoso por su carácter ahumado de piña y abedul y su proyección duradera.\n\nNotas — Salida: piña, bergamota, limón, manzana y grosella negra. Corazón: jazmín, rosa y abedul. Fondo: vainilla, pachulí, ámbar gris y almizcle.\n\nEau de Toilette en spray, 3.6 fl oz (105 ml). Nuevo y sellado en su caja.",
+    meta:"Condition: New, sealed · Size: 3.6 fl oz (105 ml) · Eau de Toilette · In stock: 12",
+    metaEs:"Condición: Nuevo, sellado · Tamaño: 3.6 fl oz (105 ml) · Eau de Toilette · Disponibles: 12",
+    notesT:[["pineapple","Pineapple","Pi\u00f1a"],["bergamot","Bergamot","Bergamota"],["lemon","Lemon","Lim\u00f3n"],["apple","Apple","Manzana"],["black-currant","Black Currant","Grosella Negra"]],
+    notesH:[["jasmine","Jasmine","Jazm\u00edn"],["rose","Rose","Rosa"],["birch","Birch","Abedul"]],
+    notesB:[["vanilla","Vanilla","Vainilla"],["patchouli","Patchouli","Pachul\u00ed"],["amber","Amber","\u00c1mbar"],["musk","Musk","Almizcle"]],
+    photos:["assets/club-de-nuit-intense-hero.jpg","assets/club-de-nuit-intense-1.jpg"],
+    link:"", status:"live" },
+  {
+    id:"lattafa-asad", brand:"Lattafa", cat:"Perfumes", name:"Asad Eau de Parfum", nameEs:"Asad Eau de Parfum",
+    price:27.99, was:50, badge:"", rating:"4.02", votes:14930,
+    desc:"Asad by Lattafa Perfumes is a bold amber-spicy eau de parfum for men, launched in 2021 and famous as one of the longest-lasting Arabic fragrances in its class. It opens with black pepper, tobacco and pineapple, turns dark and roasted with coffee, patchouli and iris, and settles into a warm base of vanilla, amber, dry woods, benzoin and labdanum.\n\nFRAGRANCE NOTES\nTop Notes: Black Pepper, Tobacco, Pineapple\nHeart Notes: Coffee, Patchouli, Iris\nBase Notes: Vanilla, Amber, Dry Woods, Benzoin, Labdanum\n\n\u2022 Eau de Parfum Spray, 3.4 oz (100 ml)\n\u2022 Made in U.A.E.\n\u2022 Brand new, sealed in its original box",
+    descEs:"Asad de Lattafa Perfumes es un eau de parfum \u00e1mbar-especiado e intenso para hombre, lanzado en 2021 y famoso como una de las fragancias \u00e1rabes de mayor duraci\u00f3n en su clase. Abre con pimienta negra, tabaco y pi\u00f1a, se vuelve oscuro y tostado con caf\u00e9, pachul\u00ed e iris, y termina en una base c\u00e1lida de vainilla, \u00e1mbar, maderas secas, benju\u00ed y l\u00e1dano.\n\nNOTAS DE LA FRAGANCIA\nNotas de salida: Pimienta Negra, Tabaco, Pi\u00f1a\nNotas de coraz\u00f3n: Caf\u00e9, Pachul\u00ed, Iris\nNotas de fondo: Vainilla, \u00c1mbar, Maderas Secas, Benju\u00ed, L\u00e1dano\n\n\u2022 Eau de Parfum en spray, 3.4 oz (100 ml)\n\u2022 Hecho en Emiratos \u00c1rabes Unidos\n\u2022 Nuevo, sellado en su caja original",
+    meta:"Eau de Parfum \u00b7 3.4 oz (100 ml) \u00b7 For Men \u00b7 Made in U.A.E. \u00b7 In stock: 11",
+    metaEs:"Eau de Parfum \u00b7 3.4 oz (100 ml) \u00b7 Para hombre \u00b7 Hecho en E.A.U. \u00b7 Disponibles: 11",
+    notesT:[["black-pepper","Black Pepper","Pimienta Negra"],["tobacco","Tobacco","Tabaco"],["pineapple","Pineapple","Pi\u00f1a"]],
+    notesH:[["coffee","Coffee","Caf\u00e9"],["patchouli","Patchouli","Pachul\u00ed"],["iris","Iris","Iris"]],
+    notesB:[["vanilla","Vanilla","Vainilla"],["amber","Amber","\u00c1mbar"],["dry-woods","Dry Woods","Maderas Secas"],["benzoin","Benzoin","Benju\u00ed"],["labdanum","Labdanum","L\u00e1dano"]],
+    photos:["assets/lattafa-asad-hero.jpg","assets/lattafa-asad-1.jpg","assets/lattafa-asad-2.jpg"],
+    link:"", status:"live"
+  },
+  {
+    id:"maahir-legacy", brand:"Lattafa", cat:"Perfumes", name:"Maahir Legacy Eau de Parfum", nameEs:"Maahir Legacy Eau de Parfum",
+    price:32, was:50, badge:"", rating:"4.08", votes:4411,
+    desc:"Maahir Legacy by Lattafa Perfumes is a fresh, aromatic eau de parfum for men presented in the line's signature silver bottle crowned with a sculpted horse head. Sparkling lime, mint, grapefruit, lavender and pineapple open into a spicy heart of black pepper, juniper berry, rosemary, geranium and frankincense, over a clean base of ambroxan, vetiver, oakmoss, tonka bean and cashmeran.\n\nFRAGRANCE NOTES\nTop Notes: Lime, Mint, Grapefruit, Lavender, Pineapple\nHeart Notes: Black Pepper, Juniper Berry, Rosemary, Geranium, Frankincense\nBase Notes: Ambroxan, Vetiver, Oakmoss, Tonka Bean, Cashmeran\n\n\u2022 Eau de Parfum Spray, 3.4 oz (100 ml)\n\u2022 Made in U.A.E.\n\u2022 Brand new, sealed in its original box",
+    descEs:"Maahir Legacy de Lattafa Perfumes es un eau de parfum fresco y arom\u00e1tico para hombre, presentado en la botella plateada insignia de la l\u00ednea con su tapa de cabeza de caballo. Lima chispeante, menta, toronja, lavanda y pi\u00f1a abren hacia un coraz\u00f3n especiado de pimienta negra, bayas de enebro, romero, geranio e incienso, sobre una base limpia de ambroxan, vetiver, musgo de roble, haba tonka y cashmeran.\n\nNOTAS DE LA FRAGANCIA\nNotas de salida: Lima, Menta, Toronja, Lavanda, Pi\u00f1a\nNotas de coraz\u00f3n: Pimienta Negra, Bayas de Enebro, Romero, Geranio, Incienso\nNotas de fondo: Ambroxan, Vetiver, Musgo de Roble, Haba Tonka, Cashmeran\n\n\u2022 Eau de Parfum en spray, 3.4 oz (100 ml)\n\u2022 Hecho en Emiratos \u00c1rabes Unidos\n\u2022 Nuevo, sellado en su caja original",
+    meta:"Eau de Parfum \u00b7 3.4 oz (100 ml) \u00b7 For Men \u00b7 Made in U.A.E. \u00b7 In stock: 5",
+    metaEs:"Eau de Parfum \u00b7 3.4 oz (100 ml) \u00b7 Para hombre \u00b7 Hecho en E.A.U. \u00b7 Disponibles: 5",
+    notesT:[["lime","Lime","Lima"],["mint","Mint","Menta"],["grapefruit","Grapefruit","Toronja"],["lavender","Lavender","Lavanda"],["pineapple","Pineapple","Pi\u00f1a"]],
+    notesH:[["black-pepper","Black Pepper","Pimienta Negra"],["juniper","Juniper Berry","Bayas de Enebro"],["rosemary","Rosemary","Romero"],["geranium","Geranium","Geranio"],["frankincense","Frankincense","Incienso"]],
+    notesB:[["ambroxan","Ambroxan","Ambroxan"],["vetiver","Vetiver","Vetiver"],["oakmoss","Oakmoss","Musgo de Roble"],["tonka","Tonka Bean","Haba Tonka"],["cashmeran","Cashmeran","Cashmeran"]],
+    photos:["assets/maahir-legacy-hero.jpg","assets/maahir-legacy-1.jpg","assets/maahir-legacy-2.jpg"],
+    link:"", status:"live"
+  },
+  {
+    id:"maahir-black", brand:"Lattafa", cat:"Perfumes", name:"Maahir Black Edition Eau de Parfum", nameEs:"Maahir Black Edition Eau de Parfum",
+    price:24.99, was:50, badge:"", rating:"4.2", votes:541, rsrc:"noon",
+    desc:"Maahir Black Edition by Lattafa Perfumes is the dark, smoky member of the Maahir line, in a black bottle crowned with a black horse head. Bergamot, rosemary and violet lead into a deep heart of kyara incense, orris, myrrh, amber, labdanum and vanilla, finishing on oud, smoke, leather, sandalwood, patchouli and cedar. Intense, mysterious and long-lasting.\n\nFRAGRANCE NOTES\nTop Notes: Bergamot, Rosemary, Violet\nHeart Notes: Kyara Incense, Orris, Myrrh, Amber, Labdanum, Vanilla\nBase Notes: Agarwood (Oud), Smoke, Leather, Sandalwood, Patchouli, Cedar\n\n\u2022 Eau de Parfum Spray, 3.4 oz (100 ml)\n\u2022 Made in U.A.E.\n\u2022 Brand new, sealed in its original box",
+    descEs:"Maahir Black Edition de Lattafa Perfumes es el miembro oscuro y ahumado de la l\u00ednea Maahir, en una botella negra coronada con una cabeza de caballo negra. Bergamota, romero y violeta dan paso a un coraz\u00f3n profundo de incienso kyara, orris, mirra, \u00e1mbar, l\u00e1dano y vainilla, con un final de oud, humo, cuero, s\u00e1ndalo, pachul\u00ed y cedro. Intenso, misterioso y de larga duraci\u00f3n.\n\nNOTAS DE LA FRAGANCIA\nNotas de salida: Bergamota, Romero, Violeta\nNotas de coraz\u00f3n: Incienso Kyara, Orris, Mirra, \u00c1mbar, L\u00e1dano, Vainilla\nNotas de fondo: Agarwood (Oud), Humo, Cuero, S\u00e1ndalo, Pachul\u00ed, Cedro\n\n\u2022 Eau de Parfum en spray, 3.4 oz (100 ml)\n\u2022 Hecho en Emiratos \u00c1rabes Unidos\n\u2022 Nuevo, sellado en su caja original",
+    meta:"Eau de Parfum \u00b7 3.4 oz (100 ml) \u00b7 For Men \u00b7 Made in U.A.E. \u00b7 In stock: 2",
+    metaEs:"Eau de Parfum \u00b7 3.4 oz (100 ml) \u00b7 Para hombre \u00b7 Hecho en E.A.U. \u00b7 Disponibles: 2",
+    notesT:[["bergamot","Bergamot","Bergamota"],["rosemary","Rosemary","Romero"],["violet","Violet","Violeta"]],
+    notesH:[["incense","Kyara Incense","Incienso Kyara"],["orris","Orris","Orris"],["myrrh","Myrrh","Mirra"],["amber","Amber","\u00c1mbar"],["labdanum","Labdanum","L\u00e1dano"],["vanilla","Vanilla","Vainilla"]],
+    notesB:[["oud","Agarwood (Oud)","Agarwood (Oud)"],["smoke","Smoke","Humo"],["leather","Leather","Cuero"],["sandalwood","Sandalwood","S\u00e1ndalo"],["patchouli","Patchouli","Pachul\u00ed"],["cedar","Cedar","Cedro"]],
+    photos:["assets/maahir-black-1.jpg","assets/maahir-black-2.jpg"],
+    link:"", status:"live"
+  },  { id:"studs-bola-14k-6mm", brand:"14K Gold", cat:"Joyería",
+    name:"Ball Stud Earrings 6mm — 14K yellow gold", nameEs:"Studs de bolita 6mm — oro amarillo 14K",
+    price:92, was:138, badge:"BajoPedido", rating:"",
+    desc:"The everyday classic: 6mm polished ball studs in 14K yellow gold with post and push backs.\n\nHollow and light — approx. 0.24 g the pair — with a bright polished finish. Made in the USA.\n\nBrand new. This piece is ordered especially for you when you check out: delivery in 7 to 12 business days.",
+    descEs:"El clásico de todos los días: studs de bolita pulida de 6mm en oro amarillo de 14K, con poste y mariposa.\n\nHuecos y livianos — aprox. 0.24 g el par — con acabado pulido brillante. Hechos en EE. UU.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 7 a 12 días laborables.",
+    meta:"Condition: New · Ball: 6mm · Back: post & push back · Weight: approx. 0.24 g the pair · Delivery: 7 to 12 business days",
+    metaEs:"Condición: Nuevos · Bolita: 6mm · Cierre: poste y mariposa · Peso: aprox. 0.24 g el par · Entrega: 7 a 12 días laborables",
+    photos:["assets/x6mmg-1.jpg","assets/x6mmg-2.jpg","assets/x6mmg-3.jpg","assets/x6mmg-4.jpg"],
+    link:"", status:"live" },  { id:"medalla-caridad-10k", brand:"10K Gold", cat:"Joyería",
+    name:"Our Lady of Charity Medal 11.5mm — 10K yellow gold", nameEs:"Medalla Virgen de la Caridad del Cobre 11.5mm — oro amarillo 10K",
+    price:154, was:231, badge:"BajoPedido", rating:"",
+    desc:"Solid medal of Our Lady of Charity of El Cobre, patroness of Cuba, in 10K yellow gold with a polished finish. 11.5mm round, approx. 0.80 g.\n\nMedal only — pair it with one of our 14K rope chains.\n\nBrand new. This piece is ordered especially for you when you check out: delivery in 7 to 12 business days.",
+    descEs:"Medalla maciza de la Virgen de la Caridad del Cobre, patrona de Cuba, en oro amarillo de 10K con acabado pulido. Redonda de 11.5mm, aprox. 0.80 g.\n\nSolo la medalla — combínala con una de nuestras cadenas rope de 14K.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 7 a 12 días laborables.",
+    meta:"Condition: New · Diameter: 11.5mm · Weight: approx. 0.80 g · Chain not included · Delivery: 7 to 12 business days",
+    metaEs:"Condición: Nueva · Diámetro: 11.5mm · Peso: aprox. 0.80 g · Cadena no incluida · Entrega: 7 a 12 días laborables",
+    photos:["assets/caridad-1.jpg","assets/caridad-2.jpg","assets/caridad-3.jpg","assets/caridad-4.jpg"],
+    link:"", status:"live" },  { id:"medalla-caridad-14k", brand:"14K Gold", cat:"Joyería",
+    name:"Our Lady of Charity Medal 11.5mm — 14K yellow gold", nameEs:"Medalla Virgen de la Caridad del Cobre 11.5mm — oro amarillo 14K",
+    price:250, was:375, badge:"BajoPedido", rating:"",
+    desc:"Solid medal of Our Lady of Charity of El Cobre, patroness of Cuba, in 14K yellow gold with a polished finish. 11.5mm round, approx. 0.97 g.\n\nMedal only — pair it with one of our 14K rope chains.\n\nBrand new. This piece is ordered especially for you when you check out: delivery in 7 to 12 business days.",
+    descEs:"Medalla maciza de la Virgen de la Caridad del Cobre, patrona de Cuba, en oro amarillo de 14K con acabado pulido. Redonda de 11.5mm, aprox. 0.97 g.\n\nSolo la medalla — combínala con una de nuestras cadenas rope de 14K.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 7 a 12 días laborables.",
+    meta:"Condition: New · Diameter: 11.5mm · Weight: approx. 0.97 g · Chain not included · Delivery: 7 to 12 business days",
+    metaEs:"Condición: Nueva · Diámetro: 11.5mm · Peso: aprox. 0.97 g · Cadena no incluida · Entrega: 7 a 12 días laborables",
+    photos:["assets/caridad-1.jpg","assets/caridad-2.jpg","assets/caridad-3.jpg","assets/caridad-4.jpg"],
+    link:"", status:"live" },  { id:"cadena-rope-14k-18", brand:"Señor Rey", cat:"Joyería",
+    name:"Rope Chain 0.8mm, 18 in — solid 14K yellow gold", nameEs:"Cadena rope 0.8mm, 18\" — oro amarillo 14K sólido",
+    price:200, was:293, badge:"BajoPedido", rating:"",
+    desc:"Fine solid rope chain in 14K yellow gold, made in Italy. 0.8mm wide, 18 inches long, with a spring-ring clasp.\n\nThe perfect chain for medals and small pendants. Approx. 0.75 g. Lifetime guarantee from the maker.\n\nBrand new. This piece is ordered especially for you when you check out: delivery in 7 to 12 business days.",
+    descEs:"Cadena rope fina y sólida en oro amarillo de 14K, hecha en Italia. 0.8mm de ancho, 18 pulgadas de largo, con cierre de argolla de resorte.\n\nLa cadena perfecta para medallas y colgajos pequeños. Aprox. 0.75 g. Garantía de por vida del fabricante.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 7 a 12 días laborables.",
+    meta:"Condition: New · Length: 18 in · Width: 0.8mm · Clasp: spring ring · Made in Italy · Delivery: 7 to 12 business days",
+    metaEs:"Condición: Nueva · Largo: 18\" · Ancho: 0.8mm · Cierre: argolla de resorte · Hecha en Italia · Entrega: 7 a 12 días laborables",
+    photos:["assets/rope-1.jpg","assets/rope-2.jpg","assets/rope-3.jpg","assets/rope18-4.jpg"],
+    link:"", status:"live" },  { id:"cadena-rope-14k-20", brand:"Señor Rey", cat:"Joyería",
+    name:"Rope Chain 0.8mm, 20 in — solid 14K yellow gold", nameEs:"Cadena rope 0.8mm, 20\" — oro amarillo 14K sólido",
+    price:214, was:313, badge:"BajoPedido", rating:"",
+    desc:"Fine solid rope chain in 14K yellow gold, made in Italy. 0.8mm wide, 20 inches long, with a spring-ring clasp.\n\nThe perfect chain for medals and small pendants. Approx. 0.80 g. Lifetime guarantee from the maker.\n\nBrand new. This piece is ordered especially for you when you check out: delivery in 7 to 12 business days.",
+    descEs:"Cadena rope fina y sólida en oro amarillo de 14K, hecha en Italia. 0.8mm de ancho, 20 pulgadas de largo, con cierre de argolla de resorte.\n\nLa cadena perfecta para medallas y colgajos pequeños. Aprox. 0.80 g. Garantía de por vida del fabricante.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 7 a 12 días laborables.",
+    meta:"Condition: New · Length: 20 in · Width: 0.8mm · Clasp: spring ring · Made in Italy · Delivery: 7 to 12 business days",
+    metaEs:"Condición: Nueva · Largo: 20\" · Ancho: 0.8mm · Cierre: argolla de resorte · Hecha en Italia · Entrega: 7 a 12 días laborables",
+    photos:["assets/rope-1.jpg","assets/rope-2.jpg","assets/rope-3.jpg","assets/rope20-4.jpg"],
+    link:"", status:"live" }              
+
+];
+// =================================================================================================
+/* ===== Idioma / Language — inglés por defecto, elección guardada ===== */
+const STR = {
+en: { titleTag:"Señor Rey — Direct Sales", topbar:"Shipping across the U.S. · Secure card payments", giftbar:"🎁 <b>Free Club de Nuit Intense</b> with any order over $300 · Only 5 available · Until Dec 6 · One per order, on merchandise subtotal", giftNote:"🎁 Orders over $300 (merchandise subtotal) include a <b>FREE Club de Nuit Intense</b> — added to your package automatically. One per order, while the 5 promo units last (until Dec 6).", searchPh:"Search the store…", orderStatusTitle:"Order status", cartTitleAttr:"Cart", viewGrid:"Grid view", viewList:"List view",
+  logoTag:"JEWELRY · PERFUMES · UNIQUE FINDS", heroTag:"JEWELRY · PERFUMES · UNIQUE FINDS · MIAMI", heroH:"Unique pieces. <em>Direct prices.</em>", heroP:"A little of everything, sold by its owner — no middlemen, no marketplace fees. Every item is one of a kind: when it sells, it's gone.", heroBtn:"Shop products",
+  featured:"Featured products", shopByCat:"Shop by category", recent:"Recently viewed", sortLbl:"Sort", sortFeatured:"Featured", sortPriceAsc:"Price: low to high", sortPriceDesc:"Price: high to low", sortName:"Name A–Z", maxpLbl:"Max price", maxpNone:"No limit", hideSold:"Hide sold", favOnly:"Favorites",
+  trust1t:"100% secure payment", trust1:"Your card is processed by Stripe — it never passes through this page.", trust2t:"Secure shipping", trust2:"Discreet packaging. Orders of $200+ ship with signature; orders of $1,000+ are fully insured.", trust3t:"Verified authenticity", trust3:"Every item is inspected before it is listed.", trust4t:"Direct deal", trust4:"No middlemen: you buy straight from the seller.",
+  faqH:"Frequently asked questions",
+  faq1q:"How do I buy?", faq1a:"Add your items to the cart and tap <b>Pay</b>: checkout happens on Stripe's secure page with your card. When you finish, you'll receive a confirmation email with your <b>order number</b>.",
+  faq2q:"How much is shipping?", faq2a:"It depends on your order total: under $200 → <b>$12</b> · $200 to $999 → <b>$25</b> · $1,000 or more → <b>$39</b>. Orders of <b>$200 or more</b> ship with signature, and orders of <b>$1,000 or more</b> are also fully insured. Delivery takes 7 to 12 business days.",
+  faq3q:"Can I pick up in person?", faq3a:"No — for everyone's safety, we don't offer in-person pickup. Every order is shipped by mail anywhere in the U.S., always with tracking; orders of $200 or more require a signature, and orders of $1,000 or more are fully insured. On-demand pieces are prepared when you order them and ship within the same 7 to 12 business days.",
+  faq4q:"How do I track my order?", faq4a:"With the <b>📦 \"Order status\"</b> button at the top of this page, using your order number and your email. When your order ships, the tracking link appears right there.",
+  faq5q:"Are the items authentic?", faq5a:"Yes. Every piece is <b>inspected and verified before it is listed</b>, and sold exactly as shown in the photos. These are one-of-a-kind items: when they sell, they're gone from the store.", faqGq:"Is there a free-gift promotion right now?", faqGa:"Yes — for a limited time: any order with a <b>merchandise subtotal over $300</b> includes a <b>free Armaf Club de Nuit Intense Man</b> (3.6 oz, sealed), added to your package automatically — you don't need a code or to add it to the cart. <b>One per order</b>, not combinable with other offers, while the <b>5 promo units</b> last or until <b>December 6, 2026</b>, whichever comes first. The free perfume does not count toward the 10-item surprise-gift promo.",
+  faq6q:"What if my order arrives damaged or different from the description?", faq6a:"Write to us with your order number as soon as you receive it and we'll resolve it with you directly. Keep the box and packaging until we close the case.",
+  faq7q:"Do you ship outside the United States?", faq7a:"For now we only ship <b>within the United States</b>.",
+  faq9q:"Do you have a physical store I can visit?", faq9a:"No. Señor Rey is an <b>online-only store</b> — there is no storefront or walk-in location. Every order is shipped by mail anywhere in the U.S.", faq8q:"Can I leave a review of my purchase?", faq8a:"Of course! When your order is delivered, you'll get an email with the link to leave your review. You can also write it on the item's page, in the <b>\"Customer comments\"</b> section. Reviews are for verified buyers only — sign in with the email you bought with, or verify with your order number.",
+  footAbout:"Direct sales of selected products", footHelp:"HELP", footHow:"How to buy", footShip:"Shipping & delivery", footFaq:"Frequently asked questions", footContact:"CONTACT", footContactTxt:"Write to us before you buy and we'll confirm every detail.",
+  payLine:"WE ACCEPT VISA · MASTERCARD · AMEX · DISCOVER · APPLE PAY — VIA STRIPE", termsLink:"Terms & conditions", privLink:"Privacy policy",
+  cartTitle:"Your cart", orderTitle:"Order status", orderNumPh:"Order number (e.g. SRM-1001)", orderEmailPh:"Your purchase email", orderBtn:"Check status",
+  allCat:"All", productOne:" product", productsMany:" products", noResults:"No results with those filters.", emptyDefault:"The store is receiving its first products.<br>Check back soon — every item is one of a kind.",
+  soldLbl:"Sold", comingLbl:"Coming soon", comingToast:"This item isn't on sale yet — coming soon", viewProduct:"View product", addCartShort:"+ Cart", favAttr:"Favorite", badgeTest:"Test", badgeOnDemand:"On demand · 7–12 days", inFavs:"♥ In your favorites", addFav:"♡ Add to favorites", shareBtn:"🔗 Share this product",
+  addToCartBtn:"🛒 Add to cart", buyNowBtn:"Buy now — pay by card", availSoon:"Available soon",
+  commentsH:"Comments & reviews", loadingTxt:"Loading…", firstComment:"Be the first to comment on this product.", commentsFail:"Comments couldn't load right now.", yourNamePh:"Your name",
+  rate5:"★★★★★ — Excellent", rate4:"★★★★ — Very good", rate3:"★★★ — Good", rate2:"★★ — Fair", rate1:"★ — Poor", commentPh:"Write your comment about this product…", postBtn:"Post comment", nameBodyErr:"Please write your name and the comment.", postFail:"It couldn't be posted. Please try again.", postedToast:"Comment posted ✓", verifiedLbl:"Verified purchase", onlyBuyers:"Reviews are enabled only for customers who bought this item.", guestT:"Bought as a guest? Verify your purchase to review:", orderPh:"Order number (from your confirmation email)", emailPh:"Email used at checkout", verifyBtn:"Verify my purchase", verifyFail:"We couldn't verify that purchase. Check the order number and the email.", buyerAs:"Reviewing as a verified buyer:", bodyErr:"Please write your comment.",
+  relH:"You may also like", dmTitle:"How do you receive it?", dmShip:"🚚 Shipping", dmPickup:"📍 Pickup", dmShipNote:"Shipping across the U.S. The rate adjusts to your order's value: orders of $200+ ship with signature, and $1,000+ are fully insured.", dmPickupNote:"By appointment at a public meeting point in Miami. After your purchase we'll agree on the day, time and spot by email. On-demand pieces: we email you when yours is ready, within 7 to 12 business days.",
+  shipRowLbl:"Shipping", shipRowLblSig:"Shipping with signature", shipRowLblIns:"Insured shipping", pickupRowLbl:"Pickup", totalLbl:"Total", cartNote:"Every item is one of a kind. Payment is processed securely by Stripe.", payNowBtn:"Pay now", cartEmpty:"Your cart is empty.<br>Tap a product to view it and add it.",
+  soldToast:"That item has already sold", addedToast:"Added to cart ✓", soldOutNotice:"One of the items just sold and was removed from your cart.", checkoutFail:"The combined payment couldn't be opened. Each item can also be paid individually with \"Buy now\" on its page.", termsTitle:"Terms & Conditions", termsHint:"Please read the full text \u2014 the accept button activates when you scroll to the bottom.", termsHintDone:"\u2713 You reached the end. You can accept now.", termsAccept:"I accept the Terms & Conditions", termsCancel:"Cancel",
+  removeAttr:"Remove", orderWord:"Order", trackingLbl:"Tracking", pickupNoteStatus:"We'll contact you to coordinate the pickup.", searchingTxt:"Searching…", orderNotFound:"We couldn't find that order with that email. Check the details and try again.",
+  stepsShip:["Paid","Shipped","Delivered"], stepsPickup:["Paid","Ready for pickup","Picked up"],
+  confTitle:"✅ Payment complete!", confOrderIs:"Your order number is", confPickup:"📍 Local pickup — we'll contact you to coordinate.", confShip:"📦 Shipping — we'll let you know when it ships, with your tracking number.", confSave:"Save your number: with it and your email you can check the status with the 📦 button at the top right.", thanksToast:"Payment complete! Thanks for your purchase ✓", linkCopied:"Link copied ✓",
+  chatBtn:"💬 Help", chatTitle:"💬 Help — Señor Rey", chatPh:"Type your question…", chatSend:"Send", chatGreet:"Hi! \u{1F44B} I'm the Señor Rey assistant. Ask me about shipping, your order status, or any product.", chatTyping:"Typing…", chatFail:"Sorry, I can't answer right now. Write to us at ventas@senorrey.com and we'll help you right away.", acctTitleAttr:"My account", acctTitle:"My account", tabIn:"Sign in", tabUp:"Create account", fName:"Your name", fEmail:"Email", fPass:"Password", btnIn:"Sign in", btnUp:"Create account", forgot:"Forgot your password?", myOrders:"My orders", noOrders:"You have no orders yet with this email.", signOut:"Sign out", promoCard:"🎁 Create your account and join the promo: the first customer to buy 10 items wins a surprise gift from the store.", ordersFail:"Your orders couldn't load right now.", resetSent:"We emailed you a link to reset your password.", newPassT:"Set a new password", btnSavePass:"Save password", passSaved:"Password updated ✓", helloW:"Hi" },
+es: { titleTag:"Señor Rey — Venta directa", topbar:"Envío a todo EE. UU. · Pago seguro con tarjeta", giftbar:"🎁 <b>Club de Nuit Intense gratis</b> con cualquier compra mayor de $300 · Solo 5 disponibles · Hasta el 6 de diciembre · Uno por orden, sobre el subtotal de mercancía", giftNote:"🎁 Las compras mayores de $300 (subtotal de mercancía) incluyen un <b>Club de Nuit Intense GRATIS</b> — se añade a tu paquete automáticamente. Uno por orden, mientras duren las 5 unidades de la promo (hasta el 6 de diciembre).", searchPh:"Buscar en la tienda…", orderStatusTitle:"Estado de mi orden", cartTitleAttr:"Carrito", viewGrid:"Vista en cuadrícula", viewList:"Vista en lista",
+  logoTag:"JOYERÍA · PERFUMES · PIEZAS ÚNICAS", heroTag:"JOYERÍA · PERFUMES · PIEZAS ÚNICAS · MIAMI", heroH:"Piezas únicas. <em>Precios directos.</em>", heroP:"De todo un poco, vendido por su dueño y sin intermediarios ni fees de marketplace. Cada artículo es único: cuando se vende, desaparece.", heroBtn:"Ver productos",
+  featured:"Productos destacados", shopByCat:"Comprar por categoría", recent:"Vistos recientemente", sortLbl:"Ordenar", sortFeatured:"Destacados", sortPriceAsc:"Precio: menor a mayor", sortPriceDesc:"Precio: mayor a menor", sortName:"Nombre A–Z", maxpLbl:"Precio máx.", maxpNone:"Sin límite", hideSold:"Ocultar vendidos", favOnly:"Favoritos",
+  trust1t:"Pago 100% seguro", trust1:"Tu tarjeta se procesa en Stripe — nunca pasa por esta página.", trust2t:"Envío seguro", trust2:"Empaque discreto. Las órdenes de $200+ viajan con firma; las de $1,000+ con seguro por el valor total.", trust3t:"Autenticidad verificada", trust3:"Cada artículo se revisa antes de publicarse.", trust4t:"Trato directo", trust4:"Sin intermediarios: compras directo al vendedor.",
+  faqH:"Preguntas frecuentes",
+  faq1q:"¿Cómo compro?", faq1a:"Agrega tus artículos al carrito y toca <b>Pagar</b>: el cobro se hace en la página segura de Stripe con tu tarjeta. Al terminar, recibes un correo de confirmación con tu <b>número de orden</b>.",
+  faq2q:"¿Cuánto cuesta el envío?", faq2a:"Depende del valor total de tu orden: menos de $200 → <b>$12</b> · de $200 a $999 → <b>$25</b> · $1,000 o más → <b>$39</b>. Las órdenes de <b>$200 o más</b> viajan con firma, y las de <b>$1,000 o más</b> también con seguro completo. Tarda de 7 a 12 días laborables.",
+  faq3q:"¿Puedo recoger en persona?", faq3a:"No — por seguridad, no ofrecemos recogida en persona. Todas las órdenes se envían por correo a cualquier parte de EE. UU., siempre con rastreo; las de $200 o más requieren firma y las de $1,000 o más van aseguradas por el valor total. Las piezas bajo pedido se preparan al ordenarlas y se envían dentro del mismo plazo de 7 a 12 días laborables.",
+  faq4q:"¿Cómo sigo mi orden?", faq4a:"Con el botón <b>📦 \"Estado de tu orden\"</b> en la parte superior de esta página, usando tu número de orden y tu correo. Cuando tu orden salga, ahí mismo verás el enlace de rastreo.",
+  faq5q:"¿Los artículos son auténticos?", faq5a:"Sí. Cada pieza se <b>revisa y verifica antes de publicarse</b>, y se vende tal como se muestra en las fotos. Son artículos únicos: cuando se venden, desaparecen de la tienda.", faqGq:"¿Hay una promoción de regalo gratis ahora?", faqGa:"Sí — por tiempo limitado: cualquier orden con <b>subtotal de mercancía mayor de $300</b> incluye un <b>Armaf Club de Nuit Intense Man gratis</b> (3.6 oz, sellado), que se añade a tu paquete automáticamente — no necesitas código ni agregarlo al carrito. <b>Uno por orden</b>, no combinable con otras ofertas, mientras duren las <b>5 unidades</b> de la promo o hasta el <b>6 de diciembre de 2026</b>, lo primero que ocurra. El perfume gratis no cuenta para la promo de los 10 artículos.",
+  faq6q:"¿Qué pasa si mi orden llega dañada o diferente a lo descrito?", faq6a:"Escríbenos con tu número de orden apenas la recibas y lo resolvemos contigo directamente. Guarda la caja y el empaque hasta que cerremos el caso.",
+  faq7q:"¿Hacen envíos fuera de Estados Unidos?", faq7a:"Por ahora solo enviamos <b>dentro de Estados Unidos</b>.",
+  faq9q:"¿Tienen una tienda física que pueda visitar?", faq9a:"No. Señor Rey es una <b>tienda solo en línea</b>: no hay local ni atención al público en un establecimiento. Cada orden se envía por correo a cualquier parte de EE. UU.", faq8q:"¿Puedo dejar un review de mi compra?", faq8a:"¡Claro! Cuando tu orden se entregue, te llega un correo con el enlace para dejar tu review. También puedes escribirlo en la página del artículo, en la sección <b>\"Comentarios de clientes\"</b>. Las reseñas son solo para compradores verificados: inicia sesión con el correo de tu compra o verifica con tu número de orden.",
+  footAbout:"Venta directa de productos seleccionados", footHelp:"AYUDA", footHow:"Cómo comprar", footShip:"Envíos y entregas", footFaq:"Preguntas frecuentes", footContact:"CONTACTO", footContactTxt:"Escríbenos antes de comprar y confirmamos cada detalle.",
+  payLine:"ACEPTAMOS VISA · MASTERCARD · AMEX · DISCOVER · APPLE PAY — VÍA STRIPE", termsLink:"Términos y condiciones", privLink:"Política de privacidad",
+  cartTitle:"Tu carrito", orderTitle:"Estado de tu orden", orderNumPh:"Número de orden (ej. SRM-1001)", orderEmailPh:"Tu email de compra", orderBtn:"Ver estado",
+  allCat:"Todos", productOne:" producto", productsMany:" productos", noResults:"Sin resultados con esos filtros.", emptyDefault:"La tienda está recibiendo sus primeros productos.<br>Vuelve pronto — cada artículo es único.",
+  soldLbl:"Vendido", comingLbl:"Muy pronto", comingToast:"Este artículo aún no está a la venta — muy pronto", viewProduct:"Ver producto", addCartShort:"+ Carrito", favAttr:"Favorito", badgeTest:"Prueba", badgeOnDemand:"Bajo pedido · 7–12 días", inFavs:"♥ En tus favoritos", addFav:"♡ Añadir a favoritos", shareBtn:"🔗 Compartir este producto",
+  addToCartBtn:"🛒 Añadir al carrito", buyNowBtn:"Comprar ahora — pagar con tarjeta", availSoon:"Disponible pronto",
+  commentsH:"Comentarios y reseñas", loadingTxt:"Cargando…", firstComment:"Sé el primero en comentar este producto.", commentsFail:"Los comentarios no cargaron en este momento.", yourNamePh:"Tu nombre",
+  rate5:"★★★★★ — Excelente", rate4:"★★★★ — Muy bueno", rate3:"★★★ — Bueno", rate2:"★★ — Regular", rate1:"★ — Malo", commentPh:"Escribe tu comentario sobre este producto…", postBtn:"Publicar comentario", nameBodyErr:"Escribe tu nombre y el comentario.", postFail:"No se pudo publicar. Inténtalo de nuevo.", postedToast:"Comentario publicado ✓", verifiedLbl:"Compra verificada", onlyBuyers:"Las reseñas están habilitadas solo para los clientes que compraron este artículo.", guestT:"¿Compraste como invitado? Verifica tu compra para reseñar:", orderPh:"Número de orden (está en tu correo de confirmación)", emailPh:"Correo que usaste al pagar", verifyBtn:"Verificar mi compra", verifyFail:"No pudimos verificar esa compra. Revisa el número de orden y el correo.", buyerAs:"Reseñando como comprador verificado:", bodyErr:"Escribe tu comentario.",
+  relH:"También te puede interesar", dmTitle:"¿Cómo lo recibes?", dmShip:"🚚 Envío", dmPickup:"📍 Recoger", dmShipNote:"Envío a todo EE. UU. El flete se ajusta al valor de tu orden: las de $200+ viajan con firma y las de $1,000+ con seguro completo.", dmPickupNote:"Con cita previa en un punto de encuentro público en Miami. Tras tu compra acordamos el día, la hora y el punto por correo. Piezas bajo pedido: te avisamos por correo cuando la tuya esté lista, en 7 a 12 días laborables.",
+  shipRowLbl:"Envío", shipRowLblSig:"Envío con firma", shipRowLblIns:"Envío asegurado", pickupRowLbl:"Recoger", totalLbl:"Total", cartNote:"Cada artículo es único. El pago se procesa seguro en Stripe.", payNowBtn:"Pagar ahora", cartEmpty:"Tu carrito está vacío.<br>Toca un producto para verlo y añadirlo.",
+  soldToast:"Ese artículo ya se vendió", addedToast:"Añadido al carrito ✓", soldOutNotice:"Uno de los artículos ya se vendió y salió de tu carrito.", checkoutFail:"No se pudo abrir el pago combinado. Cada artículo también se puede pagar individual con \"Comprar ahora\" en su página.", termsTitle:"Términos y Condiciones", termsHint:"Lee el texto completo \u2014 el botón de aceptar se activa cuando llegues al final.", termsHintDone:"\u2713 Llegaste al final. Ya puedes aceptar.", termsAccept:"Acepto los Términos y Condiciones", termsCancel:"Cancelar",
+  removeAttr:"Quitar", orderWord:"Orden", trackingLbl:"Rastreo", pickupNoteStatus:"Te contactaremos para coordinar la recogida.", searchingTxt:"Buscando…", orderNotFound:"No encontramos esa orden con ese email. Revisa los datos e inténtalo de nuevo.",
+  stepsShip:["Pagada","Enviada","Entregada"], stepsPickup:["Pagada","Lista para recoger","Entregada"],
+  confTitle:"✅ ¡Pago completado!", confOrderIs:"Tu número de orden es", confPickup:"📍 Recogida en persona — te contactaremos para coordinar.", confShip:"📦 Envío — te avisaremos cuando salga, con tu número de rastreo.", confSave:"Guarda tu número: con él y tu email puedes ver el estado tocando 📦 arriba a la derecha.", thanksToast:"¡Pago completado! Gracias por tu compra ✓", linkCopied:"Link copiado ✓",
+  chatBtn:"💬 Ayuda", chatTitle:"💬 Ayuda — Señor Rey", chatPh:"Escribe tu pregunta…", chatSend:"Enviar", chatGreet:"¡Hola! \u{1F44B} Soy el asistente de Señor Rey. Pregúntame por envíos, el estado de tu orden o cualquier producto.", chatTyping:"Escribiendo…", chatFail:"Perdona, ahora mismo no puedo responder. Escríbenos a ventas@senorrey.com y te ayudamos enseguida.", acctTitleAttr:"Mi cuenta", acctTitle:"Mi cuenta", tabIn:"Iniciar sesión", tabUp:"Crear cuenta", fName:"Tu nombre", fEmail:"Correo electrónico", fPass:"Contraseña", btnIn:"Entrar", btnUp:"Crear cuenta", forgot:"¿Olvidaste tu contraseña?", myOrders:"Mis pedidos", noOrders:"Todavía no tienes pedidos con este correo.", signOut:"Cerrar sesión", promoCard:"🎁 Crea tu cuenta y participa en la promo: el primer cliente que compre 10 artículos gana un artículo sorpresa de la tienda.", ordersFail:"Tus pedidos no pudieron cargar ahora mismo.", resetSent:"Te enviamos un correo con el enlace para restablecer tu contraseña.", newPassT:"Escribe tu nueva contraseña", btnSavePass:"Guardar contraseña", passSaved:"Contraseña actualizada ✓", helloW:"Hola" }
+};
+const CATL = { "Joyería": { en: "Jewelry", es: "Joyería" }, "Bolsos": { en: "Bags", es: "Bolsos" }, "Perfumes": { en: "Perfumes", es: "Perfumes" } };
+let lang = localStorage.getItem('srm_lang') === 'es' ? 'es' : 'en';
+const t = k => (STR[lang] && STR[lang][k]) || STR.en[k] || k;
+const pname = p => lang === 'es' ? (p.nameEs || p.name) : p.name;
+const pdesc = p => lang === 'es' ? (p.descEs || p.desc) : p.desc;
+const pmeta = p => lang === 'es' ? (p.metaEs || p.meta) : p.meta;
+const catName = c => (CATL[c] && CATL[c][lang]) || c;
+function openFaq(id){ const d = document.getElementById(id); if (d) { d.open = true; } }
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.title = t('titleTag');
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t(el.getAttribute('data-i18n')); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.getAttribute('data-i18n-ph')); });
+  document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.getAttribute('data-i18n-title')); });
+  document.getElementById('langEn').classList.toggle('on', lang === 'en');
+  document.getElementById('langEs').classList.toggle('on', lang === 'es');
+  buildCats();
+  render();
+  if (cart.length) updateCart();
+  if (current && document.getElementById('sheet').classList.contains('open')) openDetail(current.id, true);
+}
+function setLang(l){ if (l === lang) return; lang = l; localStorage.setItem('srm_lang', l); applyLang(); }
+
+const FN = 'https://lewfysgyapmqlhkwxlwo.supabase.co/functions/v1/';
+const grid = document.getElementById('grid'), count = document.getElementById('count'),
+      emptyEl = document.getElementById('empty'), catsEl = document.getElementById('cats'), q = document.getElementById('q');
+const money = n => '$' + n.toLocaleString('en-US');
+let cat = "Todos", cart = [], SOLD = new Set();
+let sortBy = 'featured', maxPrice = 0, hideSold = false, favOnly = false, view = 'grid';
+let favs = new Set(JSON.parse(localStorage.getItem('srs_favs') || '[]'));
+let recent = JSON.parse(localStorage.getItem('srs_recent') || '[]');
+const isSold = p => p.status === 'sold' || SOLD.has(p.id);
+const isComing = p => p.status === 'coming';
+const CATPRIO = ["Joyería", "Perfumes"]; const CATS = ["Todos", ...CATPRIO.filter(c => PRODUCTS.some(p => p.cat === c)), ...new Set(PRODUCTS.map(p => p.cat).filter(c => !CATPRIO.includes(c)))];
+function buildCats(){
+  catsEl.innerHTML = '';
+  CATS.forEach(c => { const b = document.createElement('button'); b.className = 'chip' + (c === cat ? ' on' : ''); b.textContent = c === 'Todos' ? t('allCat') : catName(c);
+    b.onclick = () => { cat = c; buildCats(); render(); }; catsEl.appendChild(b); });
+  buildTiles();
+}
+const TILEIMG = { 'Perfumes':'assets/afnan-9pm-hero.jpg', 'Joyería':'assets/se186-1.jpg' };
+function goCat(c){ cat = c; buildCats(); render(); document.getElementById('productos').scrollIntoView({behavior:'smooth'}); }
+function buildTiles(){ const el = document.getElementById('tiles'); if (!el) return; el.innerHTML = ''; CATS.slice(1).forEach(c => { if (!TILEIMG[c]) return; const d = document.createElement('div'); d.className = 'tile'; d.innerHTML = '<img src="' + TILEIMG[c] + '" alt="" loading="lazy"><span>' + catName(c) + '</span>'; d.onclick = () => goCat(c); el.appendChild(d); }); revealScan(); }
+const HEROSLIDES = [
+  { id:'maahir-black', en:'Lattafa Maahir Black', es:'Lattafa Maahir Black' },
+  { id:'afnan-9pm', en:'Afnan 9 PM', es:'Afnan 9 PM' },
+  { id:'argollas-14k-15mm', en:'14K Hoops · 15 mm', es:'Argollas 14K · 15 mm' },
+  { id:'lattafa-khamrah', en:'Lattafa Khamrah', es:'Lattafa Khamrah' },
+  { id:'medalla-caridad-14k', en:'Caridad Medal 14K', es:'Medalla Caridad 14K' },
+  { id:'lattafa-asad', en:'Lattafa Asad', es:'Lattafa Asad' },
+  { id:'cadena-rope-14k-18', en:'Rope Chain 14K · 18 in', es:'Cadena Rope 14K · 18"' },
+  { id:'club-de-nuit-intense', en:'Armaf Club de Nuit Intense', es:'Armaf Club de Nuit Intense' },
+  { id:'studs-bola-14k-6mm', en:'14K Ball Studs · 6 mm', es:'Studs Bola 14K · 6 mm' }
+];
+let _heroKey = '', _heroTok = 0;
+function heroTick(){
+  const cta = document.getElementById('heroCta'); if (!cta) return;
+  const s1 = document.querySelector('.hslide'); if (!s1) return;
+  let idx = 0;
+  const anims = s1.getAnimations ? s1.getAnimations() : [];
+  if (anims.length && anims[0].currentTime != null) { idx = Math.floor((anims[0].currentTime / 1000) / 5) % 9; }
+  else { idx = Math.floor(performance.now() / 5000) % 9; }
+  const h = HEROSLIDES[idx]; if (!h) return;
+  const key = idx + '|' + lang; if (key === _heroKey) return; _heroKey = key;
+  const tok = ++_heroTok;
+  cta.classList.add('swap');
+  setTimeout(() => { if (tok !== _heroTok) return;
+    const p = PRODUCTS.find(x => x.id === h.id);
+    const lbl = lang === 'es' ? h.es : h.en;
+    if (p && isComing(p)) { cta.textContent = t('comingLbl') + ' · ' + lbl; cta.classList.add('off'); cta.onclick = null; }
+    else if (p) { cta.textContent = (lang === 'es' ? 'Comprar · ' : 'Buy · ') + lbl + ' — ' + money(p.price); cta.classList.remove('off'); cta.onclick = () => openDetail(p.id); }
+    cta.classList.remove('swap');
+  }, 190);
+}
+setInterval(heroTick, 250); heroTick();
+const _io = ('IntersectionObserver' in window) ? new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); _io.unobserve(e.target); } }); }, { threshold: .08 }) : null;
+function revealScan(){ if (!_io) return; document.querySelectorAll('.card:not(.rv), .tile:not(.rv), .trust > div:not(.rv)').forEach(el => { el.classList.add('rv'); _io.observe(el); }); }
+function stars(p, full){ if (!p.rating) return ''; const pct = Math.round(parseFloat(p.rating) / 5 * 100); let v = ''; if (full && p.votes) v = '<span class="stv"> · ' + Number(p.votes).toLocaleString(lang === 'es' ? 'es-US' : 'en-US') + (lang === 'es' ? ' votos en ' : ' votes on ') + (p.rsrc || 'Fragrantica') + '</span>'; return '<div class="stars"><span class="stwrap"><span class="stbg">★★★★★</span><span class="stfill" style="width:' + pct + '%">★★★★★</span></span> <b>' + p.rating + '</b>' + v + '</div>'; }
+function visible(){
+  const term = q.value.trim().toLowerCase();
+  let list = PRODUCTS.filter(p =>
+    !p.hidden &&
+    (cat === "Todos" || p.cat === cat) &&
+    (!term || (p.brand + ' ' + p.name + ' ' + (p.nameEs || '')).toLowerCase().includes(term)) &&
+    (!maxPrice || p.price <= maxPrice) &&
+    (!hideSold || !isSold(p)) &&
+    (!favOnly || favs.has(p.id)));
+  if (sortBy === 'price-asc') list.sort((a, b) => a.price - b.price);
+  if (sortBy === 'price-desc') list.sort((a, b) => b.price - a.price);
+  if (sortBy === 'name') list.sort((a, b) => pname(a).localeCompare(pname(b)));
+  if (sortBy === 'featured') { const prio = c => c === 'Joyería' ? 0 : c === 'Perfumes' ? 1 : 2; list.sort((a, b) => prio(a.cat) - prio(b.cat)); }
+  return list;
+}
+function render(){
+  const list = visible(); grid.innerHTML = ''; grid.className = 'grid' + (view === 'list' ? ' list' : '');
+  for (const p of list) {
+    const sold = isSold(p), coming = isComing(p);
+    const d = document.createElement('div'); d.className = 'card'; d.onclick = () => openDetail(p.id);
+    d.innerHTML =
+      '<div class="ph">' + (p.photos && p.photos[0] ? '<img src="' + p.photos[0] + '" alt="">' : '') +
+      (sold ? '<span class="badge sold">' + t('soldLbl') + '</span>' : coming ? '<span class="badge off">' + t('comingLbl') + '</span>' : (p.badge ? '<span class="badge' + (p.badge.startsWith('-') ? ' off' : '') + (p.badge === 'BajoPedido' ? ' od' : '') + '">' + (p.badge === 'Prueba' ? t('badgeTest') : p.badge === 'BajoPedido' ? t('badgeOnDemand') : p.badge) + '</span>' : '')) +
+      '<button class="heart' + (favs.has(p.id) ? ' on' : '') + '" title="' + t('favAttr') + '">♥</button></div>' +
+      '<div class="bd"><div class="brand">' + p.brand + '</div><h4>' + pname(p) + '</h4>' + stars(p) +
+      '<div class="pricerow"><span class="price">' + money(p.price) + '</span>' + (p.was ? '<span class="was">' + money(p.was) + '</span>' : '') + '</div>' +
+      (sold ? '<a class="buy off">' + t('soldLbl') + '</a>' : coming ? '<a class="buy">' + t('viewProduct') + '</a>' : '<a class="buy">' + t('viewProduct') + '</a><button class="buy navy quickadd">' + t('addCartShort') + '</button>') + '</div>';
+    d.querySelector('.heart').onclick = e => { e.stopPropagation(); toggleFav(p.id); };
+    const qa = d.querySelector('.quickadd'); if (qa) qa.onclick = e => { e.stopPropagation(); addToCart(p.id); };
+    grid.appendChild(d);
+  }
+  count.textContent = list.length + (list.length === 1 ? t('productOne') : t('productsMany'));
+  emptyEl.style.display = list.length ? 'none' : 'block';
+  if (!PRODUCTS.length) emptyEl.innerHTML = t('emptyDefault');
+  else if (!list.length) emptyEl.textContent = t('noResults');
+  renderRecent(); revealScan();
+}
+function toggleFav(id){ favs.has(id) ? favs.delete(id) : favs.add(id); localStorage.setItem('srs_favs', JSON.stringify([...favs])); render(); if (current && current.id === id && document.getElementById('sheet').classList.contains('open')) openDetail(id, true); }
+function renderRecent(){
+  const wrap = document.getElementById('recentwrap'), box = document.getElementById('recent');
+  const items = recent.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean).slice(0, 4);
+  if (!items.length) { wrap.style.display = 'none'; return; }
+  wrap.style.display = 'block';
+  box.innerHTML = items.map(p => '<div class="mini" onclick="openDetail(\'' + p.id + '\')"><img src="' + (p.photos[0] || '') + '"><div>' + p.brand + ' — ' + pname(p) + '<br><b>' + money(p.price) + '</b></div></div>').join('');
+}
+/* ===== Detalle de producto ===== */
+let current = null;
+
+function notesHTML(p){
+  if(!p.notesT) return '';
+  function row(lbl, arr){
+    if(!arr || !arr.length) return '';
+    return '<div class="nrow"><div class="nlbl">' + lbl + '</div><div class="nchips">' + arr.map(function(n){
+      return '<span class="nchip"><img src="assets/notes/' + n[0] + '.jpg" alt="" loading="lazy" onerror="this.style.display=\'none\'">' + (lang === 'es' ? n[2] : n[1]) + '</span>';
+    }).join('') + '</div></div>';
+  }
+  return '<div class="notes"><h3>' + (lang === 'es' ? 'Notas de la fragancia' : 'Fragrance Notes') + '</h3>' +
+    row(lang === 'es' ? 'Salida' : 'Top Notes', p.notesT) +
+    row(lang === 'es' ? 'Coraz\u00f3n' : 'Heart Notes', p.notesH) +
+    row(lang === 'es' ? 'Fondo' : 'Base Notes', p.notesB) + '</div>';
+}
+
+function galHTML(p){
+  const hasV = !!p.anim;
+  const main = hasV
+    ? '<video id="mainvid" src="' + p.anim + '" poster="' + (p.photos[0] || '') + '" autoplay muted loop playsinline></video><img id="mainimg" src="' + (p.photos[0] || '') + '" alt="" onclick="zoom()" style="cursor:zoom-in;display:none">'
+    : '<img id="mainimg" src="' + (p.photos[0] || '') + '" alt="" onclick="zoom()" style="cursor:zoom-in">';
+  let thumbs = '';
+  if (hasV) thumbs += '<img src="' + (p.photos[0] || '') + '" class="on" onclick="swapVid(this)">';
+  thumbs += p.photos.map((f, i) => '<img src="' + f + '" class="' + (!hasV && i === 0 ? 'on' : '') + '" onclick="swap(this)">').join('');
+  return '<div class="gal"><div class="main">' + main + '</div><div class="thumbs">' + thumbs + '</div></div>';
+}
+function openDetail(id, keep){
+  const p = PRODUCTS.find(x => x.id === id); if (!p) return; current = p;
+  if (!keep) { recent = [id, ...recent.filter(x => x !== id)].slice(0, 6); localStorage.setItem('srs_recent', JSON.stringify(recent)); }
+  const sold = isSold(p), coming = isComing(p);
+  document.getElementById('detail').innerHTML =
+    galHTML(p) +
+    '<div class="info"><div class="brand">' + p.brand + '</div><h2>' + pname(p) + '</h2>' + stars(p, 1) +
+    '<div class="pricerow"><span class="price">' + money(p.price) + '</span>' + (p.was ? '<span class="was">' + money(p.was) + '</span>' : '') + '</div>' +
+    (p.badge === 'BajoPedido' ? '<div class="vbadge" style="margin:2px 0 8px">⏳ ' + t('badgeOnDemand') + '</div>' : '') + '<div class="desc">' + pdesc(p) + '</div>' + notesHTML(p) + '<div class="meta">' + (pmeta(p) || '') + '</div>' +
+    '<div class="btnrow">' +
+    (sold ? '<button class="buy off">' + t('soldLbl') + '</button>'
+          : coming ? '<button class="buy off">' + t('comingLbl') + '</button>'
+          : '<button class="buy navy" onclick="addToCart(\'' + p.id + '\')">' + t('addToCartBtn') + '</button>' +
+            (p.link ? '<button class="buy" onclick="window.location=\'' + p.link + '\'">' + t('buyNowBtn') + '</button>' : '<button class="buy" onclick="buyNow(\'' + p.id + '\')">' + t('buyNowBtn') + '</button>')) +
+    '<button class="buy share" onclick="shareProduct(\'' + p.id + '\')">' + t('shareBtn') + '</button>' +
+    '<button class="buy share" onclick="toggleFav(\'' + p.id + '\')">' + (favs.has(p.id) ? t('inFavs') : t('addFav')) + '</button>' +
+    '</div></div>' +
+    '<div class="comments"><h3>' + t('commentsH') + '</h3><div id="clist"><div class="cempty">' + t('loadingTxt') + '</div></div>' +
+    '<div class="cform" id="cform"></div></div>';
+  loadComments(p.id);
+  paintReviewForm(p.id);
+  const rel = PRODUCTS.filter(x => x.id !== p.id && x.cat === p.cat && !x.hidden).slice(0, 3);
+  document.getElementById('rel').innerHTML = rel.length ? '<h3>' + t('relH') + '</h3><div class="relgrid">' +
+    rel.map(r => '<div class="mini" onclick="openDetail(\'' + r.id + '\')"><img src="' + (r.photos[0] || '') + '"><div>' + r.brand + ' — ' + pname(r) + '<br><b>' + money(r.price) + '</b></div></div>').join('') + '</div>' : '';
+  document.getElementById('sheet').classList.add('open');
+  document.getElementById('sheet').scrollTop = 0;
+  if (!keep && location.hash !== '#' + id) { history.pushState({ d: id }, '', '#' + id); detailPushed = true; }
+  renderRecent();
+}
+function zoom(){ const m = document.getElementById('mainimg'); if (!m || m.style.display === 'none') return; document.getElementById('lightimg').src = m.src; document.getElementById('lightbox').classList.add('open'); }
+async function shareProduct(id){
+  const url = location.origin + location.pathname + '#' + id;
+  const p = PRODUCTS.find(x => x.id === id);
+  if (navigator.share) { try { await navigator.share({ title: 'Señor Rey', text: p.brand + ' — ' + pname(p) + ' · ' + money(p.price), url }); } catch(e) {} }
+  else { try { await navigator.clipboard.writeText(url); toast(t('linkCopied')); } catch(e) { toast(url); } }
+}
+function swap(el){ const v = document.getElementById('mainvid'); if (v) { v.style.display = 'none'; v.pause(); } const m = document.getElementById('mainimg'); m.style.display = ''; m.src = el.src; el.parentElement.querySelectorAll('img').forEach(i => i.classList.toggle('on', i === el)); }
+function swapVid(el){ const v = document.getElementById('mainvid'); const m = document.getElementById('mainimg'); if (m) m.style.display = 'none'; if (v) { v.style.display = ''; v.currentTime = 0; v.play(); } el.parentElement.querySelectorAll('img').forEach(i => i.classList.toggle('on', i === el)); }
+var detailPushed = false;
+function closeDetail(){ if (detailPushed) { history.back(); } else { closeDetailUI(); } }
+function closeDetailUI(){ document.getElementById('sheet').classList.remove('open'); current = null; detailPushed = false; if (location.hash) history.replaceState(null, '', location.pathname); }
+window.addEventListener('popstate', function(){
+  const h = location.hash.replace('#', '');
+  if (h && PRODUCTS.some(p => p.id === h)) { if (!current || current.id !== h) openDetail(h, true); }
+  else if (current) { document.getElementById('sheet').classList.remove('open'); current = null; detailPushed = false; }
+});
+/* ===== Comentarios ===== */
+function esc(t){ return String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function commentHTML(c){
+  const f = new Date(c.created_at).toLocaleDateString(lang === 'es' ? 'es-US' : 'en-US', { day:'numeric', month:'short', year:'numeric' });
+  return '<div class="comment"><span class="who">' + esc(c.name) + '</span>' + (c.verified ? '<span class="vbadge">✓ ' + t('verifiedLbl') + '</span>' : '') + '<span class="when">' + f + '</span>' +
+    '<div class="stars">' + '★'.repeat(c.rating) + '☆'.repeat(5 - c.rating) + '</div><div class="txt">' + esc(c.body) + '</div></div>';
+}
+async function loadComments(id){
+  const box = document.getElementById('clist'); if (!box) return;
+  try {
+    const r = await fetch(FN + 'store-comments?item=' + encodeURIComponent(id));
+    const d = await r.json();
+    box.innerHTML = (d.comments && d.comments.length) ? d.comments.map(commentHTML).join('') : '<div class="cempty">' + t('firstComment') + '</div>';
+  } catch(e) { box.innerHTML = '<div class="cempty">' + t('commentsFail') + '</div>'; }
+}
+/* ===== Reseñas solo para compradores verificados ===== */
+let _reviewProof = null;
+async function reviewToken(){ try { if (typeof sb !== 'undefined' && sb) { const { data } = await sb.auth.getSession(); if (data && data.session) return data.session.access_token; } } catch(e) {} return null; }
+function reviewFormHTML(id, name){
+  return '<div class="asbuyer">✓ ' + t('buyerAs') + ' <b>' + esc(name || '') + '</b></div>' +
+    '<select id="crating"><option value="5">' + t('rate5') + '</option><option value="4">' + t('rate4') + '</option><option value="3">' + t('rate3') + '</option><option value="2">' + t('rate2') + '</option><option value="1">' + t('rate1') + '</option></select>' +
+    '<textarea id="cbody" maxlength="600" placeholder="' + t('commentPh') + '"></textarea>' +
+    '<button class="buy navy" onclick="postComment(\'' + id + '\')">' + t('postBtn') + '</button><div class="notice" id="cerr"></div>';
+}
+async function paintReviewForm(id){
+  const box = document.getElementById('cform'); if (!box) return;
+  _reviewProof = null;
+  const tok = await reviewToken();
+  if (tok) {
+    box.innerHTML = '<div class="cempty">' + t('loadingTxt') + '</div>';
+    try {
+      const r = await fetch(FN + 'store-comments', { method:'POST', headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer ' + tok }, body: JSON.stringify({ action:'check', item: id }) });
+      const d = await r.json();
+      if (d.canReview) { box.innerHTML = reviewFormHTML(id, d.name); return; }
+    } catch(e) {}
+    box.innerHTML = '<div class="locknote">🔒 ' + t('onlyBuyers') + '</div>';
+    return;
+  }
+  box.innerHTML = '<div class="locknote">🔒 ' + t('onlyBuyers') + '</div>' +
+    '<div class="gv-t">' + t('guestT') + '</div>' +
+    '<input id="vorder" maxlength="24" placeholder="' + t('orderPh') + '">' +
+    '<input id="vemail" type="email" maxlength="60" placeholder="' + t('emailPh') + '">' +
+    '<button class="buy navy" onclick="verifyGuest(\'' + id + '\')">' + t('verifyBtn') + '</button><div class="notice" id="verr"></div>';
+}
+async function verifyGuest(id){
+  const order = document.getElementById('vorder').value.trim(), email = document.getElementById('vemail').value.trim(), err = document.getElementById('verr');
+  if (!order || !email) { err.style.display = 'block'; err.textContent = t('verifyFail'); return; }
+  try {
+    const r = await fetch(FN + 'store-comments', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ action:'check', item: id, order_number: order, email }) });
+    const d = await r.json();
+    if (!d.canReview) { err.style.display = 'block'; err.textContent = t('verifyFail'); return; }
+    _reviewProof = { order_number: order, email };
+    document.getElementById('cform').innerHTML = reviewFormHTML(id, d.name);
+  } catch(e) { err.style.display = 'block'; err.textContent = t('verifyFail'); }
+}
+async function postComment(id){
+  const bodyEl = document.getElementById('cbody'); if (!bodyEl) return;
+  const body = bodyEl.value.trim(), rating = document.getElementById('crating').value, err = document.getElementById('cerr');
+  if (!body) { if (err) { err.style.display = 'block'; err.textContent = t('bodyErr'); } return; }
+  const payload = { item: id, rating: Number(rating), body };
+  const headers = { 'Content-Type':'application/json' };
+  const tok = await reviewToken();
+  if (tok) headers['Authorization'] = 'Bearer ' + tok;
+  else if (_reviewProof) { payload.order_number = _reviewProof.order_number; payload.email = _reviewProof.email; }
+  try {
+    const r = await fetch(FN + 'store-comments', { method:'POST', headers, body: JSON.stringify(payload) });
+    const d = await r.json();
+    if (!d.comment) throw new Error(d.error || 'error');
+    const box = document.getElementById('clist');
+    if (box.querySelector('.cempty')) box.innerHTML = '';
+    box.insertAdjacentHTML('afterbegin', commentHTML(d.comment));
+    bodyEl.value = '';
+    toast(t('postedToast'));
+  } catch(e) { if (err) { err.style.display = 'block'; err.textContent = t('postFail'); } }
+}
+/* ===== Carrito ===== */
+let delivery = 'shipping';
+function setDelivery(m){ delivery = m; updateCart(); }
+function dmethodHTML(){
+  return '<div class="dmethod"><div class="dm-t">' + t('dmTitle') + '</div>' +
+  '<label><input type="radio" name="dmethod" value="shipping"' + (delivery === 'shipping' ? ' checked' : '') + ' onchange="setDelivery(\'shipping\')"> ' + t('dmShip') + '</label>' +
+  '<div class="dm-note">' + t('dmShipNote') + '</div></div>';
+}
+function toast(msg){ const tEl = document.getElementById('toast'); tEl.textContent = msg; tEl.classList.add('show'); setTimeout(() => tEl.classList.remove('show'), 1800); }
+function addToCart(id){
+  const p = PRODUCTS.find(x => x.id === id); if (p && isSold(p)) { toast(t('soldToast')); return; }
+  if (p && isComing(p)) { toast(t('comingToast')); return; }
+  if (!cart.includes(id)) cart.push(id);
+  updateCart(); toast(t('addedToast'));
+}
+function removeFromCart(id){ cart = cart.filter(x => x !== id); updateCart(); }
+function cartTotal(){ return cart.reduce((s, id) => s + (PRODUCTS.find(p => p.id === id) || {price:0}).price, 0); }
+function shipFee(){ var tt = cartTotal(); return tt < 200 ? 12 : tt < 1000 ? 25 : 39; }
+function updateCart(){
+  document.getElementById('cartn').textContent = cart.length;
+  const box = document.getElementById('citems'), foot = document.getElementById('cfoot');
+  if (!cart.length) { box.innerHTML = '<div class="cempty">' + t('cartEmpty') + '</div>'; foot.innerHTML = ''; return; }
+  box.innerHTML = cart.map(id => { const p = PRODUCTS.find(x => x.id === id); return '' +
+    '<div class="citem"><img src="' + (p.photos[0] || '') + '"><div class="nm">' + p.brand + ' — ' + pname(p) + '<div class="pr">' + money(p.price) + '</div></div>' +
+    '<button onclick="removeFromCart(\'' + id + '\')" title="' + t('removeAttr') + '">✕</button></div>'; }).join('');
+  foot.innerHTML = dmethodHTML() + (delivery === 'shipping' ? '<div class="row"><span>' + (shipFee() >= 39 ? t('shipRowLblIns') : shipFee() >= 25 ? t('shipRowLblSig') : t('shipRowLbl')) + '</span><span>' + money(shipFee()) + '</span></div>' : '<div class="row"><span>' + t('pickupRowLbl') + '</span><span>$0</span></div>') + '<div class="row total"><span>' + t('totalLbl') + '</span><span>' + money(cartTotal() + (delivery === 'shipping' ? shipFee() : 0)) + '</span></div>' +
+    '<small>' + t('cartNote') + '</small>' +
+    '<button class="buy" onclick="checkout()">' + t('payNowBtn') + '</button><div class="notice" id="cnotice"></div>';
+}
+async function checkout(){
+  let logged = false;
+  try { if (typeof sb !== 'undefined' && sb) { const { data } = await sb.auth.getSession(); logged = !!(data && data.session && data.session.user); } } catch(e) {}
+  if (logged) { checkoutPay(); return; }
+  paintGuest();
+  document.getElementById('gmodal').classList.add('open');
+}
+function paintGuest(){
+  document.getElementById('gTitle').textContent = lang === 'es' ? '¿Cómo quieres pagar?' : 'How would you like to check out?';
+  document.getElementById('gText').textContent = lang === 'es' ? 'Con una cuenta, tus compras cuentan para la promo del artículo sorpresa y puedes seguir tus pedidos. Como invitado, pagas igual de rápido, sin registrarte.' : 'With an account, your purchases count toward the surprise-gift promo and you can track your orders. As a guest, you check out just as fast — no sign-up needed.';
+  document.getElementById('gBtnAcct').textContent = lang === 'es' ? 'Crear cuenta / Iniciar sesión' : 'Create account / Sign in';
+  document.getElementById('gBtnGuest').textContent = lang === 'es' ? 'Pagar como invitado' : 'Continue as guest';
+}
+function guestChoice(kind){
+  document.getElementById('gmodal').classList.remove('open');
+  if (kind === 'guest') { checkoutPay(); return; }
+  window._pendingCheckout = true;
+  openAccount();
+}
+function closeGuest(){ document.getElementById('gmodal').classList.remove('open'); window._buyNow = null; }
+function buyNow(id){
+  const p = PRODUCTS.find(x => x.id === id); if (!p) return;
+  if (isSold(p)) { toast(t('soldToast')); return; }
+  if (isComing(p)) { toast(t('comingToast')); return; }
+  window._buyNow = [id]; window._buyNowAt = Date.now();
+  checkout();
+}
+async function checkoutPay(){
+  if (!termsAccepted) { window._termsBn = window._buyNow ? window._buyNow.slice() : null; openTerms(); return; }
+  const n = document.getElementById('cnotice');
+  try {
+    const bn = (window._buyNow && (Date.now() - (window._buyNowAt || 0) < 600000)) ? window._buyNow : null; window._buyNow = null;
+    const r = await fetch(FN + 'store-checkout', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ items: bn || cart, method: delivery, lang: lang }) });
+    const d = await r.json();
+    if (d.url) { window.location = d.url; return; }
+    if (d.error === 'sold_out') { await loadSold(); cart = cart.filter(id => !SOLD.has(id)); updateCart(); render(); throw new Error('sold'); }
+    throw new Error(d.error || 'error');
+  } catch(e) {
+    const msg = e.message === 'sold' ? t('soldOutNotice') : t('checkoutFail');
+    if (n && document.getElementById('drawer').classList.contains('open')) { n.style.display = 'block'; n.textContent = msg; }
+    else toast(msg);
+  }
+}
+/* ===== Términos: aceptación obligatoria antes de pagar ===== */
+let termsAccepted = false, termsThen = 'checkout';
+function paintTerms(){
+  document.getElementById('tTitle').textContent = t('termsTitle');
+  document.getElementById('tAccept').textContent = t('termsAccept');
+  document.getElementById('tCancel').textContent = t('termsCancel');
+  document.getElementById('tHint').textContent = t('termsHint');
+  document.getElementById('tDocEn').style.display = lang === 'en' ? 'block' : 'none';
+  document.getElementById('tDocEs').style.display = lang === 'es' ? 'block' : 'none';
+}
+function openTerms(){
+  paintTerms();
+  document.getElementById('tAccept').disabled = true;
+  document.getElementById('tmodal').classList.add('open');
+  const sc = document.getElementById('tScroll'); sc.scrollTop = 0;
+  setTimeout(checkTermsScroll, 60);
+}
+function checkTermsScroll(){
+  const sc = document.getElementById('tScroll'); if (!sc || !document.getElementById('tmodal').classList.contains('open')) return;
+  if (sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 8) {
+    const b = document.getElementById('tAccept');
+    if (b.disabled) { b.disabled = false; document.getElementById('tHint').textContent = t('termsHintDone'); }
+  }
+}
+function closeTerms(){ document.getElementById('tmodal').classList.remove('open'); }
+function acceptTerms(){
+  termsAccepted = true; closeTerms();
+  if (termsThen === 'signup') { termsThen = 'checkout'; acctSubmit(); return; }
+  if (window._termsBn) { window._buyNow = window._termsBn; window._buyNowAt = Date.now(); window._termsBn = null; }
+  checkoutPay();
+}
+function openCart(){ updateCart(); document.getElementById('drawer').classList.add('open'); document.getElementById('backdrop').classList.add('open'); }
+function closeCart(){ document.getElementById('drawer').classList.remove('open'); document.getElementById('backdrop').classList.remove('open'); }
+/* ===== Órdenes: confirmación y consulta de estado ===== */
+function openOrder(){ document.getElementById('omodal').classList.add('open'); }
+function closeOrder(){ document.getElementById('omodal').classList.remove('open'); }
+function statusHTML(o){
+  const steps = o.method === 'pickup' ? t('stepsPickup') : t('stepsShip');
+  const idx = o.method === 'pickup' ? ({ paid:0, ready:1, picked_up:2 }[o.status] ?? 0) : ({ paid:0, shipped:1, delivered:2 }[o.status] ?? 0);
+  let h = '<div class="o-num">' + t('orderWord') + ' <b>' + esc(o.order_number) + '</b> · ' + money(o.total_cents / 100) + '</div>';
+  h += '<div class="o-items">' + (o.items || []).map(i => esc(i.name || i.id)).join('<br>') + '</div>';
+  h += '<div class="steps">' + steps.map((tx, i) => '<div class="step' + (i <= idx ? ' on' : '') + '"><span>' + (i <= idx ? '●' : '○') + '</span><br>' + tx + '</div>').join('') + '</div>';
+  if (o.tracking_number) h += '<div class="o-track">' + t('trackingLbl') + ': ' + (o.tracking_url ? '<a href="' + o.tracking_url + '" target="_blank" rel="noopener">' + esc(o.tracking_number) + '</a>' : esc(o.tracking_number)) + (o.carrier ? ' (' + esc(String(o.carrier).toUpperCase()) + ')' : '') + '</div>';
+  if (o.method === 'pickup' && o.status === 'paid') h += '<div class="o-note">' + t('pickupNoteStatus') + '</div>';
+  return h;
+}
+async function lookupOrder(){
+  const out = document.getElementById('oresult');
+  out.innerHTML = t('searchingTxt');
+  try {
+    const r = await fetch(FN + 'store-orders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ order: document.getElementById('onum').value, email: document.getElementById('oemail').value }) });
+    if (!r.ok) throw 0;
+    out.innerHTML = statusHTML(await r.json());
+  } catch(e) { out.innerHTML = '<div class="o-err">' + t('orderNotFound') + '</div>'; }
+}
+async function showConfirmation(ses){
+  const box = document.getElementById('confirmbox');
+  for (let i = 0; i < 6; i++) {
+    try {
+      const r = await fetch(FN + 'store-orders?session=' + encodeURIComponent(ses));
+      if (r.ok) {
+        const o = await r.json();
+        box.innerHTML = '<div class="cf-in"><div class="cf-t">' + t('confTitle') + '</div>' +
+          '<div class="cf-n">' + t('confOrderIs') + ' <b>' + esc(o.order_number) + '</b></div>' +
+          '<div class="cf-s">' + (o.method === 'pickup' ? t('confPickup') : t('confShip')) + '</div>' +
+          '<div class="cf-s">' + t('confSave') + '</div></div>';
+        box.style.display = 'block';
+        box.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+    } catch(e) {}
+    await new Promise(res => setTimeout(res, 2500));
+  }
+  toast(t('thanksToast'));
+}
+/* ===== Estado de vendidos (servidor) + arranque ===== */
+async function loadSold(){
+  try { const r = await fetch(FN + 'store-status'); const d = await r.json(); SOLD = new Set(d.sold || []); } catch(e) {}
+}
+document.getElementById('sort').onchange = e => { sortBy = e.target.value; render(); };
+document.getElementById('maxp').onchange = e => { maxPrice = Number(e.target.value); render(); };
+document.getElementById('hidesold').onchange = e => { hideSold = e.target.checked; render(); };
+document.getElementById('favonly').onclick = e => { favOnly = !favOnly; e.target.classList.toggle('on', favOnly); render(); };
+document.getElementById('vgrid').onclick = () => { view = 'grid'; document.getElementById('vgrid').classList.add('on'); document.getElementById('vlist').classList.remove('on'); render(); };
+document.getElementById('vlist').onclick = () => { view = 'list'; document.getElementById('vlist').classList.add('on'); document.getElementById('vgrid').classList.remove('on'); render(); };
+q.addEventListener('input', render);
+document.getElementById('qbtn').onclick = render;
+/* ===== Chat de ayuda (IA) ===== */
+let chatHist = [], chatOpened = false, chatBusy = false;
+function toggleChat(){ const p = document.getElementById('chatpanel'); const open = p.classList.toggle('open'); if (open && !chatOpened) { chatOpened = true; chatAdd('bot', t('chatGreet')); document.getElementById('chatin').addEventListener('keydown', e => { if (e.key === 'Enter') chatSend(); }); } if (open) setTimeout(() => document.getElementById('chatin').focus(), 60); }
+function chatAdd(who, text){ const box = document.getElementById('chatmsgs'); const d = document.createElement('div'); d.className = 'cbub ' + who; d.innerHTML = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>'); box.appendChild(d); box.scrollTop = box.scrollHeight; return d; }
+async function chatSend(){ if (chatBusy) return; const inp = document.getElementById('chatin'); const text = inp.value.trim(); if (!text) return; inp.value = ''; chatAdd('me', text); chatHist.push({ role: 'user', text }); chatBusy = true; const wait = chatAdd('bot', t('chatTyping')); try { const r = await fetch(FN + 'store-chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: chatHist, lang }) }); const d = await r.json(); if (!d.reply) throw 0; wait.remove(); chatAdd('bot', d.reply); chatHist.push({ role: 'model', text: d.reply }); } catch (e) { wait.remove(); chatAdd('bot', t('chatFail')); } chatBusy = false; }
+const MAINTENANCE = false;
+(async () => { if (MAINTENANCE) { document.getElementById('maint').style.display = 'flex'; return; } applyLang(); await loadSold(); render();
+  const qs = new URLSearchParams(location.search);
+  if (qs.get('pago') === 'ok') { cart = []; updateCart(); if (qs.get('sesion')) showConfirmation(qs.get('sesion')); else toast(t('thanksToast')); setTimeout(async () => { await loadSold(); render(); }, 3000); }
+  const h = location.hash.replace('#', ''); if (h && PRODUCTS.some(p => p.id === h)) openDetail(h);
+})();
+</script>
+<a class="wabtn" href="https://wa.me/17865290057" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5.1 2.4 7.2L4 29l7.1-2.3c1.5.8 3.2 1.3 4.9 1.3 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.7c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.7 1.2 1.2-3.6-.2-.4a9.7 9.7 0 0 1-1.5-5.2C7.2 9.9 11.1 6 16 6s8.8 3.9 8.8 8.8-3.9 9.9-8.8 9.9zm4.8-7.3c-.3-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a7.9 7.9 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.8-2c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9a14.2 14.2 0 0 0 5.4 5.2c1.7.8 2.4.9 3.2.7.5-.1 1.6-.6 1.8-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg></a>
+<button class="chatbtn" id="chatbtn" onclick="toggleChat()" data-i18n="chatBtn">💬 Help</button>
+<div class="chatpanel" id="chatpanel">
+  <div class="chathead"><span data-i18n="chatTitle">💬 Help — Señor Rey</span><button onclick="toggleChat()" aria-label="Close">✕</button></div>
+  <div class="chatmsgs" id="chatmsgs"></div>
+  <div class="chatrow"><input id="chatin" data-i18n-ph="chatPh" placeholder="Type your question…" maxlength="600"><button onclick="chatSend()" data-i18n="chatSend">Send</button></div>
+</div>
+<!-- Medidor de visitas propio (sin cookies) -->
+<script>
+(function(){var F='https://lewfysgyapmqlhkwxlwo.supabase.co/functions/v1/store-hit';function hit(){try{fetch(F,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:location.pathname+location.hash,ref:document.referrer||'',ua:navigator.userAgent.slice(0,300)}),keepalive:true}).catch(function(){});}catch(e){}}hit();var h=location.hash;setInterval(function(){if(location.hash!==h){h=location.hash;hit();}},800);})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+// ===== Cuentas de cliente (Supabase Auth) =====
+const SB_URL = 'https://lewfysgyapmqlhkwxlwo.supabase.co';
+const SB_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imxld2Z5c2d5YXBtcWxoa3d4bHdvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA0NzQzMzYsImV4cCI6MjEwNjA1MDMzNn0.d2njlbuA9iJqdGjy6_ZTE_VwX8_C7ZULOjTaj_NhckY';
+let sb = null, acctUser = null, acctMode = 'in';
+try { if (window.supabase) sb = supabase.createClient(SB_URL, SB_ANON); } catch(e) {}
+function acctT(es, en){ return lang === 'es' ? es : en; }
+function openAccount(){ document.getElementById('amodal').classList.add('open'); renderAcct(); }
+function closeAccount(){ document.getElementById('amodal').classList.remove('open'); }
+function setAcctMode(m){ acctMode = m; renderAcct(); }
+function renderAcct(){
+  const box = document.getElementById('acctBody'); if (!box) return;
+  if (!sb) { box.innerHTML = '<p>' + acctT('Las cuentas no están disponibles ahora mismo.', 'Accounts are unavailable right now.') + '</p>'; return; }
+  if (acctUser) renderPanel(box); else renderAuth(box);
+}
+function renderAuth(box){
+  box.innerHTML =
+    '<div class="atabs"><button class="' + (acctMode === 'in' ? 'on' : '') + '" onclick="setAcctMode(\'in\')">' + t('tabIn') + '</button>' +
+    '<button class="' + (acctMode === 'up' ? 'on' : '') + '" onclick="setAcctMode(\'up\')">' + t('tabUp') + '</button></div>' +
+    (acctMode === 'up' ? '<input id="aName" placeholder="' + t('fName') + '" autocomplete="name">' : '') +
+    '<input id="aEmail" type="email" placeholder="' + t('fEmail') + '" autocomplete="email">' +
+    '<input id="aPass" type="password" placeholder="' + t('fPass') + '" autocomplete="' + (acctMode === 'up' ? 'new-password' : 'current-password') + '">' +
+    '<div class="aerr" id="aErr"></div>' +
+    '<button class="buy" style="width:100%" onclick="acctSubmit()">' + (acctMode === 'up' ? t('btnUp') : t('btnIn')) + '</button>' +
+    (acctMode === 'in' ? '<p style="margin:10px 0 0"><button class="alink" onclick="acctForgot()">' + t('forgot') + '</button></p>' : '') +
+    '<div class="promo"><div class="pt">' + t('promoCard') + '</div></div>' + promoRulesHTML();
+}
+async function acctSubmit(){
+  const email = document.getElementById('aEmail').value.trim();
+  const pass = document.getElementById('aPass').value;
+  const err = document.getElementById('aErr');
+  err.textContent = ''; err.style.color = '';
+  try {
+    if (acctMode === 'up') {
+      if (!termsAccepted) { termsThen = 'signup'; openTerms(); return; }
+      const name = document.getElementById('aName').value.trim();
+      const { data, error } = await sb.auth.signUp({ email, password: pass, options: { data: { name } } });
+      if (error) throw error;
+      if (!data.session) { err.style.color = 'green'; err.textContent = acctT('Cuenta creada. Revisa tu correo para confirmarla y luego inicia sesión.', 'Account created. Check your email to confirm it, then sign in.'); }
+    } else {
+      const { error } = await sb.auth.signInWithPassword({ email, password: pass });
+      if (error) throw error;
+    }
+  } catch(e) { err.textContent = (e && e.message) ? e.message : 'Error'; }
+}
+async function acctForgot(){
+  const email = document.getElementById('aEmail').value.trim();
+  const err = document.getElementById('aErr');
+  if (!email) { err.textContent = t('fEmail'); return; }
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: 'https://senorrey.com/' });
+  err.style.color = error ? '' : 'green';
+  err.textContent = error ? error.message : t('resetSent');
+}
+function renderPanel(box){
+  const name = (acctUser.user_metadata && acctUser.user_metadata.name) || '';
+  box.innerHTML =
+    '<div class="auser">' + t('helloW') + (name ? ', <b>' + esc(name) + '</b>' : '') + '</div>' +
+    '<div class="aemail">' + esc(acctUser.email) + '</div>' +
+    '<div id="promoBox"></div>' +
+    '<div id="lbBox"></div>' + promoRulesHTML() +
+    '<h3 style="margin:16px 0 6px">📦 ' + t('myOrders') + '</h3>' +
+    '<div id="myOrders"><div class="cempty">' + t('loadingTxt') + '</div></div>' +
+    '<button class="buy share" style="width:100%;margin-top:16px" onclick="acctOut()">' + t('signOut') + '</button>';
+  loadMyOrders();
+  loadLeaderboard();
+}
+function promoRulesHTML(){
+  const R = lang === 'es' ? [
+    'El primer cliente registrado cuyas compras sumen 10 artículos gana un artículo sorpresa de la tienda.',
+    'Cuenta cada artículo de las órdenes pagadas y completadas. Las órdenes canceladas o reembolsadas no cuentan.',
+    'Los artículos se cuentan con el correo usado al pagar: debe ser el mismo correo de tu cuenta.',
+    'Solo hay un ganador por edición: el primero en llegar a 10, según la fecha y hora de su orden.',
+    'El premio es un artículo sorpresa elegido por Señor Rey. No tiene valor en efectivo, no es transferible ni canjeable por otros productos.',
+    'Avisaremos al ganador por correo electrónico. Debe responder dentro de 24 horas; si no responde, el premio pasa al siguiente cliente en la tabla de posiciones.',
+    'La entrega del premio es por envío dentro de Estados Unidos.',
+    'Una cuenta por persona. Las cuentas u órdenes con fraude o abuso serán descalificadas.',
+    'Señor Rey puede modificar estas reglas o dar por terminada la promoción en cualquier momento.'
+  ] : [
+    'The first registered customer whose purchases total 10 items wins a surprise gift item from the store.',
+    'Every item in a paid, completed order counts. Cancelled or refunded orders do not count.',
+    'Items are counted under the email used at checkout: it must be the same email as your account.',
+    'There is only one winner per edition: the first to reach 10, by the date and time of the order.',
+    'The prize is a surprise gift item chosen by Señor Rey. It has no cash value, is non-transferable and cannot be exchanged for other products.',
+    'The winner is notified by email and must reply within 24 hours; if there is no reply, the prize goes to the next customer in the standings.',
+    'The prize is shipped within the United States.',
+    'One account per person. Accounts or orders involving fraud or abuse will be disqualified.',
+    'Señor Rey may modify these rules or end the promotion at any time.'
+  ];
+  return '<details class="prules"><summary>📜 ' + (lang === 'es' ? 'Reglas del concurso' : 'Contest rules') + '</summary><ul>' + R.map(r => '<li>' + r + '</li>').join('') + '</ul></details>';
+}
+async function loadLeaderboard(){
+  const lb = document.getElementById('lbBox'); if (!lb) return;
+  try {
+    const { data } = await sb.auth.getSession();
+    const tok = data && data.session && data.session.access_token;
+    if (!tok) throw 0;
+    const r = await fetch(SB_URL + '/functions/v1/store-leaderboard', { headers: { 'Authorization': 'Bearer ' + tok, 'apikey': SB_ANON } });
+    if (!r.ok) throw 0;
+    const d = await r.json();
+    const top = d.top || [];
+    const itemsLbl = acctT('artículos', 'items');
+    let h = '<div class="lb"><div class="lt">🏆 ' + acctT('Tabla de posiciones — Promo', 'Leaderboard — Promo') + '</div>';
+    if (!top.length) {
+      h += '<div>' + acctT('Todavía no hay compras registradas. ¡Puedes ser el primero en el tablero!', 'No purchases yet. You could be the first on the board!') + '</div>';
+    } else {
+      h += top.map((e, i) => '<div class="lbrow' + (e.mine ? ' me' : '') + '"><span class="lbpos">' + (i + 1) + '.</span><span>' + esc(e.name) + (e.mine ? ' (' + acctT('Tú', 'You') + ')' : '') + '</span><span class="lbitems">' + e.items + ' ' + itemsLbl + '</span></div>').join('');
+      const inTop = top.some(e => e.mine);
+      if (!inTop && d.me) h += '<div class="lbrow me"><span class="lbpos">' + d.me.rank + '.</span><span>' + acctT('Tú', 'You') + '</span><span class="lbitems">' + d.me.items + ' ' + itemsLbl + '</span></div>';
+    }
+    lb.innerHTML = h + '</div>';
+  } catch(e) { lb.innerHTML = ''; }
+}
+async function loadMyOrders(){
+  const box = document.getElementById('myOrders'); if (!box) return;
+  try {
+    const { data } = await sb.auth.getSession();
+    const tok = data && data.session && data.session.access_token;
+    if (!tok) throw 0;
+    const r = await fetch(SB_URL + '/functions/v1/store-my-orders', { headers: { 'Authorization': 'Bearer ' + tok, 'apikey': SB_ANON } });
+    if (!r.ok) throw 0;
+    const d = await r.json();
+    const orders = d.orders || [];
+    let items = 0;
+    orders.forEach(o => { items += (o.items || []).length; });
+    const pb = document.getElementById('promoBox');
+    if (pb) {
+      const pct = Math.min(100, items * 10);
+      pb.innerHTML = '<div class="promo"><div class="pt">🎁 ' + acctT('Promo del artículo sorpresa', 'Surprise-gift promo') + '</div>' +
+        '<div>' + (items >= 10 ? acctT('🎉 ¡Ya llegaste a 10 artículos!', '🎉 You reached 10 items!') : acctT('Llevas ' + items + ' de 10 artículos comprados. El primero que llegue a 10 gana un artículo sorpresa.', 'You have bought ' + items + ' of 10 items. The first customer to reach 10 wins a surprise gift.')) + '</div>' +
+        '<div class="pbar"><div class="pfill" style="width:' + pct + '%"></div></div></div>';
+    }
+    box.innerHTML = orders.length ? orders.map(o => '<div class="aord">' + statusHTML(o) + '</div>').join('') : '<div class="cempty">' + t('noOrders') + '</div>';
+  } catch(e) { box.innerHTML = '<div class="cempty">' + t('ordersFail') + '</div>'; }
+}
+async function acctOut(){ await sb.auth.signOut(); }
+function acctRecovery(){
+  document.getElementById('amodal').classList.add('open');
+  const box = document.getElementById('acctBody');
+  box.innerHTML = '<p>' + t('newPassT') + '</p><input id="aNewPass" type="password" placeholder="' + t('fPass') + '" autocomplete="new-password"><div class="aerr" id="aErr"></div><button class="buy" style="width:100%" onclick="acctSavePass()">' + t('btnSavePass') + '</button>';
+}
+async function acctSavePass(){
+  const pass = document.getElementById('aNewPass').value;
+  const err = document.getElementById('aErr');
+  const { error } = await sb.auth.updateUser({ password: pass });
+  if (error) { err.textContent = error.message; return; }
+  toast(t('passSaved')); closeAccount();
+}
+function paintAcctBtn(){
+  const b = document.getElementById('acctBtn'); if (!b) return;
+  if (acctUser) { const n = (acctUser.user_metadata && acctUser.user_metadata.name) || acctUser.email || ''; b.textContent = (n[0] || '👤').toUpperCase(); b.classList.add('on'); }
+  else { b.textContent = '👤'; b.classList.remove('on'); }
+}
+if (sb) {
+  sb.auth.getSession().then(({ data }) => { acctUser = data && data.session ? data.session.user : null; paintAcctBtn(); });
+  sb.auth.onAuthStateChange((ev, session) => {
+    acctUser = session ? session.user : null;
+    paintAcctBtn();
+    if (ev === 'PASSWORD_RECOVERY') { acctRecovery(); return; }
+    const m = document.getElementById('amodal');
+    if (m && m.classList.contains('open')) { if (acctUser) closeAccount(); else renderAcct(); }
+    if (ev === 'SIGNED_IN' && window._pendingCheckout) { window._pendingCheckout = false; setTimeout(() => { try { checkoutPay(); } catch(e) {} }, 450); }
+  });
+}
+</script>
 </body>
 </html>
