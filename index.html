@@ -162,6 +162,12 @@
   .desc{ font-size:15px; line-height:1.65; color:#3D4C59; margin:12px 0; white-space:pre-line; }
   .meta{ font-size:13.5px; color:var(--mut); line-height:1.8; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:10px 0; margin:12px 0 16px; }
   .btnrow{ display:flex; flex-direction:column; gap:10px; }
+  /* ===== Selector de talla (anillos) ===== */
+  .sizes{ margin:0 0 14px; }
+  .szlbl{ font-size:12px; font-weight:700; letter-spacing:.6px; text-transform:uppercase; color:var(--mut); margin-bottom:8px; }
+  .szrow{ display:flex; flex-wrap:wrap; gap:8px; }
+  .szbtn{ min-width:44px; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); font-size:14px; cursor:pointer; }
+  .szbtn.on{ background:var(--navy); border-color:var(--navy); color:var(--cream); }
   /* ===== Carrito ===== */
   .backdrop{ position:fixed; inset:0; background:rgba(10,20,32,.5); z-index:60; display:none; }
   .backdrop.open{ display:block; }
@@ -342,6 +348,9 @@
   .toolbar select{ background:#131F30; border-color:#2A3D55; color:#E8EDF1; }
   .tbtn{ background:#131F30; border-color:#2A3D55; color:#E8EDF1; }
   .tbtn.on{ background:var(--gold); border-color:var(--gold); color:var(--navy); }
+  .szbtn{ background:#131F30; border-color:#2A3D55; color:#E8EDF1; }
+  .szbtn.on{ background:var(--gold); border-color:var(--gold); color:var(--navy); }
+  .szlbl{ color:#93A5B5; }
   .card{ background:transparent; }
   .ph{ background:#131F30; }
   .brand{ color:#F7F1E3; }
@@ -759,7 +768,7 @@ const PRODUCTS = [
   {
     id:"anillo-peridoto-14k", brand:"Señor Rey", cat:"Joyería",
     name:"Natural Peridot Stackable Ring — 14K yellow gold", nameEs:"Anillo de Peridoto Natural — oro amarillo 14K",
-    price:829, was:0, badge:"BajoPedido", rating:"",
+    price:829, was:0, badge:"BajoPedido", rating:"", sizes:["6","6.5","7","7.5","8","8.5","9"],
     desc:"Stackable ring with a row of natural peridots in 14K yellow gold — perfect on its own or combined with other rings.\n\nBrand new. This piece is ordered especially for you when you check out: delivery in 7 to 12 business days.",
     descEs:"Anillo apilable con una fila de peridotos naturales en oro amarillo de 14K — perfecto solo o combinado con otros anillos.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 7 a 12 días laborables.",
     meta:"Condition: New · 14K yellow gold · Natural peridot · Delivery: 7 to 12 business days",
@@ -869,7 +878,7 @@ const PRODUCTS = [
   {
     id:"anillo-corazon-diamante-14k", brand:"Señor Rey", cat:"Joyería",
     name:"Natural Diamond Heart Signet Ring 1/3 CTW — 14K yellow gold", nameEs:"Anillo Sello de Corazón con Diamante Natural 1/3 CTW — oro amarillo 14K",
-    price:1439, was:0, badge:"BajoPedido", rating:"",
+    price:1439, was:0, badge:"BajoPedido", rating:"", sizes:["6","6.5","7","7.5","8","8.5","9"],
     desc:"Heart signet ring in 14K yellow gold pavé-set with natural round diamonds, 1/3 CTW, G-H color. Size 7; other sizes on request.\n\nBrand new. This piece is ordered especially for you when you check out: delivery in 7 to 12 business days.",
     descEs:"Anillo sello de corazón en oro amarillo de 14K con diamantes redondos naturales en pavé, 1/3 CTW, color G-H. Talla 7; otras tallas por encargo.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 7 a 12 días laborables.",
     meta:"Condition: New · 14K yellow gold · Natural diamonds 1/3 CTW · Delivery: 7 to 12 business days",
@@ -1026,7 +1035,7 @@ en: { titleTag:"Señor Rey — Direct Sales", topbar:"Shipping across the U.S. �
   cartTitle:"Your cart", orderTitle:"Order status", orderNumPh:"Order number (e.g. SRM-1001)", orderEmailPh:"Your purchase email", orderBtn:"Check status",
   allCat:"All", productOne:" product", productsMany:" products", noResults:"No results with those filters.", emptyDefault:"The store is receiving its first products.<br>Check back soon — every item is one of a kind.",
   soldLbl:"Sold", comingLbl:"Coming soon", comingToast:"This item isn't on sale yet — coming soon", viewProduct:"View product", addCartShort:"+ Cart", favAttr:"Favorite", badgeTest:"Test", badgeOnDemand:"On demand · 7–12 days", inFavs:"♥ In your favorites", addFav:"♡ Add to favorites", shareBtn:"🔗 Share this product",
-  addToCartBtn:"🛒 Add to cart", buyNowBtn:"Buy now — pay by card", availSoon:"Available soon",
+  addToCartBtn:"🛒 Add to cart", buyNowBtn:"Buy now — pay by card", availSoon:"Available soon", ringSizeLbl:"Ring size", sizeWord:"Size",
   commentsH:"Comments & reviews", loadingTxt:"Loading…", firstComment:"Be the first to comment on this product.", commentsFail:"Comments couldn't load right now.", yourNamePh:"Your name",
   rate5:"★★★★★ — Excellent", rate4:"★★★★ — Very good", rate3:"★★★ — Good", rate2:"★★ — Fair", rate1:"★ — Poor", commentPh:"Write your comment about this product…", postBtn:"Post comment", nameBodyErr:"Please write your name and the comment.", postFail:"It couldn't be posted. Please try again.", postedToast:"Comment posted ✓", verifiedLbl:"Verified purchase", onlyBuyers:"Reviews are enabled only for customers who bought this item.", guestT:"Bought as a guest? Verify your purchase to review:", orderPh:"Order number (from your confirmation email)", emailPh:"Email used at checkout", verifyBtn:"Verify my purchase", verifyFail:"We couldn't verify that purchase. Check the order number and the email.", buyerAs:"Reviewing as a verified buyer:", bodyErr:"Please write your comment.",
   relH:"You may also like", dmTitle:"How do you receive it?", dmShip:"🚚 Shipping", dmPickup:"📍 Pickup", dmShipNote:"Shipping across the U.S. The rate adjusts to your order's value: orders of $200+ ship with signature, and $1,000+ are fully insured.", dmPickupNote:"By appointment at a public meeting point in Miami. After your purchase we'll agree on the day, time and spot by email. On-demand pieces: we email you when yours is ready, within 7 to 12 business days.",
@@ -1054,7 +1063,7 @@ es: { titleTag:"Señor Rey — Venta directa", topbar:"Envío a todo EE. UU. · 
   cartTitle:"Tu carrito", orderTitle:"Estado de tu orden", orderNumPh:"Número de orden (ej. SRM-1001)", orderEmailPh:"Tu email de compra", orderBtn:"Ver estado",
   allCat:"Todos", productOne:" producto", productsMany:" productos", noResults:"Sin resultados con esos filtros.", emptyDefault:"La tienda está recibiendo sus primeros productos.<br>Vuelve pronto — cada artículo es único.",
   soldLbl:"Vendido", comingLbl:"Muy pronto", comingToast:"Este artículo aún no está a la venta — muy pronto", viewProduct:"Ver producto", addCartShort:"+ Carrito", favAttr:"Favorito", badgeTest:"Prueba", badgeOnDemand:"Bajo pedido · 7–12 días", inFavs:"♥ En tus favoritos", addFav:"♡ Añadir a favoritos", shareBtn:"🔗 Compartir este producto",
-  addToCartBtn:"🛒 Añadir al carrito", buyNowBtn:"Comprar ahora — pagar con tarjeta", availSoon:"Disponible pronto",
+  addToCartBtn:"🛒 Añadir al carrito", buyNowBtn:"Comprar ahora — pagar con tarjeta", availSoon:"Disponible pronto", ringSizeLbl:"Talla del anillo", sizeWord:"Talla",
   commentsH:"Comentarios y reseñas", loadingTxt:"Cargando…", firstComment:"Sé el primero en comentar este producto.", commentsFail:"Los comentarios no cargaron en este momento.", yourNamePh:"Tu nombre",
   rate5:"★★★★★ — Excelente", rate4:"★★★★ — Muy bueno", rate3:"★★★ — Bueno", rate2:"★★ — Regular", rate1:"★ — Malo", commentPh:"Escribe tu comentario sobre este producto…", postBtn:"Publicar comentario", nameBodyErr:"Escribe tu nombre y el comentario.", postFail:"No se pudo publicar. Inténtalo de nuevo.", postedToast:"Comentario publicado ✓", verifiedLbl:"Compra verificada", onlyBuyers:"Las reseñas están habilitadas solo para los clientes que compraron este artículo.", guestT:"¿Compraste como invitado? Verifica tu compra para reseñar:", orderPh:"Número de orden (está en tu correo de confirmación)", emailPh:"Correo que usaste al pagar", verifyBtn:"Verificar mi compra", verifyFail:"No pudimos verificar esa compra. Revisa el número de orden y el correo.", buyerAs:"Reseñando como comprador verificado:", bodyErr:"Escribe tu comentario.",
   relH:"También te puede interesar", dmTitle:"¿Cómo lo recibes?", dmShip:"🚚 Envío", dmPickup:"📍 Recoger", dmShipNote:"Envío a todo EE. UU. El flete se ajusta al valor de tu orden: las de $200+ viajan con firma y las de $1,000+ con seguro completo.", dmPickupNote:"Con cita previa en un punto de encuentro público en Miami. Tras tu compra acordamos el día, la hora y el punto por correo. Piezas bajo pedido: te avisamos por correo cuando la tuya esté lista, en 7 a 12 días laborables.",
@@ -1187,6 +1196,17 @@ function renderRecent(){
 }
 /* ===== Detalle de producto ===== */
 let current = null;
+let sheetSize = null;
+function sizesHTML(p){
+  if (!p.sizes || !p.sizes.length) return '';
+  return '<div class="sizes"><div class="szlbl">' + t('ringSizeLbl') + '</div><div class="szrow">' +
+    p.sizes.map(s => '<button type="button" class="szbtn' + (s === sheetSize ? ' on' : '') + '" onclick="pickSize(\'' + s + '\')">' + s + '</button>').join('') +
+    '</div></div>';
+}
+function pickSize(s){
+  sheetSize = s;
+  document.querySelectorAll('#detail .szbtn').forEach(b => b.classList.toggle('on', b.textContent === s));
+}
 
 function notesHTML(p){
   if(!p.notesT) return '';
@@ -1216,11 +1236,13 @@ function openDetail(id, keep){
   const p = PRODUCTS.find(x => x.id === id); if (!p) return; current = p;
   if (!keep) { recent = [id, ...recent.filter(x => x !== id)].slice(0, 6); localStorage.setItem('srs_recent', JSON.stringify(recent)); }
   const sold = isSold(p), coming = isComing(p);
+  sheetSize = (p.sizes && p.sizes.length) ? (p.sizes.includes('7') ? '7' : p.sizes[0]) : null;
   document.getElementById('detail').innerHTML =
     galHTML(p) +
     '<div class="info"><div class="brand">' + p.brand + '</div><h2>' + pname(p) + '</h2>' + stars(p, 1) +
     '<div class="pricerow"><span class="price">' + money(p.price) + '</span>' + (p.was ? '<span class="was">' + money(p.was) + '</span>' : '') + '</div>' +
     (p.badge === 'BajoPedido' ? '<div class="vbadge" style="margin:2px 0 8px">⏳ ' + t('badgeOnDemand') + '</div>' : '') + '<div class="desc">' + pdesc(p) + '</div>' + notesHTML(p) + '<div class="meta">' + (pmeta(p) || '') + '</div>' +
+    sizesHTML(p) +
     '<div class="btnrow">' +
     (sold ? '<button class="buy off">' + t('soldLbl') + '</button>'
           : coming ? '<button class="buy off">' + t('comingLbl') + '</button>'
@@ -1342,22 +1364,37 @@ function dmethodHTML(){
   '<div class="dm-note">' + t('dmShipNote') + '</div></div>';
 }
 function toast(msg){ const tEl = document.getElementById('toast'); tEl.textContent = msg; tEl.classList.add('show'); setTimeout(() => tEl.classList.remove('show'), 1800); }
+/* ===== Tokens del carrito: un anillo con talla viaja como "id#talla" ===== */
+function baseId(tok){ return String(tok).split('#')[0]; }
+function tokenSize(tok){ const i = String(tok).indexOf('#'); return i >= 0 ? String(tok).slice(i + 1) : ''; }
+function sizedToken(id){
+  const p = PRODUCTS.find(x => x.id === id);
+  if (p && p.sizes && p.sizes.length) {
+    const sz = (current && current.id === id && sheetSize && p.sizes.includes(sheetSize)) ? sheetSize : (p.sizes.includes('7') ? '7' : p.sizes[0]);
+    return id + '#' + sz;
+  }
+  return id;
+}
 function addToCart(id){
   const p = PRODUCTS.find(x => x.id === id); if (p && isSold(p)) { toast(t('soldToast')); return; }
   if (p && isComing(p)) { toast(t('comingToast')); return; }
-  if (!cart.includes(id)) cart.push(id);
+  const tok = sizedToken(id);
+  // Un anillo con talla ocupa UNA entrada por pieza: si ya estaba en otra
+  // talla, la nueva elección la reemplaza (el cobro es 1 unidad por id).
+  if (p && p.sizes && p.sizes.length) cart = cart.filter(x => baseId(x) !== id);
+  if (!cart.includes(tok)) cart.push(tok);
   updateCart(); toast(t('addedToast'));
 }
 function removeFromCart(id){ cart = cart.filter(x => x !== id); updateCart(); }
-function cartTotal(){ return cart.reduce((s, id) => s + (PRODUCTS.find(p => p.id === id) || {price:0}).price, 0); }
+function cartTotal(){ return cart.reduce((s, tok) => s + (PRODUCTS.find(p => p.id === baseId(tok)) || {price:0}).price, 0); }
 function shipFee(){ var tt = cartTotal(); return tt < 200 ? 12 : tt < 1000 ? 25 : 39; }
 function updateCart(){
   document.getElementById('cartn').textContent = cart.length;
   const box = document.getElementById('citems'), foot = document.getElementById('cfoot');
   if (!cart.length) { box.innerHTML = '<div class="cempty">' + t('cartEmpty') + '</div>'; foot.innerHTML = ''; return; }
-  box.innerHTML = cart.map(id => { const p = PRODUCTS.find(x => x.id === id); return '' +
-    '<div class="citem"><img src="' + (p.photos[0] || '') + '"><div class="nm">' + p.brand + ' — ' + pname(p) + '<div class="pr">' + money(p.price) + '</div></div>' +
-    '<button onclick="removeFromCart(\'' + id + '\')" title="' + t('removeAttr') + '">✕</button></div>'; }).join('');
+  box.innerHTML = cart.map(tok => { const p = PRODUCTS.find(x => x.id === baseId(tok)); const sz = tokenSize(tok); return '' +
+    '<div class="citem"><img src="' + (p.photos[0] || '') + '"><div class="nm">' + p.brand + ' — ' + pname(p) + (sz ? ' · ' + t('sizeWord') + ' ' + sz : '') + '<div class="pr">' + money(p.price) + '</div></div>' +
+    '<button onclick="removeFromCart(\'' + tok + '\')" title="' + t('removeAttr') + '">✕</button></div>'; }).join('');
   foot.innerHTML = dmethodHTML() + (delivery === 'shipping' ? '<div class="row"><span>' + (shipFee() >= 39 ? t('shipRowLblIns') : shipFee() >= 25 ? t('shipRowLblSig') : t('shipRowLbl')) + '</span><span>' + money(shipFee()) + '</span></div>' : '<div class="row"><span>' + t('pickupRowLbl') + '</span><span>$0</span></div>') + '<div class="row total"><span>' + t('totalLbl') + '</span><span>' + money(cartTotal() + (delivery === 'shipping' ? shipFee() : 0)) + '</span></div>' +
     '<small>' + t('cartNote') + '</small>' +
     '<button class="buy" onclick="checkout()">' + t('payNowBtn') + '</button><div class="notice" id="cnotice"></div>';
@@ -1386,7 +1423,7 @@ function buyNow(id){
   const p = PRODUCTS.find(x => x.id === id); if (!p) return;
   if (isSold(p)) { toast(t('soldToast')); return; }
   if (isComing(p)) { toast(t('comingToast')); return; }
-  window._buyNow = [id]; window._buyNowAt = Date.now();
+  window._buyNow = [sizedToken(id)]; window._buyNowAt = Date.now();
   checkout();
 }
 async function checkoutPay(){
@@ -1394,10 +1431,13 @@ async function checkoutPay(){
   const n = document.getElementById('cnotice');
   try {
     const bn = (window._buyNow && (Date.now() - (window._buyNowAt || 0) < 600000)) ? window._buyNow : null; window._buyNow = null;
-    const r = await fetch(FN + 'store-checkout', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ items: bn || cart, method: delivery, lang: lang }) });
+    const toks = bn || cart;
+    const items = toks.map(baseId);
+    const sizes = {}; toks.forEach(tok => { const sz = tokenSize(tok); if (sz) sizes[baseId(tok)] = sz; });
+    const r = await fetch(FN + 'store-checkout', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ items: items, sizes: sizes, method: delivery, lang: lang }) });
     const d = await r.json();
     if (d.url) { window.location = d.url; return; }
-    if (d.error === 'sold_out') { await loadSold(); cart = cart.filter(id => !SOLD.has(id)); updateCart(); render(); throw new Error('sold'); }
+    if (d.error === 'sold_out') { await loadSold(); cart = cart.filter(tok => !SOLD.has(baseId(tok))); updateCart(); render(); throw new Error('sold'); }
     throw new Error(d.error || 'error');
   } catch(e) {
     const msg = e.message === 'sold' ? t('soldOutNotice') : t('checkoutFail');
