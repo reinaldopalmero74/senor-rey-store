@@ -62,8 +62,8 @@
   .pricerow{ margin-top:auto; padding-top:6px; display:flex; align-items:baseline; gap:8px; }
   .price{ font-size:19px; font-weight:800; color:var(--navy); }
   .was{ font-size:13.5px; color:#9AA7B1; text-decoration:line-through; }
-  .finline{ font-size:12px; color:var(--gold); margin-top:2px; }
-  .info .finline{ font-size:13.5px; margin:2px 0 4px; }
+  .finline{ display:inline-block; font-size:13.5px; font-weight:800; color:#8A6D1F; background:rgba(201,162,39,.16); border:1.5px solid var(--gold); border-radius:999px; padding:4px 12px; margin-top:7px; white-space:nowrap; letter-spacing:.2px; }
+  .info .finline{ font-size:15.5px; padding:6px 16px; margin:4px 0 8px; }
   .buy{ display:block; text-align:center; background:var(--gold); color:var(--navy); text-decoration:none; font-weight:800; font-size:14px; padding:11px; border-radius:8px; margin-top:9px; border:0; cursor:pointer; width:100%; }
   .buy.navy{ background:var(--navy); color:var(--cream); }
   .buy.off{ background:#D8D2C2; color:#7A7462; pointer-events:none; }
@@ -357,7 +357,8 @@
   .bd h4{ color:#A9B8C4; }
   .price{ color:#F7F1E3; }
   .was{ color:#6E8091; }
-  .finline{ color:var(--gold2); }
+  .finline{ color:#F3D97E; background:rgba(201,162,39,.22); border-color:var(--gold2); }
+  @media (max-width:560px){ .card .finline{ white-space:normal; font-size:11.5px; line-height:1.3; text-align:center; padding:4px 9px; } .info .finline{ font-size:14.5px; } }
   .buy.navy{ background:transparent; color:var(--gold2); border:1px solid var(--gold); }
   .trust div{ background:transparent; color:#A9B8C4; }
   .trust b{ color:#F7F1E3; }
@@ -425,7 +426,7 @@
   </div>
 </div>
 <div class="topbar" data-i18n="topbar">Shipping across the U.S. · Secure card payments</div>
-<div class="vacbar" data-i18n="vacbar">🎄 Holiday hours: no shipping from December 23 to January 5. Made-to-order pieces ordered now will be processed and shipped starting January 6, in the order received. Want it before Christmas? Order your perfumes by December 18.</div>
+<div class="vacbar" data-i18n="vacbar">🎄 Holiday hours: no shipping from December 23 to January 5. Made-to-order pieces ordered now will be processed and shipped starting January 6, in the order received.</div>
 <div class="shopbar">
   <div class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})"><img src="assets/logo-sr.png" alt="Señor Rey" style="height:40px;width:auto;vertical-align:-11px;margin-right:9px">SEÑOR <span>REY</span><div data-i18n="logoTag" style="font-family:Arial,sans-serif;font-size:10.5px;letter-spacing:3.5px;color:#C9A227;font-weight:700;text-align:center;margin-top:4px">JEWELRY · PERFUMES · UNIQUE FINDS</div></div>
   <div class="search"><input id="q" type="search" data-i18n-ph="searchPh" placeholder="Search the store…"><button id="qbtn" aria-label="Search">🔍</button></div>
@@ -785,6 +786,7 @@ const PRODUCTS = [
     meta:"Condition: New · 14K yellow gold · Natural ruby · Delivery: 7 to 12 business days",
     metaEs:"Condición: Nuevo · Oro amarillo 14K · Rubí natural · Entrega: 7 a 12 días laborables",
     photos:["assets/pulsera-rubi-1.jpg"],
+    cz:2.05, cpos:"50% 0%",
     link:"", status:"live"
   },
   {
@@ -796,6 +798,7 @@ const PRODUCTS = [
     meta:"Condition: New · 14K white gold · Diamond 1/2 CT · Chain not included · Delivery: 7 to 12 business days",
     metaEs:"Condición: Nuevo · Oro blanco 14K · Diamante 1/2 CT · Cadena no incluida · Entrega: 7 a 12 días laborables",
     photos:["assets/colgante-slide-1.jpg","assets/colgante-slide-2.jpg","assets/colgante-slide-3.jpg"],
+    fit:"contain",
     link:"", status:"live"
   },
   {
@@ -839,7 +842,7 @@ const PRODUCTS = [
     descEs:"Un solo diamante redondo lab-grown de 2 CT en montura de cuatro garras, con cadena cable de 18 pulgadas en oro amarillo de 14K y cierre de langosta. Una pieza protagonista, de las más vendidas.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 7 a 12 días laborables.",
     meta:"Condition: New · 14K yellow gold · Lab-grown diamond 2 CT · Chain: 18 in · Delivery: 7 to 12 business days",
     metaEs:"Condición: Nuevo · Oro amarillo 14K · Diamante lab-grown 2 CT · Cadena: 18 in · Entrega: 7 a 12 días laborables",
-    photos:["assets/collar-solitario-2ct-1.jpg","assets/collar-solitario-2ct-2.jpg","assets/collar-solitario-2ct-3.jpg"],
+    photos:["assets/collar-solitario-2ct-2.jpg","assets/collar-solitario-2ct-1.jpg","assets/collar-solitario-2ct-3.jpg"],
     link:"", status:"live"
   },
   {
@@ -850,7 +853,7 @@ const PRODUCTS = [
     descEs:"Pulsera de línea con eslabones estilo paperclip y diamantes redondos lab-grown, 1 CTW, en oro blanco de 14K, 7 1/2 pulgadas con cierre de langosta. Moderna, brillante y de las más vendidas.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 7 a 12 días laborables.",
     meta:"Condition: New · 14K white gold · Lab-grown diamonds 1 CTW · 7.5 in · Delivery: 7 to 12 business days",
     metaEs:"Condición: Nuevo · Oro blanco 14K · Diamantes lab-grown 1 CTW · 7.5 in · Entrega: 7 a 12 días laborables",
-    photos:["assets/pulsera-linea-diamante-1.jpg","assets/pulsera-linea-diamante-2.jpg","assets/pulsera-linea-diamante-3.jpg"],
+    photos:["assets/pulsera-linea-diamante-2.jpg","assets/pulsera-linea-diamante-1.jpg","assets/pulsera-linea-diamante-3.jpg"],
     link:"", status:"live"
   },
   {
@@ -894,7 +897,7 @@ const PRODUCTS = [
     descEs:"Collar con dije de cruz en oro amarillo de 14K con diamantes redondos lab-grown, 1/2 CTW, en cadena de 18 pulgadas. Hecho por encargo especialmente para ti.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 7 a 12 días laborables.",
     meta:"Condition: New · 14K yellow gold · Lab-grown diamonds 1/2 CTW · Delivery: 7 to 12 business days",
     metaEs:"Condición: Nuevo · Oro amarillo 14K · Diamantes lab-grown 1/2 CTW · Entrega: 7 a 12 días laborables",
-    photos:["assets/cruz-collar-1.jpg", "assets/cruz-collar-2.jpg"],
+    photos:["assets/cruz-collar-2.jpg","assets/cruz-collar-1.jpg"],
     link:"", status:"live"
   },
   {
@@ -905,7 +908,7 @@ const PRODUCTS = [
     descEs:"Pulsera tenis clásica en oro amarillo de 14K con 80 diamantes redondos lab-grown, 1 CTW, engaste de cuatro garras, con cierre de caja seguro. 7 1/4 pulgadas.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 7 a 12 días laborables.",
     meta:"Condition: New · 14K yellow gold · Lab-grown diamonds 1 CTW · Delivery: 7 to 12 business days",
     metaEs:"Condición: Nuevo · Oro amarillo 14K · Diamantes lab-grown 1 CTW · Entrega: 7 a 12 días laborables",
-    photos:["assets/tenis-pulsera-1.jpg", "assets/tenis-pulsera-2.jpg", "assets/tenis-pulsera-3.jpg"],
+    photos:["assets/tenis-pulsera-3.jpg","assets/tenis-pulsera-1.jpg","assets/tenis-pulsera-2.jpg"],
     link:"", status:"live"
   },
   {
@@ -1010,7 +1013,7 @@ const PRODUCTS = [
     descEs:"Cadena de eslabones curb en oro amarillo de 18K, 2 mm de ancho y 24 pulgadas (60 cm), construcción semi-hueca, aprox. 3.21 g. Un look curb clásico y limpio en oro 18K.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 3 a 5 días laborables.",
     meta:"Condition: New · 18K yellow gold · 2 mm · 24 in · Delivery: 3 to 5 business days",
     metaEs:"Condición: Nuevo · Oro amarillo 18K · 2 mm · 24\" · Entrega: 3 a 5 días laborables",
-    photos:["assets/cadena-cubana-18k-24-1.jpg", "assets/cadena-cubana-18k-24-2.png"],
+    photos:["assets/cadena-cubana-18k-24-1.jpg", "assets/cadena-cubana-18k-24-2.jpg"],
     link:"", status:"live"
   },
   {
@@ -1021,7 +1024,7 @@ const PRODUCTS = [
     descEs:"Aretes de argolla ovalada en oro amarillo de 18K con una línea continua de diamantes al frente, aprox. 2.64 g. Un brillo elegante para el día o la noche, se venden en par.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 3 a 5 días laborables.",
     meta:"Condition: New · 18K yellow gold · Diamonds · Delivery: 3 to 5 business days",
     metaEs:"Condición: Nuevo · Oro amarillo 18K · Diamantes · Entrega: 3 a 5 días laborables",
-    photos:["assets/aretes-argolla-18k-1.jpg", "assets/aretes-argolla-18k-2.png"],
+    photos:["assets/aretes-argolla-18k-1.jpg", "assets/aretes-argolla-18k-2.jpg"],
     link:"", status:"live"
 
   },
@@ -1045,7 +1048,7 @@ const PRODUCTS = [
     descEs:"Anillo escultural en oro amarillo de 18K con diseño de lazo de doble aro entrelazado, aprox. 3.25 g. Una pieza llamativa y elegante.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 3 a 5 días laborables.",
     meta:"Condition: New · 18K yellow gold · Delivery: 3 to 5 business days",
     metaEs:"Condición: Nuevo · Oro amarillo 18K · Entrega: 3 a 5 días laborables",
-    photos:["assets/anillo-lazo-18k-1.jpg", "assets/anillo-lazo-18k-2.png"],
+    photos:["assets/anillo-lazo-18k-1.jpg", "assets/anillo-lazo-18k-2.jpg"],
     link:"", status:"live"
 
   },
@@ -1058,6 +1061,7 @@ const PRODUCTS = [
     meta:"Condition: New · 14K yellow gold · Solid paperclip links 2.6 mm · Chain: 18 in · Delivery: 7 to 12 business days",
     metaEs:"Condición: Nuevo · Oro amarillo 14K · Eslabones paperclip sólidos 2.6 mm · Cadena: 18 in · Entrega: 7 a 12 días laborables",
     photos:["assets/cadena-paperclip-26-1.jpg"],
+    fit:"contain",
     link:"", status:"live"
   },
   {
@@ -1069,6 +1073,7 @@ const PRODUCTS = [
     meta:"Condition: New · 14K yellow gold · Solid paperclip links 2.6 mm · Bracelet: 7 in · Delivery: 7 to 12 business days",
     metaEs:"Condición: Nuevo · Oro amarillo 14K · Eslabones paperclip sólidos 2.6 mm · Pulsera: 7 in · Entrega: 7 a 12 días laborables",
     photos:["assets/pulsera-paperclip-26-1.jpg"],
+    fit:"contain",
     link:"", status:"live"
   },
   {
@@ -1080,6 +1085,7 @@ const PRODUCTS = [
     meta:"Condition: New · 14K yellow gold · Solid paperclip links 2.1 mm · Chain: 18 in · Delivery: 7 to 12 business days",
     metaEs:"Condición: Nuevo · Oro amarillo 14K · Eslabones paperclip sólidos 2.1 mm · Cadena: 18 in · Entrega: 7 a 12 días laborables",
     photos:["assets/cadena-paperclip-21-1.jpg"],
+    fit:"contain",
     link:"", status:"live"
   },
   {
@@ -1091,6 +1097,7 @@ const PRODUCTS = [
     meta:"Condition: New · 10K yellow gold · Solid paperclip links 2.1 mm · Chain: 18 in · Delivery: 7 to 12 business days",
     metaEs:"Condición: Nuevo · Oro amarillo 10K · Eslabones paperclip sólidos 2.1 mm · Cadena: 18 in · Entrega: 7 a 12 días laborables",
     photos:["assets/cadena-paperclip-21-10k-1.jpg"],
+    fit:"contain",
     link:"", status:"live"
   },
   {
@@ -1102,6 +1109,7 @@ const PRODUCTS = [
     meta:"Condition: New · 14K yellow gold · Solid paperclip links 2.1 mm · Bracelet: 7 in · Delivery: 7 to 12 business days",
     metaEs:"Condición: Nuevo · Oro amarillo 14K · Eslabones paperclip sólidos 2.1 mm · Pulsera: 7 in · Entrega: 7 a 12 días laborables",
     photos:["assets/pulsera-paperclip-21-1.jpg"],
+    fit:"contain",
     link:"", status:"live"
   },
   {
@@ -1113,6 +1121,7 @@ const PRODUCTS = [
     meta:"Condition: New · 10K yellow gold · Solid paperclip links 2.1 mm · Bracelet: 7 in · Delivery: 7 to 12 business days",
     metaEs:"Condición: Nuevo · Oro amarillo 10K · Eslabones paperclip sólidos 2.1 mm · Pulsera: 7 in · Entrega: 7 a 12 días laborables",
     photos:["assets/pulsera-paperclip-21-10k-1.jpg"],
+    fit:"contain",
     link:"", status:"live"
   },
   {
@@ -1135,6 +1144,7 @@ const PRODUCTS = [
     meta:"Condition: New · 14K gold filled (not solid gold) · Paperclip links 2.1 mm · Chain: 18 in · Delivery: 7 to 12 business days",
     metaEs:"Condición: Nuevo · Gold filled 14K (no es oro sólido) · Eslabones paperclip 2.1 mm · Cadena: 18 in · Entrega: 7 a 12 días laborables",
     photos:["assets/cadena-paperclip-gf-1.jpg"],
+    fit:"contain",
     link:"", status:"live"
   },
   {
@@ -1146,6 +1156,7 @@ const PRODUCTS = [
     meta:"Condition: New · 14K gold filled (not solid gold) · Starburst paperclip links 2.5 mm · Chain: 18 in · Delivery: 7 to 12 business days",
     metaEs:"Condición: Nuevo · Gold filled 14K (no es oro sólido) · Eslabones paperclip starburst 2.5 mm · Cadena: 18 in · Entrega: 7 a 12 días laborables",
     photos:["assets/cadena-starburst-gf-1.jpg"],
+    fit:"contain",
     link:"", status:"live"
   },
   {
@@ -1157,6 +1168,7 @@ const PRODUCTS = [
     meta:"Condition: New · 14K gold filled (not solid gold) · Hoops 20 mm · Pair · Delivery: 7 to 12 business days",
     metaEs:"Condición: Nuevo · Gold filled 14K (no es oro sólido) · Argollas 20 mm · Par · Entrega: 7 a 12 días laborables",
     photos:["assets/argollas-gf-1.jpg"],
+    fit:"contain",
     link:"", status:"live"
   },
   {
@@ -1168,6 +1180,7 @@ const PRODUCTS = [
     meta:"Condition: New · 14K gold filled (not solid gold) · Ball studs 5 mm · Pair · Delivery: 7 to 12 business days",
     metaEs:"Condición: Nuevo · Gold filled 14K (no es oro sólido) · Studs de bola 5 mm · Par · Entrega: 7 a 12 días laborables",
     photos:["assets/studs-bola-gf-1.jpg"],
+    fit:"contain",
     link:"", status:"live"
   },
   {
@@ -1179,6 +1192,7 @@ const PRODUCTS = [
     meta:"Condition: New · 14K gold filled (not solid gold) · Twisted bangle · 8 in · Delivery: 7 to 12 business days",
     metaEs:"Condición: Nuevo · Gold filled 14K (no es oro sólido) · Bangle trenzada · 8 in · Entrega: 7 a 12 días laborables",
     photos:["assets/bangle-trenzado-gf-1.jpg"],
+    fit:"contain",
     link:"", status:"live"
   },
   {
@@ -1190,6 +1204,7 @@ const PRODUCTS = [
     meta:"Condition: New · 14K gold filled (not solid gold) · Bangle 4.5 mm · 8 in · Delivery: 7 to 12 business days",
     metaEs:"Condición: Nuevo · Gold filled 14K (no es oro sólido) · Bangle 4.5 mm · 8 in · Entrega: 7 a 12 días laborables",
     photos:["assets/bangle-gf-1.jpg"],
+    fit:"contain",
     link:"", status:"live"
   },
   {
@@ -1201,6 +1216,7 @@ const PRODUCTS = [
     meta:"Condition: New · 14K yellow gold · Hollow tube hoops 20 mm · Pair · Delivery: 7 to 12 business days",
     metaEs:"Condición: Nuevo · Oro amarillo 14K · Argollas de tubo huecas 20 mm · Par · Entrega: 7 a 12 días laborables",
     photos:["assets/argollas-tubo-hollow-1.jpg"],
+    fit:"contain",
     link:"", status:"live"
   },
   {
@@ -1215,87 +1231,241 @@ const PRODUCTS = [
     link:"", status:"live"
   },
   {
-    id:"collar-trebol-14k", brand:"Señor Rey", cat:"Joyería",
-    name:"Clover Necklace 18 in — 14K yellow gold", nameEs:"Collar de Trébol 18 in — oro amarillo 14K",
-    price:885, was:0, badge:"BajoPedido", rating:"",
-    desc:"Necklace with a four-leaf clover pendant (12.4 mm) on a fine 18-inch cable chain, in 14K yellow gold. Approx. 2.90 g. Made to order: this piece is crafted especially for you, so please allow the full delivery window.\n\nBrand new. This piece is ordered especially for you when you check out: delivery in 7 to 12 business days.",
-    descEs:"Collar con dije de trébol de cuatro hojas (12.4 mm) en una fina cadena cable de 18 pulgadas, en oro amarillo de 14K. Aprox. 2.90 g. Hecho a pedido: esta pieza se fabrica especialmente para ti, así que permite el plazo completo de entrega.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 7 a 12 días laborables.",
-    meta:"Condition: New · 14K yellow gold · Clover pendant 12.4 mm · Chain: 18 in · Made to order · Delivery: 7 to 12 business days",
-    metaEs:"Condición: Nuevo · Oro amarillo 14K · Dije de trébol 12.4 mm · Cadena: 18 in · Hecho a pedido · Entrega: 7 a 12 días laborables",
-    photos:["assets/collar-trebol-1.jpg"],
-    link:"", status:"live"
-  },
-  {
     id:"dije-trebol-14k", brand:"Señor Rey", cat:"Joyería",
     name:"Four-Leaf Clover Pendant — 14K yellow gold", nameEs:"Dije de Trébol de Cuatro Hojas — oro amarillo 14K",
-    price:377, was:0, badge:"BajoPedido", rating:"",
-    desc:"Four-leaf clover pendant in solid 14K yellow gold, 17.5 x 10.7 mm, with a slide bail. Approx. 1.24 g. Pendant only — chain not included.\n\nBrand new. This piece is ordered especially for you when you check out: delivery in 7 to 12 business days.",
-    descEs:"Dije de trébol de cuatro hojas en oro amarillo sólido de 14K, 17.5 x 10.7 mm, con asa deslizante. Aprox. 1.24 g. Solo el dije — la cadena no está incluida.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 7 a 12 días laborables.",
-    meta:"Condition: New · 14K yellow gold · Solid · Pendant only, chain not included · Delivery: 7 to 12 business days",
-    metaEs:"Condición: Nuevo · Oro amarillo 14K · Sólido · Solo el dije, cadena no incluida · Entrega: 7 a 12 días laborables",
-    photos:["assets/dije-trebol-1.jpg","assets/dije-trebol-2.jpg"],
-    link:"", status:"live"
-  },
-  {
-    id:"collar-flor-noviembre-14k", brand:"Señor Rey", cat:"Joyería",
-    name:"November Birth Flower Disc Necklace (Chrysanthemum), 16-18 in — 14K yellow gold", nameEs:"Collar Disco Flor de Noviembre (Crisantemo), 16-18 in — oro amarillo 14K",
-    price:944, was:0, badge:"BajoPedido", rating:"",
-    desc:"Disc necklace engraved with the chrysanthemum, November's birth flower, in solid 14K yellow gold on a 16-18 inch chain. Disc approx. 12 mm. Approx. 2.70 g.\n\nBrand new. This piece is ordered especially for you when you check out: delivery in 7 to 12 business days.",
-    descEs:"Collar de disco grabado con el crisantemo, la flor de nacimiento de noviembre, en oro amarillo sólido de 14K con cadena de 16-18 pulgadas. Disco de aprox. 12 mm. Aprox. 2.70 g.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 7 a 12 días laborables.",
-    meta:"Condition: New · 14K yellow gold · Solid · Chrysanthemum disc · Chain: 16-18 in · Delivery: 7 to 12 business days",
-    metaEs:"Condición: Nuevo · Oro amarillo 14K · Sólido · Disco de crisantemo · Cadena: 16-18 in · Entrega: 7 a 12 días laborables",
-    photos:["assets/collar-flor-1.jpg"],
+    price:285, was:0, badge:"BajoPedido", rating:"",
+    desc:"Four-leaf clover pendant in solid 14K yellow gold, polished and textured finish. Clover 13.1 mm (22 mm total with bail). Approx. 1.36 g. Pendant only — chain not included.\n\nBrand new. This piece is ordered especially for you when you check out: delivery in 7 to 12 business days.",
+    descEs:"Dije de trébol de cuatro hojas en oro amarillo sólido de 14K, acabado pulido y texturizado. Trébol de 13.1 mm (22 mm total con el asa). Aprox. 1.36 g. Solo el dije — la cadena no está incluida.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 7 a 12 días laborables.",
+    meta:"Condition: New · 14K yellow gold · Solid · Clover 13.1 mm · Pendant only, chain not included · Delivery: 7 to 12 business days",
+    metaEs:"Condición: Nuevo · Oro amarillo 14K · Sólido · Trébol 13.1 mm · Solo el dije, cadena no incluida · Entrega: 7 a 12 días laborables",
+    photos:["assets/dije-trebol-1.jpg"],
     link:"", status:"live"
   },
   {
     id:"collar-corazon-14k", brand:"Señor Rey", cat:"Joyería",
-    name:"Puffed Heart Necklace 16-18 in — 14K yellow gold", nameEs:"Collar de Corazón Inflado 16-18 in — oro amarillo 14K",
-    price:699, was:0, badge:"BajoPedido", rating:"",
-    desc:"Puffed heart pendant necklace in 14K yellow gold on a 16-18 inch chain. Pendant approx. 7.9 x 6.8 mm. Approx. 2.20 g.\n\nBrand new. This piece is ordered especially for you when you check out: delivery in 7 to 12 business days.",
-    descEs:"Collar con dije de corazón inflado en oro amarillo de 14K y cadena de 16-18 pulgadas. Dije de aprox. 7.9 x 6.8 mm. Aprox. 2.20 g.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 7 a 12 días laborables.",
-    meta:"Condition: New · 14K yellow gold · Puffed heart pendant · Chain: 16-18 in · Delivery: 7 to 12 business days",
-    metaEs:"Condición: Nuevo · Oro amarillo 14K · Dije de corazón inflado · Cadena: 16-18 in · Entrega: 7 a 12 días laborables",
+    name:"3-D Puffed Heart Pendant, Diamond-Cut — 14K yellow gold", nameEs:"Dije de Corazón Inflado 3-D, Corte Diamante — oro amarillo 14K",
+    price:589, was:0, badge:"BajoPedido", rating:"",
+    desc:"Three-dimensional puffed heart pendant in 14K yellow gold with a bright diamond-cut finish, 18.8 mm. Approx. 2.83 g. Pendant only — chain not included.\n\nBrand new. This piece is ordered especially for you when you check out: delivery in 7 to 12 business days.",
+    descEs:"Dije de corazón inflado tridimensional en oro amarillo de 14K con acabado brillante de corte diamante, 18.8 mm. Aprox. 2.83 g. Solo el dije — la cadena no está incluida.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 7 a 12 días laborables.",
+    meta:"Condition: New · 14K yellow gold · Puffed heart 18.8 mm · Pendant only, chain not included · Delivery: 7 to 12 business days",
+    metaEs:"Condición: Nuevo · Oro amarillo 14K · Corazón inflado 18.8 mm · Solo el dije, cadena no incluida · Entrega: 7 a 12 días laborables",
     photos:["assets/collar-corazon-1.jpg"],
     link:"", status:"live"
   },
   {
     id:"collar-cruz-10k", brand:"Señor Rey", cat:"Joyería",
-    name:"Cross Necklace 33 mm, 18 in — 10K yellow gold", nameEs:"Collar de Cruz 33 mm, 18 in — oro amarillo 10K",
-    price:971, was:0, badge:"BajoPedido", rating:"",
-    desc:"Cross pendant necklace in solid 10K yellow gold: a 33 x 17.7 mm cross on an 18-inch cable chain. Approx. 4.87 g.\n\nBrand new. This piece is ordered especially for you when you check out: delivery in 7 to 12 business days.",
-    descEs:"Collar con cruz en oro amarillo sólido de 10K: cruz de 33 x 17.7 mm en cadena cable de 18 pulgadas. Aprox. 4.87 g.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 7 a 12 días laborables.",
-    meta:"Condition: New · 10K yellow gold · Solid · Cross 33 mm · Chain: 18 in · Delivery: 7 to 12 business days",
-    metaEs:"Condición: Nuevo · Oro amarillo 10K · Sólido · Cruz 33 mm · Cadena: 18 in · Entrega: 7 a 12 días laborables",
+    name:"Solid Cross Pendant 38 x 20 mm — 14K yellow gold", nameEs:"Dije de Cruz Sólida 38 x 20 mm — oro amarillo 14K",
+    price:609, was:0, badge:"BajoPedido", rating:"",
+    desc:"Solid cross pendant in 14K yellow gold with a polished finish, 38 x 20 mm. Approx. 2.91 g. Pendant only — chain not included.\n\nBrand new. This piece is ordered especially for you when you check out: delivery in 7 to 12 business days.",
+    descEs:"Dije de cruz sólida en oro amarillo de 14K con acabado pulido, 38 x 20 mm. Aprox. 2.91 g. Solo el dije — la cadena no está incluida.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 7 a 12 días laborables.",
+    meta:"Condition: New · 14K yellow gold · Solid · Cross 38 x 20 mm · Pendant only, chain not included · Delivery: 7 to 12 business days",
+    metaEs:"Condición: Nuevo · Oro amarillo 14K · Sólido · Cruz 38 x 20 mm · Solo el dije, cadena no incluida · Entrega: 7 a 12 días laborables",
     photos:["assets/collar-cruz-10k-1.jpg"],
     link:"", status:"live"
   },
   {
     id:"medalla-guadalupe-14k", brand:"Señor Rey", cat:"Joyería",
-    name:"Our Lady of Guadalupe Medal, Oval 22 x 15 mm — 14K yellow gold", nameEs:"Medalla de la Virgen de Guadalupe, Óvalo 22 x 15 mm — oro amarillo 14K",
-    price:660, was:0, badge:"BajoPedido", rating:"",
-    desc:"Oval medal of Our Lady of Guadalupe in solid 14K yellow gold, 22 x 15 mm. Approx. 1.54 g. Pendant only — chain not included.\n\nBrand new. This piece is ordered especially for you when you check out: delivery in 7 to 12 business days.",
-    descEs:"Medalla ovalada de la Virgen de Guadalupe en oro amarillo sólido de 14K, 22 x 15 mm. Aprox. 1.54 g. Solo la medalla — la cadena no está incluida.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 7 a 12 días laborables.",
-    meta:"Condition: New · 14K yellow gold · Solid · Medal 22 x 15 mm · Pendant only, chain not included · Delivery: 7 to 12 business days",
-    metaEs:"Condición: Nuevo · Oro amarillo 14K · Sólido · Medalla 22 x 15 mm · Solo la medalla, cadena no incluida · Entrega: 7 a 12 días laborables",
+    name:"Our Lady of Guadalupe Oval Disc Pendant — 14K yellow gold", nameEs:"Dije Ovalado de la Virgen de Guadalupe — oro amarillo 14K",
+    price:479, was:0, badge:"BajoPedido", rating:"",
+    desc:"Oval disc pendant of Our Lady of Guadalupe, engraved and polished, in solid 14K yellow gold. Medal 27.7 x 12.5 mm (33.4 mm total with bail). Approx. 2.29 g. Pendant only — chain not included.\n\nBrand new. This piece is ordered especially for you when you check out: delivery in 7 to 12 business days.",
+    descEs:"Dije ovalado de la Virgen de Guadalupe, grabado y pulido, en oro amarillo sólido de 14K. Medalla de 27.7 x 12.5 mm (33.4 mm total con el asa). Aprox. 2.29 g. Solo el dije — la cadena no está incluida.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 7 a 12 días laborables.",
+    meta:"Condition: New · 14K yellow gold · Solid · Medal 27.7 x 12.5 mm · Pendant only, chain not included · Delivery: 7 to 12 business days",
+    metaEs:"Condición: Nuevo · Oro amarillo 14K · Sólido · Medalla 27.7 x 12.5 mm · Solo el dije, cadena no incluida · Entrega: 7 a 12 días laborables",
     photos:["assets/medalla-guadalupe-1.jpg"],
     link:"", status:"live"
   },
   {
     id:"medalla-milagrosa-14k", brand:"Señor Rey", cat:"Joyería",
-    name:"Miraculous Medal, Oval 29 x 20 mm — 14K yellow gold", nameEs:"Medalla Milagrosa, Óvalo 29 x 20 mm — oro amarillo 14K",
-    price:2251, was:0, badge:"BajoPedido", rating:"",
-    desc:"Oval Miraculous Medal of the Virgin Mary in solid 14K yellow gold, 29 x 20 mm. Approx. 6.00 g. Pendant only — chain not included.\n\nBrand new. This piece is ordered especially for you when you check out: delivery in 7 to 12 business days.",
-    descEs:"Medalla Milagrosa ovalada de la Virgen María en oro amarillo sólido de 14K, 29 x 20 mm. Aprox. 6.00 g. Solo la medalla — la cadena no está incluida.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 7 a 12 días laborables.",
-    meta:"Condition: New · 14K yellow gold · Solid · Medal 29 x 20 mm · Pendant only, chain not included · Delivery: 7 to 12 business days",
-    metaEs:"Condición: Nuevo · Oro amarillo 14K · Sólido · Medalla 29 x 20 mm · Solo la medalla, cadena no incluida · Entrega: 7 a 12 días laborables",
+    name:"Miraculous Medal, Oval 25 x 18 mm — 14K yellow gold", nameEs:"Medalla Milagrosa, Óvalo 25 x 18 mm — oro amarillo 14K",
+    price:869, was:0, badge:"BajoPedido", rating:"",
+    desc:"Oval Miraculous Medal of the Virgin Mary in solid 14K yellow gold, 25 x 18 mm, polished finish. Approx. 3.56 g. Pendant only — chain not included.\n\nBrand new. This piece is ordered especially for you when you check out: delivery in 7 to 12 business days.",
+    descEs:"Medalla Milagrosa ovalada de la Virgen María en oro amarillo sólido de 14K, 25 x 18 mm, acabado pulido. Aprox. 3.56 g. Solo la medalla — la cadena no está incluida.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 7 a 12 días laborables.",
+    meta:"Condition: New · 14K yellow gold · Solid · Medal 25 x 18 mm · Pendant only, chain not included · Delivery: 7 to 12 business days",
+    metaEs:"Condición: Nuevo · Oro amarillo 14K · Sólido · Medalla 25 x 18 mm · Solo la medalla, cadena no incluida · Entrega: 7 a 12 días laborables",
     photos:["assets/medalla-milagrosa-1.jpg"],
+    link:"", status:"live"
+  },
+  {
+    id:"medalla-milagrosa-pequena-14k", brand:"Señor Rey", cat:"Joyería",
+    name:"Miraculous Medal, Oval 20 x 14 mm — 14K yellow gold", nameEs:"Medalla Milagrosa, Óvalo 20 x 14 mm — oro amarillo 14K",
+    price:645, was:0, badge:"BajoPedido", rating:"",
+    desc:"Oval Miraculous Medal of the Virgin Mary in solid 14K yellow gold, 20 x 14 mm, polished finish. Approx. 2.62 g. Pendant only — chain not included.\n\nBrand new. This piece is ordered especially for you when you check out: delivery in 7 to 12 business days.",
+    descEs:"Medalla Milagrosa ovalada de la Virgen María en oro amarillo sólido de 14K, 20 x 14 mm, acabado pulido. Aprox. 2.62 g. Solo la medalla — la cadena no está incluida.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 7 a 12 días laborables.",
+    meta:"Condition: New · 14K yellow gold · Solid · Medal 20 x 14 mm · Pendant only, chain not included · Delivery: 7 to 12 business days",
+    metaEs:"Condición: Nuevo · Oro amarillo 14K · Sólido · Medalla 20 x 14 mm · Solo la medalla, cadena no incluida · Entrega: 7 a 12 días laborables",
+    photos:["assets/medalla-milagrosa-pequena-1.jpg"],
+    link:"", status:"live"
+  },
+  {
+    id:"medalla-guadalupe-espanola-14k", brand:"Señor Rey", cat:"Joyería",
+    name:"Our Lady of Guadalupe Medal, Spanish Oval 18.5 x 13.5 mm — 14K yellow gold", nameEs:"Medalla de la Virgen de Guadalupe, Óvalo Español 18.5 x 13.5 mm — oro amarillo 14K",
+    price:485, was:0, badge:"BajoPedido", rating:"",
+    desc:"Oval medal of Our Lady of Guadalupe (Spanish inscription) in solid 14K yellow gold, 18.5 x 13.5 mm, polished and satin finish. Approx. 1.94 g. Pendant only — chain not included.\n\nBrand new. This piece is ordered especially for you when you check out: delivery in 7 to 12 business days.",
+    descEs:"Medalla ovalada de la Virgen de Guadalupe (inscripción en español) en oro amarillo sólido de 14K, 18.5 x 13.5 mm, acabado pulido y satinado. Aprox. 1.94 g. Solo la medalla — la cadena no está incluida.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 7 a 12 días laborables.",
+    meta:"Condition: New · 14K yellow gold · Solid · Medal 18.5 x 13.5 mm · Pendant only, chain not included · Delivery: 7 to 12 business days",
+    metaEs:"Condición: Nuevo · Oro amarillo 14K · Sólido · Medalla 18.5 x 13.5 mm · Solo la medalla, cadena no incluida · Entrega: 7 a 12 días laborables",
+    photos:["assets/medalla-guadalupe-espanola-1.jpg"],
+    link:"", status:"live"
+  },
+  {
+    id:"medalla-san-cristobal-14k", brand:"Señor Rey", cat:"Joyería",
+    name:"Saint Christopher Medal, Round 20.25 mm — 14K yellow gold", nameEs:"Medalla de San Cristóbal, Redonda 20.25 mm — oro amarillo 14K",
+    price:775, was:0, badge:"BajoPedido", rating:"",
+    desc:"Round Saint Christopher medal in solid 14K yellow gold, 20.25 mm, polished and satin finish. Approx. 3.17 g. Pendant only — chain not included.\n\nBrand new. This piece is ordered especially for you when you check out: delivery in 7 to 12 business days.",
+    descEs:"Medalla redonda de San Cristóbal en oro amarillo sólido de 14K, 20.25 mm, acabado pulido y satinado. Aprox. 3.17 g. Solo la medalla — la cadena no está incluida.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 7 a 12 días laborables.",
+    meta:"Condition: New · 14K yellow gold · Solid · Medal 20.25 mm · Pendant only, chain not included · Delivery: 7 to 12 business days",
+    metaEs:"Condición: Nuevo · Oro amarillo 14K · Sólido · Medalla 20.25 mm · Solo la medalla, cadena no incluida · Entrega: 7 a 12 días laborables",
+    photos:["assets/medalla-san-cristobal-1.jpg"],
+    link:"", status:"live"
+  },
+  {
+    id:"medalla-san-judas-14k", brand:"Señor Rey", cat:"Joyería",
+    name:"Saint Jude Thaddeus Medal, Round 20.25 mm — 14K yellow gold", nameEs:"Medalla de San Judas Tadeo, Redonda 20.25 mm — oro amarillo 14K",
+    price:795, was:0, badge:"BajoPedido", rating:"",
+    desc:"Round Saint Jude Thaddeus medal in solid 14K yellow gold, 20.25 mm, polished and satin finish. Approx. 3.24 g. Pendant only — chain not included.\n\nBrand new. This piece is ordered especially for you when you check out: delivery in 7 to 12 business days.",
+    descEs:"Medalla redonda de San Judas Tadeo en oro amarillo sólido de 14K, 20.25 mm, acabado pulido y satinado. Aprox. 3.24 g. Solo la medalla — la cadena no está incluida.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 7 a 12 días laborables.",
+    meta:"Condition: New · 14K yellow gold · Solid · Medal 20.25 mm · Pendant only, chain not included · Delivery: 7 to 12 business days",
+    metaEs:"Condición: Nuevo · Oro amarillo 14K · Sólido · Medalla 20.25 mm · Solo la medalla, cadena no incluida · Entrega: 7 a 12 días laborables",
+    photos:["assets/medalla-san-judas-1.jpg"],
+    link:"", status:"live"
+  },
+  {
+    id:"dije-angel-guarda-14k", brand:"Señor Rey", cat:"Joyería",
+    name:"Guardian Angel Medal, Round 16.25 mm — 14K yellow gold", nameEs:"Medalla del Ángel de la Guarda, Redonda 16.25 mm — oro amarillo 14K",
+    price:429, was:0, badge:"BajoPedido", rating:"",
+    desc:"Round Guardian Angel medal in solid 14K yellow gold, 16.25 mm, polished and satin finish. Approx. 1.74 g. Pendant only — chain not included.\n\nBrand new. This piece is ordered especially for you when you check out: delivery in 7 to 12 business days.",
+    descEs:"Medalla redonda del Ángel de la Guarda en oro amarillo sólido de 14K, 16.25 mm, acabado pulido y satinado. Aprox. 1.74 g. Solo el dije — la cadena no está incluida.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 7 a 12 días laborables.",
+    meta:"Condition: New · 14K yellow gold · Solid · Medal 16.25 mm · Pendant only, chain not included · Delivery: 7 to 12 business days",
+    metaEs:"Condición: Nuevo · Oro amarillo 14K · Sólido · Medalla 16.25 mm · Solo el dije, cadena no incluida · Entrega: 7 a 12 días laborables",
+    photos:["assets/dije-angel-guarda-1.jpg"],
+    link:"", status:"live"
+  },
+  {
+    id:"dije-inicial-m-14k", brand:"Señor Rey", cat:"Joyería",
+    name:"Initial 'M' Pendant — 14K yellow gold", nameEs:"Dije de Inicial 'M' — oro amarillo 14K",
+    price:549, was:0, badge:"BajoPedido", rating:"",
+    desc:"Letter M initial pendant in 14K yellow gold with a polished finish. Approx. 2.62 g. Pendant only — chain not included.\n\nBrand new. This piece is ordered especially for you when you check out: delivery in 7 to 12 business days.",
+    descEs:"Dije de inicial con la letra M en oro amarillo de 14K con acabado pulido. Aprox. 2.62 g. Solo el dije — la cadena no está incluida.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 7 a 12 días laborables.",
+    meta:"Condition: New · 14K yellow gold · Initial M · Pendant only, chain not included · Delivery: 7 to 12 business days",
+    metaEs:"Condición: Nuevo · Oro amarillo 14K · Inicial M · Solo el dije, cadena no incluida · Entrega: 7 a 12 días laborables",
+    photos:["assets/dije-inicial-m-1.jpg"],
+    link:"", status:"live"
+  },
+  {
+    id:"dije-cruz-celta-14k", brand:"Señor Rey", cat:"Joyería",
+    name:"Celtic Cross Pendant, Diamond-Cut — 14K yellow gold", nameEs:"Dije de Cruz Celta, Corte Diamante — oro amarillo 14K",
+    price:275, was:0, badge:"BajoPedido", rating:"",
+    desc:"Celtic cross pendant in solid 14K yellow gold with a diamond-cut finish. Cross 28 x 18 mm (34 mm total with bail). Approx. 1.34 g. Pendant only — chain not included.\n\nBrand new. This piece is ordered especially for you when you check out: delivery in 7 to 12 business days.",
+    descEs:"Dije de cruz celta en oro amarillo sólido de 14K con acabado de corte diamante. Cruz de 28 x 18 mm (34 mm total con el asa). Aprox. 1.34 g. Solo el dije — la cadena no está incluida.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 7 a 12 días laborables.",
+    meta:"Condition: New · 14K yellow gold · Solid · Cross 28 x 18 mm · Pendant only, chain not included · Delivery: 7 to 12 business days",
+    metaEs:"Condición: Nuevo · Oro amarillo 14K · Sólido · Cruz 28 x 18 mm · Solo el dije, cadena no incluida · Entrega: 7 a 12 días laborables",
+    photos:["assets/dije-cruz-celta-1.jpg"],
+    link:"", status:"live"
+  },
+  {
+    id:"dije-corazon-dos-tonos-14k", brand:"Señor Rey", cat:"Joyería",
+    name:"Two-Tone Heart Pendant, Diamond-Cut — 14K yellow gold", nameEs:"Dije de Corazón Dos Tonos, Corte Diamante — oro amarillo 14K",
+    price:155, was:0, badge:"BajoPedido", rating:"",
+    desc:"Heart pendant in solid 14K yellow gold with white rhodium accents and a diamond-cut finish, 14 x 14 mm. Approx. 0.76 g. Pendant only — chain not included.\n\nBrand new. This piece is ordered especially for you when you check out: delivery in 7 to 12 business days.",
+    descEs:"Dije de corazón en oro amarillo sólido de 14K con acentos de rodio blanco y acabado de corte diamante, 14 x 14 mm. Aprox. 0.76 g. Solo el dije — la cadena no está incluida.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 7 a 12 días laborables.",
+    meta:"Condition: New · 14K yellow gold · Solid · Heart 14 x 14 mm · Pendant only, chain not included · Delivery: 7 to 12 business days",
+    metaEs:"Condición: Nuevo · Oro amarillo 14K · Sólido · Corazón 14 x 14 mm · Solo el dije, cadena no incluida · Entrega: 7 a 12 días laborables",
+    photos:["assets/dije-corazon-dos-tonos-1.jpg"],
+    link:"", status:"live"
+  },
+  {
+    id:"colgante-corazon-slide-14k", brand:"Señor Rey", cat:"Joyería",
+    name:"Heart Chain Slide Pendant — 14K yellow gold", nameEs:"Colgante Slide de Corazón — oro amarillo 14K",
+    price:245, was:0, badge:"BajoPedido", rating:"",
+    desc:"Heart chain-slide pendant in solid 14K yellow gold, polished and reversible, 16.8 x 16.6 mm. It slides onto your favorite chain (chain not included). Approx. 1.20 g.\n\nBrand new. This piece is ordered especially for you when you check out: delivery in 7 to 12 business days.",
+    descEs:"Colgante slide de corazón en oro amarillo sólido de 14K, pulido y reversible, 16.8 x 16.6 mm. Se desliza en tu cadena favorita (cadena no incluida). Aprox. 1.20 g.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 7 a 12 días laborables.",
+    meta:"Condition: New · 14K yellow gold · Solid · Heart slide 16.8 x 16.6 mm · Chain not included · Delivery: 7 to 12 business days",
+    metaEs:"Condición: Nuevo · Oro amarillo 14K · Sólido · Slide de corazón 16.8 x 16.6 mm · Cadena no incluida · Entrega: 7 a 12 días laborables",
+    photos:["assets/colgante-corazon-slide-1.jpg"],
+    link:"", status:"live"
+  },
+  {
+    id:"argollas-bambu-14k", brand:"Señor Rey", cat:"Joyería",
+    name:"Bamboo Hoop Earrings 18 mm, Hollow — 14K yellow gold", nameEs:"Argollas Bambú 18 mm, Huecas — oro amarillo 14K",
+    price:279, was:0, badge:"BajoPedido", rating:"",
+    desc:"Bamboo-design hoop earrings, 18 mm, in 14K yellow gold. Their hollow construction keeps them light and comfortable for all-day wear. Approx. 1.18 g. Sold as a pair.\n\nBrand new. This piece is ordered especially for you when you check out: delivery in 7 to 12 business days.",
+    descEs:"Argollas con diseño de bambú, 18 mm, en oro amarillo de 14K. Su construcción hueca las hace ligeras y cómodas para usar todo el día. Aprox. 1.18 g. Se venden en par.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 7 a 12 días laborables.",
+    meta:"Condition: New · 14K yellow gold · Hollow bamboo hoops 18 mm · Pair · Delivery: 7 to 12 business days",
+    metaEs:"Condición: Nuevo · Oro amarillo 14K · Argollas bambú huecas 18 mm · Par · Entrega: 7 a 12 días laborables",
+    photos:["assets/argollas-bambu-1.jpg"],
+    link:"", status:"live"
+  },
+  {
+    id:"argollas-retorcidas-14k", brand:"Señor Rey", cat:"Joyería",
+    name:"Twisted Oval Hoop Earrings 26 mm, Hollow — 14K yellow gold", nameEs:"Argollas Ovaladas Retorcidas 26 mm, Huecas — oro amarillo 14K",
+    price:415, was:0, badge:"BajoPedido", rating:"",
+    desc:"Twisted oval hoop earrings, 26 mm, in 14K yellow gold with a polished finish. Hollow construction — light and comfortable. Approx. 1.74 g. Sold as a pair.\n\nBrand new. This piece is ordered especially for you when you check out: delivery in 7 to 12 business days.",
+    descEs:"Argollas ovaladas retorcidas, 26 mm, en oro amarillo de 14K con acabado pulido. Construcción hueca — ligeras y cómodas. Aprox. 1.74 g. Se venden en par.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 7 a 12 días laborables.",
+    meta:"Condition: New · 14K yellow gold · Hollow twisted oval hoops 26 mm · Pair · Delivery: 7 to 12 business days",
+    metaEs:"Condición: Nuevo · Oro amarillo 14K · Argollas ovaladas retorcidas huecas 26 mm · Par · Entrega: 7 a 12 días laborables",
+    photos:["assets/argollas-retorcidas-1.jpg"],
+    link:"", status:"live"
+  },
+  {
+    id:"argollas-oro-blanco-14k", brand:"Señor Rey", cat:"Joyería",
+    name:"Hoop Earrings 14 mm — 14K white gold", nameEs:"Argollas 14 mm — oro blanco 14K",
+    price:605, was:0, badge:"BajoPedido", rating:"",
+    desc:"Classic round hoop earrings, 14 mm with a 7 mm profile, in 14K white gold with a polished finish. Approx. 2.57 g. Sold as a pair.\n\nBrand new. This piece is ordered especially for you when you check out: delivery in 7 to 12 business days.",
+    descEs:"Argollas redondas clásicas, 14 mm con perfil de 7 mm, en oro blanco de 14K con acabado pulido. Aprox. 2.57 g. Se venden en par.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 7 a 12 días laborables.",
+    meta:"Condition: New · 14K white gold · Hoops 14 mm · Pair · Delivery: 7 to 12 business days",
+    metaEs:"Condición: Nuevo · Oro blanco 14K · Argollas 14 mm · Par · Entrega: 7 a 12 días laborables",
+    photos:["assets/argollas-oro-blanco-1.jpg"],
+    link:"", status:"live"
+  },
+  {
+    id:"aretes-corazon-stud-14k", brand:"Señor Rey", cat:"Joyería",
+    name:"Heart Stud Earrings 5 mm — 14K yellow gold", nameEs:"Aretes Stud de Corazón 5 mm — oro amarillo 14K",
+    price:135, was:0, badge:"BajoPedido", rating:"",
+    desc:"Polished heart stud earrings, 5 mm, in solid 14K yellow gold with push backs. Approx. 0.62 g. Sold as a pair.\n\nBrand new. This piece is ordered especially for you when you check out: delivery in 7 to 12 business days.",
+    descEs:"Aretes stud de corazón pulidos, 5 mm, en oro amarillo sólido de 14K con cierre de presión. Aprox. 0.62 g. Se venden en par.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 7 a 12 días laborables.",
+    meta:"Condition: New · 14K yellow gold · Solid · Heart studs 5 mm · Pair · Delivery: 7 to 12 business days",
+    metaEs:"Condición: Nuevo · Oro amarillo 14K · Sólido · Studs de corazón 5 mm · Par · Entrega: 7 a 12 días laborables",
+    photos:["assets/aretes-corazon-stud-1.jpg"],
+    link:"", status:"live"
+  },
+  {
+    id:"studs-lab-medio-14k", brand:"Señor Rey", cat:"Joyería",
+    name:"Lab-Grown Diamond Stud Earrings 1/2 CTW — 14K white gold, screw backs", nameEs:"Aretes Stud de Diamante Lab-Grown 1/2 CTW — oro blanco 14K, cierre de rosca",
+    price:409, was:0, badge:"BajoPedido", rating:"",
+    desc:"Stud earrings with round lab-grown diamonds, 1/2 CTW (0.54 ct total), VS/SI+ clarity and G+ color, in solid 14K white gold with secure screw backs. Approx. 1.08 g. Sold as a pair.\n\nBrand new. This piece is ordered especially for you when you check out: delivery in 7 to 12 business days.",
+    descEs:"Aretes stud con diamantes redondos lab-grown, 1/2 CTW (0.54 ct en total), claridad VS/SI+ y color G+, en oro blanco sólido de 14K con cierre de rosca seguro. Aprox. 1.08 g. Se venden en par.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 7 a 12 días laborables.",
+    meta:"Condition: New · 14K white gold · Lab-grown diamonds 1/2 CTW · Screw backs · Pair · Delivery: 7 to 12 business days",
+    metaEs:"Condición: Nuevo · Oro blanco 14K · Diamantes lab-grown 1/2 CTW · Cierre de rosca · Par · Entrega: 7 a 12 días laborables",
+    photos:["assets/studs-lab-medio-1.jpg"],
+    link:"", status:"live"
+  },
+  {
+    id:"pulsera-rosario-14k", brand:"Señor Rey", cat:"Joyería",
+    name:"Rosary Bracelet 7.5 in — 14K yellow gold", nameEs:"Pulsera Rosario 7.5 in — oro amarillo 14K",
+    price:565, was:0, badge:"BajoPedido", rating:"",
+    desc:"Rosary-style bracelet in 14K yellow gold with polished faceted beads, 7.5 inches, with a lobster clasp. Approx. 2.56 g.\n\nBrand new. This piece is ordered especially for you when you check out: delivery in 7 to 12 business days.",
+    descEs:"Pulsera estilo rosario en oro amarillo de 14K con cuentas facetadas pulidas, 7.5 pulgadas, con cierre de langosta. Aprox. 2.56 g.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 7 a 12 días laborables.",
+    meta:"Condition: New · 14K yellow gold · Rosary bracelet 7.5 in · Delivery: 7 to 12 business days",
+    metaEs:"Condición: Nuevo · Oro amarillo 14K · Pulsera rosario 7.5 in · Entrega: 7 a 12 días laborables",
+    photos:["assets/pulsera-rosario-1.jpg"],
+    link:"", status:"live"
+  },
+  {
+    id:"pulsera-cruz-milagrosa-14k", brand:"Señor Rey", cat:"Joyería",
+    name:"Cross & Miraculous Medal Station Bracelet, 6 in + extender — 14K yellow gold", nameEs:"Pulsera de Estaciones Cruz y Medalla Milagrosa, 6 in + extensión — oro amarillo 14K",
+    price:565, was:0, badge:"BajoPedido", rating:"",
+    desc:"Station bracelet in 14K yellow gold with diamond-cut cross and Miraculous Medal stations, 6 inches plus a 0.75-inch extender, with a spring-ring clasp. Approx. 2.33 g.\n\nBrand new. This piece is ordered especially for you when you check out: delivery in 7 to 12 business days.",
+    descEs:"Pulsera de estaciones en oro amarillo de 14K con estaciones de cruz y Medalla Milagrosa en corte diamante, 6 pulgadas más extensión de 0.75 pulgadas, con cierre de argolla de resorte. Aprox. 2.33 g.\n\nNuevo. Esta pieza se ordena especialmente para ti al comprar: entrega en 7 a 12 días laborables.",
+    meta:"Condition: New · 14K yellow gold · Station bracelet 6 in + 0.75 in extender · Delivery: 7 to 12 business days",
+    metaEs:"Condición: Nuevo · Oro amarillo 14K · Pulsera de estaciones 6 in + extensión 0.75 in · Entrega: 7 a 12 días laborables",
+    photos:["assets/pulsera-cruz-milagrosa-1.jpg"],
     link:"", status:"live"
   }
 ];
 // =================================================================================================
 /* ===== Idioma / Language — inglés por defecto, elección guardada ===== */
 const STR = {
-en: { titleTag:"Señor Rey — Direct Sales", topbar:"Shipping across the U.S. · Secure card payments", vacbar:"🎄 Holiday hours: no shipping from December 23 to January 5. Made-to-order pieces ordered now will be processed and shipped starting January 6, in the order received. Want it before Christmas? Order your perfumes by December 18.", searchPh:"Search the store…", orderStatusTitle:"Order status", cartTitleAttr:"Cart", viewGrid:"Grid view", viewList:"List view",
+en: { titleTag:"Señor Rey — Direct Sales", topbar:"Shipping across the U.S. · Secure card payments", vacbar:"🎄 Holiday hours: no shipping from December 23 to January 5. Made-to-order pieces ordered now will be processed and shipped starting January 6, in the order received.", searchPh:"Search the store…", orderStatusTitle:"Order status", cartTitleAttr:"Cart", viewGrid:"Grid view", viewList:"List view",
   logoTag:"JEWELRY · PERFUMES · UNIQUE FINDS", heroTag:"JEWELRY · PERFUMES · UNIQUE FINDS · MIAMI", heroH:"Unique pieces. <em>Direct prices.</em>", heroP:"A little of everything, sold by its owner — no middlemen, no marketplace fees. Every item is one of a kind: when it sells, it's gone.", heroBtn:"Shop products",
   featured:"Featured products", shopByCat:"Shop by category", recent:"Recently viewed", sortLbl:"Sort", sortFeatured:"Featured", sortPriceAsc:"Price: low to high", sortPriceDesc:"Price: high to low", sortName:"Name A–Z", maxpLbl:"Max price", maxpNone:"No limit", hideSold:"Hide sold", favOnly:"Favorites",
   trust1t:"100% secure payment", trust1:"Your card is processed by Stripe — it never passes through this page.", trust2t:"Secure shipping", trust2:"Discreet packaging. Orders of $200+ ship with signature; orders of $1,000+ are fully insured.", trust3t:"Verified authenticity", trust3:"Every item is inspected before it is listed.", trust4t:"Direct deal", trust4:"No middlemen: you buy straight from the seller.",
@@ -1309,7 +1479,7 @@ en: { titleTag:"Señor Rey — Direct Sales", topbar:"Shipping across the U.S. �
   faq10q:"Can I pay in installments?", faq10a:"Yes. At checkout you can choose Affirm or Klarna and split your purchase into payments, subject to their approval. Your piece ships as usual; the financing is between you and Affirm or Klarna.",
   faq9q:"Do you have a physical store I can visit?", faq9a:"No. Señor Rey is an <b>online-only store</b> — there is no storefront or walk-in location. Every order is shipped by mail anywhere in the U.S.", faq8q:"Can I leave a review of my purchase?", faq8a:"Of course! When your order is delivered, you'll get an email with the link to leave your review. You can also write it on the item's page, in the <b>\"Customer comments\"</b> section. Reviews are for verified buyers only — sign in with the email you bought with, or verify with your order number.",
   footAbout:"Direct sales of selected products", footHelp:"HELP", footHow:"How to buy", footShip:"Shipping & delivery", footFaq:"Frequently asked questions", footContact:"CONTACT", footContactTxt:"Write to us before you buy and we'll confirm every detail.",
-  payLine:"WE ACCEPT VISA · MASTERCARD · AMEX · DISCOVER · APPLE PAY — VIA STRIPE", finLine:"or pay over time with Affirm or Klarna", termsLink:"Terms & conditions", privLink:"Privacy policy",
+  payLine:"WE ACCEPT VISA · MASTERCARD · AMEX · DISCOVER · APPLE PAY — VIA STRIPE", finLine:"Pay over time with Affirm · Klarna", termsLink:"Terms & conditions", privLink:"Privacy policy",
   cartTitle:"Your cart", orderTitle:"Order status", orderNumPh:"Order number (e.g. SRM-1001)", orderEmailPh:"Your purchase email", orderBtn:"Check status",
   allCat:"All", productOne:" product", productsMany:" products", noResults:"No results with those filters.", emptyDefault:"The store is receiving its first products.<br>Check back soon — every item is one of a kind.",
   soldLbl:"Sold", comingLbl:"Coming soon", comingToast:"This item isn't on sale yet — coming soon", viewProduct:"View product", addCartShort:"+ Cart", favAttr:"Favorite", badgeTest:"Test", badgeOnDemand:"On demand · 7–12 days", inFavs:"♥ In your favorites", addFav:"♡ Add to favorites", shareBtn:"🔗 Share this product",
@@ -1323,7 +1493,7 @@ en: { titleTag:"Señor Rey — Direct Sales", topbar:"Shipping across the U.S. �
   stepsShip:["Paid","Shipped","Delivered"], stepsPickup:["Paid","Ready for pickup","Picked up"],
   confTitle:"✅ Payment complete!", confOrderIs:"Your order number is", confPickup:"📍 Local pickup — we'll contact you to coordinate.", confShip:"📦 Shipping — we'll let you know when it ships, with your tracking number.", confSave:"Save your number: with it and your email you can check the status with the 📦 button at the top right.", thanksToast:"Payment complete! Thanks for your purchase ✓", linkCopied:"Link copied ✓",
   chatBtn:"💬 Help", chatTitle:"💬 Help — Señor Rey", chatPh:"Type your question…", chatSend:"Send", chatGreet:"Hi! \u{1F44B} I'm the Señor Rey assistant. Ask me about shipping, your order status, or any product.", chatTyping:"Typing…", chatFail:"Sorry, I can't answer right now. Write to us at ventas@senorrey.com and we'll help you right away.", acctTitleAttr:"My account", acctTitle:"My account", tabIn:"Sign in", tabUp:"Create account", fName:"Your name", fEmail:"Email", fPass:"Password", btnIn:"Sign in", btnUp:"Create account", forgot:"Forgot your password?", myOrders:"My orders", noOrders:"You have no orders yet with this email.", signOut:"Sign out", promoCard:"🎁 Create your account and join the promo: the first customer to buy 10 items wins a surprise gift from the store.", ordersFail:"Your orders couldn't load right now.", resetSent:"We emailed you a link to reset your password.", newPassT:"Set a new password", btnSavePass:"Save password", passSaved:"Password updated ✓", helloW:"Hi" },
-es: { titleTag:"Señor Rey — Venta directa", topbar:"Envío a todo EE. UU. · Pago seguro con tarjeta", vacbar:"🎄 Días festivos: del 23 de diciembre al 5 de enero no habrá despachos. Las piezas bajo pedido pedidas desde ahora se procesan y despachan desde el 6 de enero, en el orden en que llegaron. ¿Lo quieres antes de Navidad? Pide tus perfumes antes del 18 de diciembre.", searchPh:"Buscar en la tienda…", orderStatusTitle:"Estado de mi orden", cartTitleAttr:"Carrito", viewGrid:"Vista en cuadrícula", viewList:"Vista en lista",
+es: { titleTag:"Señor Rey — Venta directa", topbar:"Envío a todo EE. UU. · Pago seguro con tarjeta", vacbar:"🎄 Días festivos: del 23 de diciembre al 5 de enero no habrá despachos. Las piezas bajo pedido pedidas desde ahora se procesan y despachan desde el 6 de enero, en el orden en que llegaron.", searchPh:"Buscar en la tienda…", orderStatusTitle:"Estado de mi orden", cartTitleAttr:"Carrito", viewGrid:"Vista en cuadrícula", viewList:"Vista en lista",
   logoTag:"JOYERÍA · PERFUMES · PIEZAS ÚNICAS", heroTag:"JOYERÍA · PERFUMES · PIEZAS ÚNICAS · MIAMI", heroH:"Piezas únicas. <em>Precios directos.</em>", heroP:"De todo un poco, vendido por su dueño y sin intermediarios ni fees de marketplace. Cada artículo es único: cuando se vende, desaparece.", heroBtn:"Ver productos",
   featured:"Productos destacados", shopByCat:"Comprar por categoría", recent:"Vistos recientemente", sortLbl:"Ordenar", sortFeatured:"Destacados", sortPriceAsc:"Precio: menor a mayor", sortPriceDesc:"Precio: mayor a menor", sortName:"Nombre A–Z", maxpLbl:"Precio máx.", maxpNone:"Sin límite", hideSold:"Ocultar vendidos", favOnly:"Favoritos",
   trust1t:"Pago 100% seguro", trust1:"Tu tarjeta se procesa en Stripe — nunca pasa por esta página.", trust2t:"Envío seguro", trust2:"Empaque discreto. Las órdenes de $200+ viajan con firma; las de $1,000+ con seguro por el valor total.", trust3t:"Autenticidad verificada", trust3:"Cada artículo se revisa antes de publicarse.", trust4t:"Trato directo", trust4:"Sin intermediarios: compras directo al vendedor.",
@@ -1337,7 +1507,7 @@ es: { titleTag:"Señor Rey — Venta directa", topbar:"Envío a todo EE. UU. · 
   faq10q:"¿Puedo pagar a plazos?", faq10a:"Sí. En la página de pago puedes elegir Affirm o Klarna y dividir tu compra en cuotas, sujeto a aprobación de ellos. Tú recibes tu pieza con el envío normal; el financiamiento es entre tú y Affirm o Klarna.",
   faq9q:"¿Tienen una tienda física que pueda visitar?", faq9a:"No. Señor Rey es una <b>tienda solo en línea</b>: no hay local ni atención al público en un establecimiento. Cada orden se envía por correo a cualquier parte de EE. UU.", faq8q:"¿Puedo dejar un review de mi compra?", faq8a:"¡Claro! Cuando tu orden se entregue, te llega un correo con el enlace para dejar tu review. También puedes escribirlo en la página del artículo, en la sección <b>\"Comentarios de clientes\"</b>. Las reseñas son solo para compradores verificados: inicia sesión con el correo de tu compra o verifica con tu número de orden.",
   footAbout:"Venta directa de productos seleccionados", footHelp:"AYUDA", footHow:"Cómo comprar", footShip:"Envíos y entregas", footFaq:"Preguntas frecuentes", footContact:"CONTACTO", footContactTxt:"Escríbenos antes de comprar y confirmamos cada detalle.",
-  payLine:"ACEPTAMOS VISA · MASTERCARD · AMEX · DISCOVER · APPLE PAY — VÍA STRIPE", finLine:"o págalo a plazos con Affirm o Klarna", termsLink:"Términos y condiciones", privLink:"Política de privacidad",
+  payLine:"ACEPTAMOS VISA · MASTERCARD · AMEX · DISCOVER · APPLE PAY — VÍA STRIPE", finLine:"Paga a plazos con Affirm · Klarna", termsLink:"Términos y condiciones", privLink:"Política de privacidad",
   cartTitle:"Tu carrito", orderTitle:"Estado de tu orden", orderNumPh:"Número de orden (ej. SRM-1001)", orderEmailPh:"Tu email de compra", orderBtn:"Ver estado",
   allCat:"Todos", productOne:" producto", productsMany:" productos", noResults:"Sin resultados con esos filtros.", emptyDefault:"La tienda está recibiendo sus primeros productos.<br>Vuelve pronto — cada artículo es único.",
   soldLbl:"Vendido", comingLbl:"Muy pronto", comingToast:"Este artículo aún no está a la venta — muy pronto", viewProduct:"Ver producto", addCartShort:"+ Carrito", favAttr:"Favorito", badgeTest:"Prueba", badgeOnDemand:"Bajo pedido · 7–12 días", inFavs:"♥ En tus favoritos", addFav:"♡ Añadir a favoritos", shareBtn:"🔗 Compartir este producto",
@@ -1442,13 +1612,20 @@ function visible(){
   if (sortBy === 'featured') { const prio = c => c === 'Joyería' ? 0 : c === 'Perfumes' ? 1 : 2; list.sort((a, b) => prio(a.cat) - prio(b.cat)); }
   return list;
 }
+function imgStyle(p, card){
+  let st = '';
+  if (p.fit) st += 'object-fit:' + p.fit + ';';
+  if (p.pos) st += 'object-position:' + p.pos + ';';
+  if (card && p.cz) st += 'transform:scale(' + p.cz + ');transform-origin:' + (p.cpos || '50% 50%') + ';';
+  return st ? ' style="' + st + '"' : '';
+}
 function render(){
   const list = visible(); grid.innerHTML = ''; grid.className = 'grid' + (view === 'list' ? ' list' : '');
   for (const p of list) {
     const sold = isSold(p), coming = isComing(p);
     const d = document.createElement('div'); d.className = 'card'; d.onclick = () => openDetail(p.id);
     d.innerHTML =
-      '<div class="ph">' + (p.photos && p.photos[0] ? '<img src="' + p.photos[0] + '" alt="">' : '') +
+      '<div class="ph">' + (p.photos && p.photos[0] ? '<img src="' + p.photos[0] + '" alt=""' + imgStyle(p, true) + '>' : '') +
       (sold ? '<span class="badge sold">' + t('soldLbl') + '</span>' : coming ? '<span class="badge off">' + t('comingLbl') + '</span>' : (p.badge ? '<span class="badge' + (p.badge.startsWith('-') ? ' off' : '') + (p.badge === 'BajoPedido' ? ' od' : '') + '">' + (p.badge === 'Prueba' ? t('badgeTest') : p.badge === 'BajoPedido' ? (p.eta ? (lang === 'es' ? 'Bajo pedido · ' + p.eta + ' días' : 'On demand · ' + p.eta + ' days') : t('badgeOnDemand')) : p.badge) + '</span>' : '')) +
       '<button class="heart' + (favs.has(p.id) ? ' on' : '') + '" title="' + t('favAttr') + '">♥</button></div>' +
       '<div class="bd"><div class="brand">' + p.brand + '</div><h4>' + pname(p) + '</h4>' + stars(p) +
@@ -1471,7 +1648,7 @@ function renderRecent(){
   const items = recent.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean).slice(0, 4);
   if (!items.length) { wrap.style.display = 'none'; return; }
   wrap.style.display = 'block';
-  box.innerHTML = items.map(p => '<div class="mini" onclick="openDetail(\'' + p.id + '\')"><img src="' + (p.photos[0] || '') + '"><div>' + p.brand + ' — ' + pname(p) + '<br><b>' + money(p.price) + '</b></div></div>').join('');
+  box.innerHTML = items.map(p => '<div class="mini" onclick="openDetail(\'' + p.id + '\')"><img src="' + (p.photos[0] || '') + '"' + imgStyle(p) + '><div>' + p.brand + ' — ' + pname(p) + '<br><b>' + money(p.price) + '</b></div></div>').join('');
 }
 /* ===== Detalle de producto ===== */
 let current = null;
@@ -1504,11 +1681,11 @@ function notesHTML(p){
 function galHTML(p){
   const hasV = !!p.anim;
   const main = hasV
-    ? '<video id="mainvid" src="' + p.anim + '" poster="' + (p.photos[0] || '') + '" autoplay muted loop playsinline></video><img id="mainimg" src="' + (p.photos[0] || '') + '" alt="" onclick="zoom()" style="cursor:zoom-in;display:none">'
-    : '<img id="mainimg" src="' + (p.photos[0] || '') + '" alt="" onclick="zoom()" style="cursor:zoom-in">';
+    ? '<video id="mainvid" src="' + p.anim + '" poster="' + (p.photos[0] || '') + '" autoplay muted loop playsinline></video><img id="mainimg" src="' + (p.photos[0] || '') + '" alt="" onclick="zoom()" style="cursor:zoom-in;display:none' + (p.fit ? ';object-fit:' + p.fit : '') + (p.pos ? ';object-position:' + p.pos : '') + '">'
+    : '<img id="mainimg" src="' + (p.photos[0] || '') + '" alt="" onclick="zoom()" style="cursor:zoom-in' + (p.fit ? ';object-fit:' + p.fit : '') + (p.pos ? ';object-position:' + p.pos : '') + '">';
   let thumbs = '';
   if (hasV) thumbs += '<img src="' + (p.photos[0] || '') + '" class="on" onclick="swapVid(this)">';
-  thumbs += p.photos.map((f, i) => '<img src="' + f + '" class="' + (!hasV && i === 0 ? 'on' : '') + '" onclick="swap(this)">').join('');
+  thumbs += p.photos.map((f, i) => '<img src="' + f + '" class="' + (!hasV && i === 0 ? 'on' : '') + '" onclick="swap(this)"' + (p.fit ? ' style="object-fit:' + p.fit + (p.pos ? ';object-position:' + p.pos : '') + '"' : '') + '>').join('');
   return '<div class="gal"><div class="main">' + main + '</div><div class="thumbs">' + thumbs + '</div></div>';
 }
 function openDetail(id, keep){
@@ -1537,7 +1714,7 @@ function openDetail(id, keep){
   paintReviewForm(p.id);
   const rel = PRODUCTS.filter(x => x.id !== p.id && x.cat === p.cat && !x.hidden).slice(0, 3);
   document.getElementById('rel').innerHTML = rel.length ? '<h3>' + t('relH') + '</h3><div class="relgrid">' +
-    rel.map(r => '<div class="mini" onclick="openDetail(\'' + r.id + '\')"><img src="' + (r.photos[0] || '') + '"><div>' + r.brand + ' — ' + pname(r) + '<br><b>' + money(r.price) + '</b></div></div>').join('') + '</div>' : '';
+    rel.map(r => '<div class="mini" onclick="openDetail(\'' + r.id + '\')"><img src="' + (r.photos[0] || '') + '"' + imgStyle(r) + '><div>' + r.brand + ' — ' + pname(r) + '<br><b>' + money(r.price) + '</b></div></div>').join('') + '</div>' : '';
   document.getElementById('sheet').classList.add('open');
   document.getElementById('sheet').scrollTop = 0;
   if (!keep && location.hash !== '#' + id) { history.pushState({ d: id }, '', '#' + id); detailPushed = true; }
