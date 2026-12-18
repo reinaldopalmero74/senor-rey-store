@@ -64,6 +64,12 @@
   .was{ font-size:13.5px; color:#9AA7B1; text-decoration:line-through; }
   .finline{ display:inline-block; font-size:13.5px; font-weight:800; color:#8A6D1F; background:rgba(201,162,39,.16); border:1.5px solid var(--gold); border-radius:999px; padding:4px 12px; margin-top:7px; white-space:nowrap; letter-spacing:.2px; }
   .info .finline{ font-size:15.5px; padding:6px 16px; margin:4px 0 8px; }
+  .pmrow{ display:flex; gap:10px; margin:2px 0 12px; }
+  .pmbtn{ flex:1 1 0; border:0; cursor:pointer; border-radius:999px; padding:12px 8px; font-size:15px; font-weight:800; letter-spacing:.2px; line-height:1.25; text-align:center; font-family:inherit; }
+  .pmbtn.klarna{ background:#FFB3C7; color:#17120F; }
+  .pmbtn.affirm{ background:#000000; color:#FFFFFF; }
+  .pmbtn:active{ transform:scale(.98); }
+  @media (max-width:560px){ .pmbtn{ font-size:13.5px; padding:11px 6px; } }
   .buy{ display:block; text-align:center; background:var(--gold); color:var(--navy); text-decoration:none; font-weight:800; font-size:14px; padding:11px; border-radius:8px; margin-top:9px; border:0; cursor:pointer; width:100%; }
   .buy.navy{ background:var(--navy); color:var(--cream); }
   .buy.off{ background:#D8D2C2; color:#7A7462; pointer-events:none; }
@@ -1479,7 +1485,7 @@ en: { titleTag:"Señor Rey — Direct Sales", topbar:"Shipping across the U.S. �
   faq10q:"Can I pay in installments?", faq10a:"Yes. At checkout you can choose Affirm or Klarna and split your purchase into payments, subject to their approval. Your piece ships as usual; the financing is between you and Affirm or Klarna.",
   faq9q:"Do you have a physical store I can visit?", faq9a:"No. Señor Rey is an <b>online-only store</b> — there is no storefront or walk-in location. Every order is shipped by mail anywhere in the U.S.", faq8q:"Can I leave a review of my purchase?", faq8a:"Of course! When your order is delivered, you'll get an email with the link to leave your review. You can also write it on the item's page, in the <b>\"Customer comments\"</b> section. Reviews are for verified buyers only — sign in with the email you bought with, or verify with your order number.",
   footAbout:"Direct sales of selected products", footHelp:"HELP", footHow:"How to buy", footShip:"Shipping & delivery", footFaq:"Frequently asked questions", footContact:"CONTACT", footContactTxt:"Write to us before you buy and we'll confirm every detail.",
-  payLine:"WE ACCEPT VISA · MASTERCARD · AMEX · DISCOVER · APPLE PAY — VIA STRIPE", finLine:"Pay over time with Affirm · Klarna", termsLink:"Terms & conditions", privLink:"Privacy policy",
+  payLine:"WE ACCEPT VISA · MASTERCARD · AMEX · DISCOVER · APPLE PAY — VIA STRIPE", finLine:"Pay over time with Affirm · Klarna", payKlarna:"Pay with Klarna", payAffirm:"Pay with Affirm", termsLink:"Terms & conditions", privLink:"Privacy policy",
   cartTitle:"Your cart", orderTitle:"Order status", orderNumPh:"Order number (e.g. SRM-1001)", orderEmailPh:"Your purchase email", orderBtn:"Check status",
   allCat:"All", productOne:" product", productsMany:" products", noResults:"No results with those filters.", emptyDefault:"The store is receiving its first products.<br>Check back soon — every item is one of a kind.",
   soldLbl:"Sold", comingLbl:"Coming soon", comingToast:"This item isn't on sale yet — coming soon", viewProduct:"View product", addCartShort:"+ Cart", favAttr:"Favorite", badgeTest:"Test", badgeOnDemand:"On demand · 7–12 days", inFavs:"♥ In your favorites", addFav:"♡ Add to favorites", shareBtn:"🔗 Share this product",
@@ -1507,7 +1513,7 @@ es: { titleTag:"Señor Rey — Venta directa", topbar:"Envío a todo EE. UU. · 
   faq10q:"¿Puedo pagar a plazos?", faq10a:"Sí. En la página de pago puedes elegir Affirm o Klarna y dividir tu compra en cuotas, sujeto a aprobación de ellos. Tú recibes tu pieza con el envío normal; el financiamiento es entre tú y Affirm o Klarna.",
   faq9q:"¿Tienen una tienda física que pueda visitar?", faq9a:"No. Señor Rey es una <b>tienda solo en línea</b>: no hay local ni atención al público en un establecimiento. Cada orden se envía por correo a cualquier parte de EE. UU.", faq8q:"¿Puedo dejar un review de mi compra?", faq8a:"¡Claro! Cuando tu orden se entregue, te llega un correo con el enlace para dejar tu review. También puedes escribirlo en la página del artículo, en la sección <b>\"Comentarios de clientes\"</b>. Las reseñas son solo para compradores verificados: inicia sesión con el correo de tu compra o verifica con tu número de orden.",
   footAbout:"Venta directa de productos seleccionados", footHelp:"AYUDA", footHow:"Cómo comprar", footShip:"Envíos y entregas", footFaq:"Preguntas frecuentes", footContact:"CONTACTO", footContactTxt:"Escríbenos antes de comprar y confirmamos cada detalle.",
-  payLine:"ACEPTAMOS VISA · MASTERCARD · AMEX · DISCOVER · APPLE PAY — VÍA STRIPE", finLine:"Paga a plazos con Affirm · Klarna", termsLink:"Términos y condiciones", privLink:"Política de privacidad",
+  payLine:"ACEPTAMOS VISA · MASTERCARD · AMEX · DISCOVER · APPLE PAY — VÍA STRIPE", finLine:"Paga a plazos con Affirm · Klarna", payKlarna:"Pagar con Klarna", payAffirm:"Pagar con Affirm", termsLink:"Términos y condiciones", privLink:"Política de privacidad",
   cartTitle:"Tu carrito", orderTitle:"Estado de tu orden", orderNumPh:"Número de orden (ej. SRM-1001)", orderEmailPh:"Tu email de compra", orderBtn:"Ver estado",
   allCat:"Todos", productOne:" producto", productsMany:" productos", noResults:"Sin resultados con esos filtros.", emptyDefault:"La tienda está recibiendo sus primeros productos.<br>Vuelve pronto — cada artículo es único.",
   soldLbl:"Vendido", comingLbl:"Muy pronto", comingToast:"Este artículo aún no está a la venta — muy pronto", viewProduct:"Ver producto", addCartShort:"+ Carrito", favAttr:"Favorito", badgeTest:"Prueba", badgeOnDemand:"Bajo pedido · 7–12 días", inFavs:"♥ En tus favoritos", addFav:"♡ Añadir a favoritos", shareBtn:"🔗 Compartir este producto",
@@ -1698,6 +1704,7 @@ function openDetail(id, keep){
     '<div class="info"><div class="brand">' + p.brand + '</div><h2>' + pname(p) + '</h2>' + stars(p, 1) +
     '<div class="pricerow"><span class="price">' + money(p.price) + '</span>' + (p.was ? '<span class="was">' + money(p.was) + '</span>' : '') + '</div>' +
     '<div class="finline">' + t('finLine') + '</div>' +
+    (!sold && !coming && p.price >= 50 ? '<div class="pmrow"><button class="pmbtn klarna" onclick="payWithPM(\'' + p.id + '\',\'klarna\')">' + t('payKlarna') + '</button><button class="pmbtn affirm" onclick="payWithPM(\'' + p.id + '\',\'affirm\')">' + t('payAffirm') + '</button></div>' : '') +
     (p.badge === 'BajoPedido' ? '<div class="vbadge" style="margin:2px 0 8px">⏳ ' + (p.eta ? (lang === 'es' ? 'Bajo pedido · ' + p.eta + ' días' : 'On demand · ' + p.eta + ' days') : t('badgeOnDemand')) + '</div>' : '') + '<div class="desc">' + pdesc(p) + '</div>' + notesHTML(p) + '<div class="meta">' + (pmeta(p) || '') + '</div>' +
     sizesHTML(p) +
     '<div class="btnrow">' +
@@ -1875,23 +1882,33 @@ function guestChoice(kind){
   window._pendingCheckout = true;
   openAccount();
 }
-function closeGuest(){ document.getElementById('gmodal').classList.remove('open'); window._buyNow = null; }
+function closeGuest(){ document.getElementById('gmodal').classList.remove('open'); window._buyNow = null; window._buyPM = null; }
 function buyNow(id){
   const p = PRODUCTS.find(x => x.id === id); if (!p) return;
   if (isSold(p)) { toast(t('soldToast')); return; }
   if (isComing(p)) { toast(t('comingToast')); return; }
-  window._buyNow = [sizedToken(id)]; window._buyNowAt = Date.now();
+  window._buyNow = [sizedToken(id)]; window._buyNowAt = Date.now(); window._buyPM = null;
+  checkout();
+}
+function payWithPM(id, pm){
+  const p = PRODUCTS.find(x => x.id === id); if (!p) return;
+  if (isSold(p)) { toast(t('soldToast')); return; }
+  if (isComing(p)) { toast(t('comingToast')); return; }
+  window._buyNow = [sizedToken(id)]; window._buyNowAt = Date.now(); window._buyPM = pm;
   checkout();
 }
 async function checkoutPay(){
-  if (!termsAccepted) { window._termsBn = window._buyNow ? window._buyNow.slice() : null; openTerms(); return; }
+  if (!termsAccepted) { window._termsBn = window._buyNow ? window._buyNow.slice() : null; window._termsPM = window._buyPM || null; openTerms(); return; }
   const n = document.getElementById('cnotice');
   try {
     const bn = (window._buyNow && (Date.now() - (window._buyNowAt || 0) < 600000)) ? window._buyNow : null; window._buyNow = null;
+    const pm = bn ? (window._buyPM || null) : null; window._buyPM = null;
     const toks = bn || cart;
     const items = toks.map(baseId);
     const sizes = {}; toks.forEach(tok => { const sz = tokenSize(tok); if (sz) sizes[baseId(tok)] = sz; });
-    const r = await fetch(FN + 'store-checkout', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ items: items, sizes: sizes, method: delivery, lang: lang }) });
+    const payload = { items: items, sizes: sizes, method: delivery, lang: lang };
+    if (pm) payload.pm = pm;
+    const r = await fetch(FN + 'store-checkout', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(payload) });
     const d = await r.json();
     if (d.url) { window.location = d.url; return; }
     if (d.error === 'sold_out') { await loadSold(); cart = cart.filter(tok => !SOLD.has(baseId(tok))); updateCart(); render(); throw new Error('sold'); }
@@ -1931,6 +1948,7 @@ function acceptTerms(){
   termsAccepted = true; closeTerms();
   if (termsThen === 'signup') { termsThen = 'checkout'; acctSubmit(); return; }
   if (window._termsBn) { window._buyNow = window._termsBn; window._buyNowAt = Date.now(); window._termsBn = null; }
+  if (window._termsPM) { window._buyPM = window._termsPM; window._termsPM = null; }
   checkoutPay();
 }
 function openCart(){ updateCart(); document.getElementById('drawer').classList.add('open'); document.getElementById('backdrop').classList.add('open'); }
